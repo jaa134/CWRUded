@@ -17,6 +17,7 @@
   import { clock } from "~/lib/time";
   import { crowd, level, capacity } from "~/lib/occupancy";
   import { initialFilters, searchPlaces, sortOrders } from "~/lib/directory";
+
   const {
     time,
     forecast,
@@ -29,6 +30,7 @@
     showPlace,
     toggleSaved,
   } = useCampus();
+
   const props = defineProps<{ current?: Place }>();
   const drawer = ref<HTMLElement>();
   const scroll = ref<HTMLElement>();
@@ -40,36 +42,48 @@
       Number(filters.value.floors) +
       filters.value.extras.length,
   );
+
   const categories = ["All", ...activities] as const;
   const list = computed(() => searchPlaces(filters.value, (place) => crowd(place, day.value, time.value)));
+
   function clearFilters() {
     filters.value = initialFilters();
   }
+
   const map = useTemplateRef("map");
   const overall = computed(() => (props.current ? crowd(props.current, day.value, time.value) : null));
+
   // The list scrolls on tall screens. On short landscape screens the whole drawer scrolls.
   let listPosition = 0;
   let drawerPosition = 0;
   let listWasOpen = false;
+
   watch([selected, expanded], async ([id], [previous, wasOpen]) => {
     if (id === previous) return;
+
     if (!previous) {
       listWasOpen = wasOpen;
       listPosition = scroll.value?.scrollTop ?? 0;
       drawerPosition = drawer.value?.scrollTop ?? 0;
     }
+
     if (!id) expanded.value = listWasOpen;
+
     await nextTick();
     scroll.value?.scrollTo(0, id ? 0 : listPosition);
     drawer.value?.scrollTo(0, id ? 0 : drawerPosition);
   });
+
   watch(filters, () => scroll.value?.scrollTo(0, 0), { deep: true });
+
   const touch = ref(0);
+
   function swipe(e: TouchEvent) {
     const y = e.changedTouches[0]!.clientY - touch.value;
     if (Math.abs(y) > 18) expanded.value = y < 0;
   }
 </script>
+
 <template>
   <aside
     ref="drawer"
@@ -89,45 +103,71 @@
         v-if="current"
         class="grip"
       />
-      <template v-else-if="expanded"><MapIcon :size="15" />Show map<ChevronDown :size="15" /></template>
-      <template v-else
-        ><List :size="16" />{{ list.length }} {{ list.length === 1 ? "place" : "places" }}<ChevronUp :size="15"
-      /></template>
+
+      <template v-else-if="expanded">
+        <MapIcon :size="15" />
+        Show map
+        <ChevronDown :size="15" />
+      </template>
+
+      <template v-else>
+        <List :size="16" />
+        {{ list.length }} {{ list.length === 1 ? "place" : "places" }}
+        <ChevronUp :size="15" />
+      </template>
     </button>
+
     <template v-if="!current">
       <div class="drawer-top">
         <div class="sidebar-title">
           <h1>Explore campus</h1>
           <p>Case Western Reserve University</p>
         </div>
+
         <div class="searchline">
-          <label class="search"
-            ><Search :size="19" /><input
+          <label class="search">
+            <Search :size="19" />
+            <input
               v-model="filters.search"
               type="search"
               placeholder="Place, room or code…"
               aria-label="Search places"
-              @focus="expanded = true" /><button
+              @focus="expanded = true"
+            />
+
+            <button
               v-if="filters.search"
               aria-label="Clear search"
               @click.prevent="filters.search = ''"
             >
-              <X :size="17" /></button
-          ></label>
+              <X :size="17" />
+            </button>
+          </label>
+
           <button
             class="filter-btn"
             aria-label="Filter places"
             :class="{ chosen: count }"
             @click="panel = 'filters'"
           >
-            <SlidersHorizontal :size="19" /><small v-if="count">{{ count }}</small>
+            <SlidersHorizontal :size="19" />
+            <small v-if="count">{{ count }}</small>
           </button>
         </div>
+
         <div class="quick-actions">
-          <button @click="panel = 'quiet'"><Headphones :size="18" />Find a quiet spot</button>
-          <button @click="panel = 'break'"><Coffee :size="18" />Plan a break</button>
+          <button @click="panel = 'quiet'">
+            <Headphones :size="18" />
+            Find a quiet spot
+          </button>
+
+          <button @click="panel = 'break'">
+            <Coffee :size="18" />
+            Plan a break
+          </button>
         </div>
       </div>
+
       <div class="places-list">
         <div
           class="categories"
@@ -143,9 +183,11 @@
             <SpotIcon
               :activity="c"
               :size="18"
-            />{{ c }}
+            />
+            {{ c }}
           </button>
         </div>
+
         <div class="list-header">
           <strong
             class="result-count"
@@ -153,8 +195,12 @@
           >
             {{ list.length }} {{ list.length === 1 ? "place" : "places" }}
           </strong>
-          <label class="sort"
-            ><ArrowUpDown :size="14" />{{ filters.order }}<ChevronDown :size="14" /><select
+
+          <label class="sort">
+            <ArrowUpDown :size="14" />
+            {{ filters.order }}
+            <ChevronDown :size="14" />
+            <select
               v-model="filters.order"
               aria-label="Sort places"
             >
@@ -164,9 +210,10 @@
               >
                 {{ o }}
               </option>
-            </select></label
-          >
+            </select>
+          </label>
         </div>
+
         <div
           ref="scroll"
           class="row-scroll"
@@ -177,6 +224,7 @@
             :spot="p"
             with-spaces
           />
+
           <div
             v-if="!list.length"
             class="empty"
@@ -192,6 +240,7 @@
         </div>
       </div>
     </template>
+
     <template v-else>
       <div class="detail-head">
         <button
@@ -201,6 +250,7 @@
         >
           <ArrowLeft :size="21" />
         </button>
+
         <button
           class="detail-name"
           @click="expanded = !expanded"
@@ -209,10 +259,13 @@
           <span
             :class="level(overall)"
             class="occupancy"
-            ><i class="dot" />{{ level(overall) }} {{ overall === null ? "" : capacity(overall, forecast) }} ·
-            {{ clock(time) }}{{ forecast && overall !== null ? " · Forecast" : "" }}</span
           >
+            <i class="dot" />
+            {{ level(overall) }} {{ overall === null ? "" : capacity(overall, forecast) }} · {{ clock(time)
+            }}{{ forecast && overall !== null ? " · Forecast" : "" }}
+          </span>
         </button>
+
         <button
           class="save-button icon-btn"
           :aria-label="(saved.includes(current.id) ? 'Unsave ' : 'Save ') + current.name"
@@ -225,6 +278,7 @@
           />
         </button>
       </div>
+
       <div
         ref="scroll"
         class="detail-scroll"
@@ -237,6 +291,7 @@
       </div>
     </template>
   </aside>
+
   <CampusMap
     ref="map"
     :selected="current"

@@ -3,9 +3,12 @@
   import { locations, walkingDirections, campusMap } from "~/data/locations";
   import { photos } from "~/data/photos";
   import { place } from "~/data/places";
+
   const { selected } = defineProps<{ selected: string }>();
+
   const destination = computed(() => locations[selected]);
   const photo = computed(() => photos[selected]);
+
   const failed = ref(false);
 </script>
 
@@ -17,6 +20,7 @@
     :alt="photo.alt ?? 'Photo of ' + place(selected).name"
     @error="failed = true"
   />
+
   <p
     v-else
     role="status"
@@ -24,15 +28,17 @@
   >
     Photo unavailable. Use the address below to find the building.
   </p>
+
   <div
     v-if="destination"
     class="address-card"
   >
     <div>
       <strong>{{ destination.address }}</strong>
-      <span
-        >{{ place(selected).area }}<template v-if="destination.code"> · {{ destination.code }}</template></span
-      >
+      <span>
+        {{ place(selected).area }}
+        <template v-if="destination.code">· {{ destination.code }}</template>
+      </span>
     </div>
   </div>
   <p v-if="destination?.hint">{{ destination?.hint }}</p>
@@ -41,16 +47,22 @@
       :href="walkingDirections(selected)"
       target="_blank"
       rel="noopener noreferrer"
-      ><MapPin :size="17" />Walking directions</a
     >
+      <MapPin :size="17" />
+      Walking directions
+    </a>
+
     <a
       v-if="destination?.marker"
       :href="campusMap(destination?.marker)"
       target="_blank"
       rel="noopener noreferrer"
-      >CWRU map <ChevronRight :size="16"
-    /></a>
+    >
+      CWRU map
+      <ChevronRight :size="16" />
+    </a>
   </div>
+
   <p
     v-if="photo"
     class="photo-credit"
@@ -60,14 +72,16 @@
       :href="photo.source"
       target="_blank"
       rel="noopener noreferrer"
-      >{{ photo.link }}</a
     >
+      {{ photo.link }}
+    </a>
     ·
     <a
       href="/photo-credits.txt"
       target="_blank"
       rel="noopener"
-      >All credits</a
     >
+      All credits
+    </a>
   </p>
 </template>

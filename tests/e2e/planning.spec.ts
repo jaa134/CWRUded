@@ -29,9 +29,11 @@ test("a visit can end at closing time and reopens on its scheduled day", async (
   await add.click();
   const visit = page.locator(".plan-main");
   await expect(visit).toContainText("12:00 AM");
+
   await reloadCampus(page);
   await button(page, "My day").click();
   await expect(visit).toHaveCount(0);
+
   await page.getByRole("group", { name: "September 2026" }).getByRole("button", { name: "Fri, Sep 18" }).click();
   await visit.click();
   await expect(page.locator(".detail-name")).toContainText("Kelvin Smith Library");
@@ -47,9 +49,11 @@ test("break suggestions allow both walks before offering an event", async ({ pag
   // The workshop takes the entire hour. There is no time to walk to Nord.
   await expect(field(page, "Next stop")).toHaveValue("nord");
   await expect(workshop).toHaveCount(0);
+
   await field(page, "Next stop").selectOption("ksl");
   await workshop.click();
   await expect(page.getByRole("dialog")).toContainText("Kelvin Smith Library · 2nd floor");
+
   await button(page, "Add to My day").click();
   await expect(page.locator(".plan-main")).toContainText("Study skills workshop");
 
@@ -64,12 +68,15 @@ test("break suggestions allow both walks before offering an event", async ({ pag
 
 test("saved comparisons keep bookmark order, enforce the limit and prevent duplicates", async ({ page, isMobile }) => {
   if (isMobile) await button(page, "Expand list").click();
+
   for (const name of ["Thwing Center", "Kelvin Smith Library", "Veale Center", "Nord Hall"]) {
     await button(page, "Save " + name).click();
   }
+
   await reloadCampus(page);
   await button(page, "Saved").click();
   await expect(page.locator(".place-row")).toHaveCount(4);
+
   await button(page, "Compare first three").click();
   const choices = page.getByRole("combobox");
   await expect(choices).toHaveCount(3);
@@ -78,10 +85,12 @@ test("saved comparisons keep bookmark order, enforce the limit and prevent dupli
   await expect(choices.nth(2)).toHaveValue("veale");
   await expect(button(page, "Add place")).toHaveCount(0);
   await expect(choices.first().locator('option[value="ksl"]')).toBeDisabled();
+
   await button(page, "Remove Kelvin Smith Library").click();
   await expect(choices.first().locator('option[value="ksl"]')).toBeEnabled();
   await choices.first().selectOption("nord");
   await expect(page.locator(".summary").first()).toContainText("Nord Hall");
+
   await button(page, "Use saved places").click();
   await expect(choices.first()).toHaveValue("thwing");
   await expect(page.locator(".series")).toHaveCount(3);
@@ -91,12 +100,15 @@ test("a future event filter follows the chosen time and resets on the demo day",
   const timeline = page.getByRole("slider", { name: "Campus time" });
   for (let step = 0; step < 5; step++) await timeline.press("ArrowRight");
   await expect(timeline).toHaveAttribute("aria-valuetext", "3:00 PM forecast");
+
   await button(page, "Events").click();
   await button(page, "At 3:00 PM").click();
   const titles = page.locator(".event-row .event-name strong");
   await expect(titles).toHaveText(["3D printing workshop", "Study skills workshop"]);
+
   await button(page, "Thu, Sep 17").click();
   await expect(titles).toHaveText(["Watercolor afternoon"]);
+
   await button(page, "About demo data").click();
   await button(page, "Reset demo day and time").click();
   await expect(button(page, "Happening now · 12:30 PM")).toHaveAttribute("aria-pressed", "true");

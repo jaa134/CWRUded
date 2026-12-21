@@ -1,5 +1,7 @@
 import { defineConfig } from "@playwright/test";
+
 const baseURL = "http://127.0.0.1:4399";
+
 export default defineConfig({
   testDir: "./tests/e2e",
   workers: 2,

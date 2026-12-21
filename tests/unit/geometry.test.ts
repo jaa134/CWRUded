@@ -9,9 +9,11 @@ test("invalid coordinates, footprints and road labels fail before the first pain
     trees: [1, 2],
     roads: [["Main", 4, 5, 0, 100]],
   };
+
   assert.ok(isGeometry(drawing));
   assert.equal(isGeometry(null), false);
   assert.equal(isGeometry({}), false);
+
   for (const broken of [
     { layers: { street: [[1, 2, 3]] } },
     { buildings: [] },

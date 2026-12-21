@@ -14,9 +14,11 @@ test("place and building identifiers are unique and every demand profile covers 
   const buildings = places.map((place) => place.building).filter(Boolean);
   assert.equal(new Set(buildings).size, buildings.length);
   assert.equal(new Set(places.map((place) => place.id)).size, places.length);
+
   for (const spot of places) {
     assert.equal(spot.profile.length, knots.length, spot.name);
     assert.ok(spot.profile.every(Number.isFinite));
+
     assert.ok(
       spot.extras.every((index) => amenities[index]),
       spot.name,
@@ -28,6 +30,7 @@ test("chart, venues and map data cover every spot", () => {
   const data: unknown = JSON.parse(readFileSync("public/campus.json", "utf-8"));
   assert.ok(isGeometry(data));
   const outlines = new Map(data.buildings.map(([id, , points]) => [id, points]));
+
   for (const p of places) {
     if (p.building) {
       const outline = outlines.get(p.building);
@@ -35,16 +38,22 @@ test("chart, venues and map data cover every spot", () => {
       // A pin inside a U-shaped courtyard can miss the selectable roof.
       // Count intersections of a ray from the pin to the right.
       let inside = false;
+
       for (let i = 0, j = outline.length - 2; i < outline.length; j = i, i += 2) {
-        const x = outline[i]!,
-          y = outline[i + 1]!;
-        const x2 = outline[j]!,
-          y2 = outline[j + 1]!;
+        const x = outline[i]!;
+        const y = outline[i + 1]!;
+
+        const x2 = outline[j]!;
+        const y2 = outline[j + 1]!;
+
         if (y > p.y !== y2 > p.y && p.x < x + ((p.y - y) * (x2 - x)) / (y2 - y)) inside = !inside;
       }
+
       assert.ok(inside, p.name + " marker falls outside its footprint");
     }
+
     assert.equal(rooms(p, 2, 12.5).length, breakdowns[p.id]?.spaces.length ?? 0);
+
     for (let day = 0; day < 7; day++)
       for (const h of hours) {
         const n = crowd(p, day, h);
@@ -52,6 +61,7 @@ test("chart, venues and map data cover every spot", () => {
         else assert.equal(n, null);
       }
   }
+
   assert.deepEqual([null, 39, 40, 69, 70].map(level), ["Closed", "Quiet", "Moderate", "Moderate", "Busy"]);
   assert.equal(clock(12.5), "12:30 PM");
   assert.equal(clock(24), "12:00 AM");
@@ -59,6 +69,7 @@ test("chart, venues and map data cover every spot", () => {
 
 test("event windows end exclusively and fit the opening hours", () => {
   assert.equal(new Set(events.map((e) => e.id)).size, events.length);
+
   for (const e of events) {
     const p = place(e.location);
     assert.ok(e.start >= p.open && e.end <= p.close && e.start < e.end);
@@ -69,6 +80,7 @@ test("event windows end exclusively and fit the opening hours", () => {
 
 test("each place has directions and a credited photo", () => {
   assert.deepEqual(Object.keys(locations).sort(), places.map((p) => p.id).sort());
+
   for (const p of places) {
     const location = locations[p.id]!;
     assert.ok(location.address);

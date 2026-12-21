@@ -1,39 +1,53 @@
 <script setup lang="ts">
   import { Play, Pause, RefreshCcw } from "@lucide/vue";
   import { clock, now, today, firstHour, lastHour, timeStep, timePosition } from "~/lib/time";
+
   const { time, day, panel, expanded, forecast, selected } = useCampus();
+
   const ticks = computed(() => [firstHour, 9, day.value === today ? now : 12, 15, 18, 21, lastHour]);
   const isNow = (hour: number) => day.value === today && hour === now;
+
   const playing = ref(false);
-  watch([panel, expanded, selected], stop);
   let timer: ReturnType<typeof setInterval> | undefined;
+
+  watch([panel, expanded, selected], stop);
+
   function stop() {
     clearInterval(timer);
     playing.value = false;
   }
+
   function play() {
     if (playing.value) {
       stop();
       return;
     }
+
     if (time.value >= lastHour) time.value = firstHour;
+
     playing.value = true;
+
     timer = setInterval(() => {
       time.value += timeStep;
       if (time.value >= lastHour) stop();
     }, 700);
   }
+
   function chooseTime(hour: number) {
     stop();
     time.value = hour;
   }
+
   defineExpose({ chooseTime });
+
   function resetTime() {
     chooseTime(now);
     day.value = today;
   }
+
   onBeforeUnmount(stop);
 </script>
+
 <template>
   <div class="time-bar raised">
     <button
@@ -45,22 +59,29 @@
       <Pause
         v-if="playing"
         fill="currentColor"
-      /><Play
+      />
+
+      <Play
         v-else
         fill="currentColor"
       />
     </button>
+
     <div class="time-value">
-      <strong>{{ clock(time) }}</strong><button
+      <strong>{{ clock(time) }}</strong>
+      <button
         v-if="time !== now || day !== today"
         class="reset-time"
         aria-label="Reset"
         title="Reset to demo time"
         @click="resetTime"
       >
-        <RefreshCcw :size="11" />{{ forecast ? "Forecast" : "Reset" }}</button
-      ><small v-else>Demo time</small>
+        <RefreshCcw :size="11" />
+        {{ forecast ? "Forecast" : "Reset" }}
+      </button>
+      <small v-else>Demo time</small>
     </div>
+
     <div class="timeline">
       <input
         v-model.number="time"
@@ -73,6 +94,7 @@
         :style="{ '--progress': timePosition(time) }"
         @input="stop"
       />
+
       <div>
         <button
           v-for="n in ticks"

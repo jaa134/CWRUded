@@ -63,13 +63,16 @@ test("the planner checks opening hours at arrival and departure", () => {
 
 test("events must fit the day, activity, amenities and travel at both ends", () => {
   const workshop = { ...request, quiet: false, start: 15, duration: 60, to: "ksl" };
+
   assert.deepEqual(
     possibleEvents(workshop).map((e) => e.title),
     ["Study skills workshop"],
   );
+
   for (const change of [{ from: "nord" }, { to: "nord" }, { day: 0 }, { activity: "Dining" }] as const) {
     assert.deepEqual(possibleEvents({ ...workshop, ...change }), []);
   }
+
   const lunch = { ...workshop, start: 13, from: "pbl", to: "pbl" };
   assert.equal(possibleEvents({ ...lunch, extras: [0, 1] }).length, 1);
   assert.deepEqual(possibleEvents({ ...lunch, extras: [0, 3] }), []);
@@ -94,6 +97,7 @@ test("reloading a schedule refreshes events from the catalog and sorts across da
   const event = events.find((e) => e.title === "Study skills workshop")!;
   const visit = { location: "ksl", day: today, start: 16, end: 17, title: "Read" };
   const cached = { id: event.id, event: true, title: "Old title", day: 6 };
+
   const plan = restorePlan([
     visit,
     cached,
@@ -101,10 +105,12 @@ test("reloading a schedule refreshes events from the catalog and sorts across da
     cached,
     { event: true, id: "cancelled" },
   ]);
+
   assert.deepEqual(
     plan.map((s) => s.title),
     ["Review", event.title, "Read"],
   );
+
   assert.deepEqual(plan[1], { ...event, event: true });
   assert.deepEqual(restorePlan(null), []);
 });
@@ -135,7 +141,9 @@ test("only public places are suggested for quiet time and breaks", () => {
       assert.ok(p.access, p.name);
       assert.ok(breakdowns[p.id]?.spaces.length, p.name);
     }
+
     if (!p.access) continue;
+
     for (const quiet of [false, true]) {
       const request: Preferences = {
         ...preferences,
@@ -146,6 +154,7 @@ test("only public places are suggested for quiet time and breaks", () => {
         start: p.open,
         quiet,
       };
+
       assert.equal(matchSpot(p, request), undefined, p.name);
     }
   }

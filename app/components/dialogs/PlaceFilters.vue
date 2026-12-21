@@ -1,8 +1,11 @@
 <script setup lang="ts">
   import { initialFilters } from "~/lib/directory";
+
   const { settings, panel, expanded } = useCampus();
+
   // Editing or cancelling a draft must not mutate the directory.
   const filter = ref({ ...settings.value, extras: [...settings.value.extras] });
+
   function apply() {
     settings.value = filter.value;
     expanded.value = true;
@@ -16,13 +19,16 @@
       :aria-pressed="filter.open"
       @click="filter.open = !filter.open"
     >
-      Open now</button
-    ><button
+      Open now
+    </button>
+
+    <button
       :aria-pressed="filter.quiet"
       @click="filter.quiet = !filter.quiet"
     >
       Quiet only
     </button>
+
     <button
       :aria-pressed="filter.floors"
       @click="filter.floors = !filter.floors"
@@ -36,8 +42,10 @@
       class="secondary"
       @click="filter = initialFilters()"
     >
-      Reset filters</button
-    ><button
+      Reset filters
+    </button>
+
+    <button
       class="primary"
       @click="apply"
     >

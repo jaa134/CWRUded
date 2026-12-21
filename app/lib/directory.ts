@@ -23,6 +23,7 @@ export function initialFilters(): DirectoryFilters {
 const directory = places.map((place) => {
   const listing = breakdowns[place.id];
   const location = locations[place.id];
+
   const text = [
     place.name,
     place.aliases,
@@ -34,6 +35,7 @@ const directory = places.map((place) => {
   ]
     .join(" ")
     .toLowerCase();
+
   return { place, text, hasFloors: listing?.type === "Floor" };
 });
 
@@ -41,6 +43,7 @@ export function searchPlaces(filters: DirectoryFilters, read: (place: Place) => 
   const { activity, extras, floors, open, quiet, order } = filters;
   const terms = filters.search.toLowerCase().split(/\s+/).filter(Boolean);
   const sortByCrowd = order === "Quietest" || order === "Busiest";
+
   const matches: Place[] = [];
   const scores = new Map<Place, number>();
 
@@ -49,17 +52,22 @@ export function searchPlaces(filters: DirectoryFilters, read: (place: Place) => 
     if (floors && !hasFloors) continue;
     if (!terms.every((term) => text.includes(term))) continue;
     if (!extras.every((amenity) => place.extras.includes(amenity))) continue;
+
     // Only subscribe the list to timeline changes when it depends on occupancy.
     if (open || quiet || sortByCrowd) {
       const value = read(place);
       if (open && value === null) continue;
       if (quiet && level(value) !== "Quiet") continue;
+
       // Closed locations sort last in either direction.
       if (sortByCrowd) scores.set(place, value === null ? 101 : order === "Quietest" ? value : -value);
     }
+
     matches.push(place);
   }
+
   if (order === "Name") matches.sort((a, b) => a.name.localeCompare(b.name));
   if (sortByCrowd) matches.sort((a, b) => scores.get(a)! - scores.get(b)!);
+
   return matches;
 }

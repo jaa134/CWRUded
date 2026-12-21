@@ -7,8 +7,10 @@
 
   const { event } = defineProps<{ event: CampusEvent }>();
   const { day, time, showPlace } = useCampus();
+
   const venue = computed(() => place(event.location));
   const expected = computed(() => crowd(venue.value, event.day, event.start));
+
   function locate() {
     day.value = event.day;
     time.value = event.start;
@@ -23,26 +25,35 @@
       alt=""
       class="event-img"
     />
+
     <div>
       <h2>{{ event.title }}</h2>
       <p>{{ dayLabel(event.day) }} · {{ clock(event.start) }} – {{ clock(event.end) }}</p>
     </div>
   </div>
   <p>{{ event.description }}</p>
-  <div class="event-where"><MapPin :size="17" />{{ venue.name }} · {{ event.room }}</div>
+  <div class="event-where">
+    <MapPin :size="17" />
+    {{ venue.name }} · {{ event.room }}
+  </div>
+
   <div class="expected">
-    <span>Expected crowd at the start</span
-    ><span
+    <span>Expected crowd at the start</span>
+    <span
       class="occupancy"
       :class="level(expected)"
-      ><i class="dot" />{{ capacity(expected, isForecast(event.day, event.start)) }}</span
     >
+      <i class="dot" />
+      {{ capacity(expected, isForecast(event.day, event.start)) }}
+    </span>
   </div>
+
   <button
     class="secondary"
     @click="locate"
   >
-    See on map at {{ clock(event.start) }} <ChevronRight :size="17" />
+    See on map at {{ clock(event.start) }}
+    <ChevronRight :size="17" />
   </button>
   <ScheduleAction :entry="{ ...event, event: true }" />
 </template>

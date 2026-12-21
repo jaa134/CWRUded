@@ -6,21 +6,27 @@
 
   const { panel } = defineProps<{ panel: Panel }>();
   const { day, time, currentEvent, selected, panel: activePanel } = useCampus();
+
   const finder = useTemplateRef("finder");
   const count = computed(() => finder.value?.count ?? 0);
   const matches = computed(() => finder.value?.matches);
+
   const dialog = ref<HTMLDialogElement>();
   const viewingResults = ref(false);
+
   function trackScroll() {
     const el = dialog.value;
     if (!el || !matches.value) return;
+
     const offset = matches.value.getBoundingClientRect().top - el.getBoundingClientRect().top;
     viewingResults.value = el.scrollTop > 0 && (offset <= 110 || el.scrollTop + el.clientHeight >= el.scrollHeight - 1);
   }
+
   function jump() {
     if (viewingResults.value) dialog.value?.scrollTo({ top: 0 });
     else matches.value?.scrollIntoView({ block: "start" });
   }
+
   const titles = {
     quiet: "Find a quiet spot",
     break: "Plan a break",
@@ -35,6 +41,7 @@
   function close() {
     activePanel.value = undefined;
   }
+
   onMounted(() => dialog.value?.showModal());
   onBeforeUnmount(() => dialog.value?.close());
 </script>
@@ -59,9 +66,17 @@
           :aria-label="viewingResults ? 'Edit preferences' : 'View matching places'"
           @click="jump"
         >
-          <template v-if="viewingResults">Edit <ArrowUp :size="14" /></template>
-          <template v-else>{{ count }} {{ count === 1 ? "match" : "matches" }} <ArrowDown :size="14" /></template>
+          <template v-if="viewingResults">
+            Edit
+            <ArrowUp :size="14" />
+          </template>
+
+          <template v-else>
+            {{ count }} {{ count === 1 ? "match" : "matches" }}
+            <ArrowDown :size="14" />
+          </template>
         </button>
+
         <button
           class="icon-btn"
           aria-label="Close"
@@ -70,40 +85,50 @@
           <X :size="22" />
         </button>
       </div>
+
       <PlacePhoto
         v-if="panel === 'photo' && selected"
         :selected="selected"
       />
+
       <template v-else-if="panel === 'about'">
         <p>
-          <b>CWRUded</b> (pronounced “crowded”) is an independent demo for Case Western Reserve University. It uses a
-          sample week, September 14–20, 2026, in Cleveland time.
+          <b>CWRUded</b>
+          (pronounced “crowded”) is an independent demo for Case Western Reserve University. It uses a sample week,
+          September 14–20, 2026, in Cleveland time.
         </p>
+
         <p>
           All events, hours, amenities and crowd estimates are fictional. Percentages show simulated occupancy. Quiet
           means under 40%, moderate is 40–69%, and busy is 70% or higher.
         </p>
+
         <p>
           Now is fixed at Wednesday, September 16 at {{ clock(now) }}. The ≈ symbol and dashed charts mark forecasts
           after that time.
         </p>
+
         <p>
           The map uses
           <a
             href="/attribution.txt"
             target="_blank"
-            >OpenStreetMap data</a
           >
+            OpenStreetMap data
+          </a>
           with approximate heights. Walking times are rough estimates. Saved places and plans stay in this browser.
         </p>
+
         <p>
           Floor readings cover selected spaces. The map shows each building overall.
           <a
             href="/photo-credits.txt"
             target="_blank"
-            >Building images and credits</a
           >
+            Building images and credits
+          </a>
         </p>
+
         <button
           class="primary"
           @click="
@@ -115,6 +140,7 @@
           Reset demo day and time
         </button>
       </template>
+
       <template v-else-if="panel === 'date'">
         <p>September 2026 · Demo week</p>
         <div>
@@ -128,8 +154,9 @@
               close();
             "
           >
-            <CalendarDays :size="17" />{{ label }}, September {{ 14 + i
-            }}<Check
+            <CalendarDays :size="17" />
+            {{ label }}, September {{ 14 + i }}
+            <Check
               v-if="day === i"
               :size="18"
             />

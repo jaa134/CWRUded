@@ -17,6 +17,7 @@ test("daily demand interpolates between observations before applying the weekday
 test("weekend demand falls more at study spaces than at dining halls", () => {
   const study = { ...library, profile: library.profile.map(() => 50) };
   const dining: Place = { ...study, activities: ["Dining"] };
+
   for (const weekend of [5, 6]) {
     assert.equal(typical(study, weekend, 10), 26);
     assert.equal(typical(dining, weekend, 10), 45);
@@ -35,29 +36,35 @@ test("the study skills workshop raises the second floor above the first floor", 
 test("a full building caps every floor and a closed building reports no occupancy", () => {
   const busy = { ...library, close: 16, profile: library.profile.map(() => 95) };
   assert.equal(crowd(busy, today, 15), 99);
+
   assert.deepEqual(
     rooms(busy, today, 15).map((room) => room.level),
     [99, 99, 99, 99],
   );
+
   assert.equal(crowd(busy, today, 16), null);
   assert.equal(reading(busy, today, 16, "3rd floor"), null);
 });
 
 test("floors track time, closure and the overall reading", () => {
   const ksl = place("ksl");
+
   assert.deepEqual(
     rooms(ksl, 2, 12).map((r) => r.name),
     ["Basement", "1st floor", "2nd floor", "3rd floor"],
   );
+
   assert.equal(rooms(place("think"), 1, 10).length, 7);
   assert.notEqual(reading(ksl, 2, 10, "3rd floor"), reading(ksl, 2, 10, "1st floor"));
   assert.notEqual(reading(ksl, 2, 10, "3rd floor"), reading(ksl, 2, 12, "3rd floor"));
+
   for (const p of places)
     for (let d = 0; d < 7; d++)
       for (const h of hours) {
         const overall = crowd(p, d, h);
         const rows = rooms(p, d, h);
         if (!rows.length) continue;
+
         if (overall === null) assert.ok(rows.every((r) => r.level === null));
         else {
           assert.ok(rows.every((r) => r.level !== null && r.level >= 1 && r.level <= 99));

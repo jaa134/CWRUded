@@ -5,6 +5,7 @@ import { layoutMarkers, overlaps, type Anchor } from "../../app/lib/map/markerLa
 import { projection } from "../../app/lib/map/projection";
 
 const phone = { width: 390, height: 580 };
+
 function point(id: string, x: number, y: number): Anchor {
   return { p: place(id), x, y, name: { width: 114, height: 15 } };
 }
@@ -40,6 +41,7 @@ test("a label leaves the center of an unmarked roof available for taps", () => {
 test("tight groups shrink in place and give the first point priority when even icons would collide", () => {
   const group = [point("thwing", 150, 180), point("tink", 180, 180), point("ksl", 151, 181)];
   const { markers } = layoutMarkers(group, phone, []);
+
   assert.deepEqual(
     markers.map((m) => [m.p.id, m.variant]),
     [
@@ -47,6 +49,7 @@ test("tight groups shrink in place and give the first point priority when even i
       ["tink", "icon"],
     ],
   );
+
   assert.ok(markers[0]!.label);
   assert.ok(!overlaps(markers[0]!.badge, markers[1]!.badge));
   assert.equal(layoutMarkers(group.reverse(), phone, []).markers[0]!.p.id, "ksl");
@@ -65,6 +68,7 @@ test("omit a name with no clear side, and omit markers outside the map or behind
 test("both projections preserve exact point centers and clear space through zoom and rotation", () => {
   for (const size of [phone, { width: 1010, height: 810 }]) {
     const tools = { left: size.width - 64, right: size.width - 14, top: 115, bottom: 390 };
+
     for (const scale of [0.32, 0.48, 0.65, 1, 1.5, 2.5])
       for (let step = -1; step < 24; step++) {
         const { project } = projection({
@@ -75,18 +79,22 @@ test("both projections preserve exact point centers and clear space through zoom
           tilt: step === -1 ? 0 : 0.89,
           angle: step === -1 ? 0 : -0.48 + (step * Math.PI) / 12,
         });
+
         const anchors = places.map((p) => ({
           p,
           ...project(p.x, p.y, p.building ? 16 : 0),
           name: { width: p.short.length * 7, height: 16 },
         }));
+
         const { markers, reserved } = layoutMarkers(anchors, size, [tools]);
         assert.ok(markers.length);
+
         for (const { p, badge } of markers) {
           const { x, y } = anchors.find((a) => a.p === p)!;
           assert.ok(Math.abs((badge.left + badge.right) / 2 - x) < 0.001);
           assert.ok(Math.abs((badge.top + badge.bottom) / 2 - y) < 0.001);
         }
+
         for (const [i, box] of reserved.entries()) {
           assert.ok(box.left >= 0 && box.right <= size.width && box.top >= 0 && box.bottom <= size.height);
           for (const neighbor of reserved.slice(i + 1)) assert.ok(!overlaps(box, neighbor, 4));

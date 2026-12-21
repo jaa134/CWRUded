@@ -2,6 +2,7 @@
   import { amenities } from "~/data/places";
 
   const extras = defineModel<number[]>({ required: true });
+
   function toggle(index: number) {
     extras.value = extras.value.includes(index) ? extras.value.filter((id) => id !== index) : [...extras.value, index];
   }

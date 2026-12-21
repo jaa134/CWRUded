@@ -19,32 +19,42 @@
 
   const { current, overall } = defineProps<{ current: Place; overall: number | null }>();
   const emit = defineEmits<{ chooseTime: [hour: number] }>();
+
   const { day, time, forecast, space, expanded, panel, showEvent, navigate, compared } = useCampus();
+
   const chart = computed(() => {
     return hours.map((h) => {
       const value = reading(current, day.value, h, space.value);
       const future = isForecast(day.value, h) && value !== null;
       const isNow = day.value === today && h === now;
+
       const label = [clock(h), isNow ? "Now" : future ? "Forecast" : "", capacity(value)].filter(Boolean).join(" · ");
+
       return { h, value, future, isNow, label };
     });
   });
+
   const currentReading = computed(() => (space.value ? reading(current, day.value, time.value, space.value) : overall));
+  const next = computed(() => nextQuietTime(current, day.value, time.value, space.value));
+
   const related = computed(() => eventsAt(current.id).filter((e) => e.day === day.value));
   const active = computed(() => activeEvents(current, day.value, time.value));
-  const next = computed(() => nextQuietTime(current, day.value, time.value, space.value));
+
   function compare(p: Place) {
     compared.value = [p.id, ...compared.value.filter((id) => id !== p.id)].slice(0, 3);
     navigate("Trends");
   }
 </script>
+
 <template>
   <button
     class="show-details"
     @click="expanded = !expanded"
   >
-    {{ expanded ? "Show map" : "View details and activity" }}<ChevronDown :size="16" />
+    {{ expanded ? "Show map" : "View details and activity" }}
+    <ChevronDown :size="16" />
   </button>
+
   <div class="detail-meta">
     <button
       class="detail-photo"
@@ -59,6 +69,7 @@
       />
       <Expand :size="17" />
     </button>
+
     <div>
       <a
         class="location-link"
@@ -67,42 +78,60 @@
         target="_blank"
         rel="noopener noreferrer"
       >
-        <MapPin :size="16" />{{ locations[current.id]?.address }}<ArrowUpRight :size="14" /> </a
-      ><span><Clock3 :size="16" />{{ clock(current.open, true) }} – {{ clock(current.close, true) }}</span
-      ><span
-        ><SpotIcon
+        <MapPin :size="16" />
+        {{ locations[current.id]?.address }}
+        <ArrowUpRight :size="14" />
+      </a>
+
+      <span>
+        <Clock3 :size="16" />
+        <span>{{ clock(current.open, true) }} – {{ clock(current.close, true) }}</span>
+      </span>
+
+      <span>
+        <SpotIcon
           :place="current"
           :size="16"
-        />{{ current.activities.join(" · ") }}</span
-      >
+        />
+        <span>{{ current.activities.join(" · ") }}</span>
+      </span>
     </div>
   </div>
+
   <div class="spot-actions">
     <button
       class="primary"
       @click="panel = 'visit'"
     >
-      <CalendarPlus :size="17" />Plan a visit</button
-    ><button
+      <CalendarPlus :size="17" />
+      Plan a visit
+    </button>
+
+    <button
       class="secondary"
       @click="compare(current)"
     >
-      <ChartNoAxesColumn :size="17" />Compare
+      <ChartNoAxesColumn :size="17" />
+      Compare
     </button>
   </div>
+
   <SpaceSelector
     :place="current"
     :overall="overall"
   />
+
   <section class="detail-section">
     <h3 class="chart-heading">
       {{ space || "Overall" }} · {{ clock(time) }}
       <span
         class="occupancy"
         :class="level(currentReading)"
-        >{{ capacity(currentReading, forecast) }}</span
       >
+        {{ capacity(currentReading, forecast) }}
+      </span>
     </h3>
+
     <div
       class="bars"
       :class="{ 'has-now': day === today }"
@@ -121,40 +150,55 @@
           v-if="isNow"
           class="now-marker"
           aria-hidden="true"
-          >Now</i
         >
+          Now
+        </i>
       </button>
     </div>
-    <div class="axis"><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>12 AM</span></div>
+
+    <div class="axis">
+      <span>6 AM</span>
+      <span>12 PM</span>
+      <span>6 PM</span>
+      <span>12 AM</span>
+    </div>
+
     <p
       v-if="active.length"
       class="in-session"
     >
-      <CalendarDays :size="16" /><b>{{ active[0]?.title }}</b> adds
-      {{ (overall ?? 0) - (typical(current, day, time) ?? 0) }} percentage points overall until
+      <CalendarDays :size="16" />
+      <b>{{ active[0]?.title }}</b>
+      adds {{ (overall ?? 0) - (typical(current, day, time) ?? 0) }} percentage points overall until
       {{ clock(active[0]!.end) }}.
     </p>
+
     <p v-else>
       {{ overall === null ? "Closed at this time." : "Typical activity for this time. No events in progress." }}
     </p>
+
     <button
       v-if="next && level(currentReading) !== 'Quiet'"
       class="text-btn"
       @click="emit('chooseTime', next)"
     >
-      Next quiet time · {{ clock(next) }} <ChevronRight :size="16" />
+      Next quiet time · {{ clock(next) }}
+      <ChevronRight :size="16" />
     </button>
   </section>
+
   <section class="detail-section">
     <h3>Amenities</h3>
     <div class="tags">
       <span
         v-for="i in current.extras"
         :key="i"
-        >{{ amenities[i] }}</span
       >
+        {{ amenities[i] }}
+      </span>
     </div>
   </section>
+
   <section class="detail-section">
     <h3>Events here</h3>
     <button
@@ -163,17 +207,19 @@
       class="mini-event"
       @click="showEvent(e)"
     >
-      <span
-        ><strong>{{ e.title }}</strong
-        ><small>{{ clock(e.start) }} – {{ clock(e.end) }} · {{ e.room }}</small></span
-      ><ChevronRight :size="18" />
+      <span>
+        <strong>{{ e.title }}</strong>
+        <small>{{ clock(e.start) }} – {{ clock(e.end) }} · {{ e.room }}</small>
+      </span>
+      <ChevronRight :size="18" />
     </button>
     <p v-if="!related.length">No events scheduled here this day.</p>
     <button
       class="text-btn"
       @click="navigate('Events')"
     >
-      Browse all events <ChevronRight :size="16" />
+      Browse all events
+      <ChevronRight :size="16" />
     </button>
   </section>
 </template>

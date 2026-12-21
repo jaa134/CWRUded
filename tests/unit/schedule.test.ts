@@ -22,6 +22,7 @@ test("restore old visits once, retain distinct floors and ignore invalid entries
     title: "Read",
     space: "3rd floor",
   };
+
   const plan = restorePlan([
     { ...visit, start: 11, end: 12, space: "Basement" },
     visit,
@@ -33,16 +34,19 @@ test("restore old visits once, retain distinct floors and ignore invalid entries
     { ...visit, event: true },
     null,
   ]);
+
   assert.deepEqual(
     plan.map((s) => s.space),
     ["3rd floor", "Basement"],
   );
+
   assert.equal(plan[0]!.id, visitId(visit));
   assert.deepEqual(restorePlan(plan), plan);
 });
 
 test("overlap detection keeps track of a long visit spanning several shorter ones", () => {
   const visit = { day: 0, location: "ksl", title: "Study" };
+
   const entries = [
     { ...visit, id: "long", start: 10, end: 14 },
     { ...visit, id: "early", start: 10.5, end: 11 },
@@ -50,5 +54,6 @@ test("overlap detection keeps track of a long visit spanning several shorter one
     { ...visit, id: "after", start: 14, end: 15 },
     { ...visit, id: "tomorrow", day: 1, start: 10, end: 14 },
   ];
+
   assert.deepEqual(conflictingIds(entries), new Set(["long", "early", "late"]));
 });

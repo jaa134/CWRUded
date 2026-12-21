@@ -27,6 +27,7 @@ function bundle(images) {
   directory.writeUInt16LE(1, 2);
   directory.writeUInt16LE(images.length, 4);
   let offset = directory.length;
+
   for (const [i, image] of images.entries()) {
     const entry = 6 + i * 16;
     directory[entry] = image.readUInt32BE(16);
@@ -37,27 +38,35 @@ function bundle(images) {
     directory.writeUInt32LE(offset, entry + 12);
     offset += image.length;
   }
+
   return Buffer.concat([directory, ...images]);
 }
+
 async function icons(page) {
   async function render(svg, size, file) {
     await page.setViewportSize({ width: size, height: size });
     await page.setContent(`<!doctype html><style>body{margin:0}body>svg{width:100%;display:block}</style>${svg}`);
     return page.screenshot({ path: "public/" + file, omitBackground: true });
   }
+
   await writeFile("public/favicon.svg", favicon);
   const tabs = [];
+
   for (const size of [16, 32, 48]) {
     tabs.push(await render(favicon, size, `favicon-${size}x${size}.png`));
   }
+
   await writeFile("public/favicon.ico", bundle(tabs));
+
   for (const size of [120, 152, 167, 180]) {
     await render(square, size, size === 180 ? "apple-touch-icon.png" : `apple-touch-icon-${size}.png`);
   }
+
   for (const size of [192, 512]) {
     await render(mark, size, `icon-${size}.png`);
     await render(maskable, size, `icon-maskable-${size}.png`);
   }
+
   // Use the same symbols for the operating system's shortcuts and the app.
   for (const [key, icon] of Object.entries({ quiet: Headphones, events: CalendarDays, trends: ChartNoAxesColumn })) {
     const glyph = await renderToString(h(icon, { size: 56, x: 22, y: 22, color: "white" }));
@@ -70,10 +79,12 @@ async function sharing(page) {
     "node_modules/@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2",
     "base64",
   );
+
   const library = place("ksl");
   const hour = 11;
   const floors = rooms(library, today, hour);
   const template = await readFile("scripts/study-card.html", "utf8");
+
   const html = template
     .replace("{{font}}", outfit)
     .replace("{{mark}}", mark)
@@ -88,8 +99,10 @@ async function sharing(page) {
         )
         .join(""),
     );
+
   await page.setContent(html);
   await page.evaluate(() => document.fonts.ready);
+
   for (const [name, width, height] of [
     ["wide", 1200, 600],
     ["square", 1080, 1080],
@@ -100,6 +113,7 @@ async function sharing(page) {
 }
 
 const browser = await chromium.launch();
+
 try {
   const page = await browser.newPage();
   await icons(page);

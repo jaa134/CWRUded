@@ -4,21 +4,27 @@
   import { clock, dayLabel, timeStep } from "~/lib/time";
   import { eventsById } from "~/data/events";
   import { conflictingIds, type Slot } from "~/lib/schedule";
+
   const { day, time, plan, showPlace, showEvent, panel, toggleSlot, navigate } = useCampus();
+
   const schedule = computed(() => plan.value.filter((s) => s.day === day.value));
   const conflicts = computed(() => conflictingIds(schedule.value));
+
   const otherDays = computed(() => [...new Set(plan.value.map((entry) => entry.day))].filter((d) => d !== day.value));
 
   function open(entry: Slot) {
     const event = entry.event && eventsById.get(entry.id);
+
     if (event) {
       showEvent(event);
       return;
     }
+
     time.value = Math.floor(entry.start / timeStep) * timeStep;
     showPlace(place(entry.location), entry.space);
   }
 </script>
+
 <template>
   <div class="page-wrap day-page">
     <div class="page-title">
@@ -33,17 +39,22 @@
           }}
         </p>
       </div>
+
       <div class="spot-actions">
         <button
           class="secondary"
           @click="navigate('Events')"
         >
-          <CalendarDays :size="17" />Events</button
-        ><button
+          <CalendarDays :size="17" />
+          Events
+        </button>
+
+        <button
           class="primary"
           @click="panel = 'visit'"
         >
-          <CalendarPlus :size="17" />Plan a visit
+          <CalendarPlus :size="17" />
+          Plan a visit
         </button>
       </div>
     </div>
@@ -59,9 +70,11 @@
         class="primary"
         @click="panel = 'break'"
       >
-        <Coffee :size="17" />Plan a break
+        <Coffee :size="17" />
+        Plan a break
       </button>
     </div>
+
     <div
       v-else
       class="card schedule"
@@ -76,26 +89,41 @@
           class="plan-main"
           @click="open(s)"
         >
-          <span class="event-time"
-            ><b>{{ clock(s.start) }}</b
-            ><small>{{ clock(s.end) }}</small></span
-          ><span
+          <span class="event-time">
+            <b>{{ clock(s.start) }}</b>
+            <small>{{ clock(s.end) }}</small>
+          </span>
+
+          <span
             class="time-node"
             aria-hidden="true"
-          /><img
+          />
+
+          <img
             class="plan-image"
             :src="'/spots/thumbs/' + s.location + '.webp'"
             alt=""
-          /><span class="event-name"
-            ><strong>{{ s.title }}</strong
-            ><small><MapPin :size="14" /> {{ place(s.location).name }}{{ s.space ? " · " + s.space : "" }}</small
-            ><span
+          />
+
+          <span class="event-name">
+            <strong>{{ s.title }}</strong>
+            <small>
+              <MapPin :size="14" />
+              {{ place(s.location).name }}{{ s.space ? " · " + s.space : "" }}
+            </small>
+
+            <span
               v-if="conflicts.has(s.id)"
               class="overlap"
-              ><TriangleAlert :size="15" /> Time conflict</span
-            ></span
-          ><span class="duration">{{ Math.round((s.end - s.start) * 60) }} min</span><ChevronRight :size="18" />
+            >
+              <TriangleAlert :size="15" />
+              Time conflict
+            </span>
+          </span>
+          <span class="duration">{{ Math.round((s.end - s.start) * 60) }} min</span>
+          <ChevronRight :size="18" />
         </button>
+
         <button
           class="icon-btn"
           :aria-label="'Remove ' + s.title"
@@ -105,12 +133,13 @@
         </button>
       </div>
     </div>
+
     <div
       v-if="otherDays.length"
       class="tags"
     >
-      <span>Also planned</span
-      ><button
+      <span>Also planned</span>
+      <button
         v-for="d in otherDays"
         :key="d"
         class="secondary"

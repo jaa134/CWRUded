@@ -14,8 +14,10 @@
   import { place } from "./data/places";
   import { initialFilters } from "./lib/directory";
   import type { Page } from "./composables/useCampus";
+
   const { page, navigate, panel, day, localOnly, selected, settings, expanded } = useCampus();
   const { dark, label: appearanceLabel, toggle } = useAppearance();
+
   const nav = [
     ["Explore", MapIcon],
     ["Trends", ChartNoAxesColumn],
@@ -23,16 +25,19 @@
     ["Saved", Bookmark],
     ["My day", CalendarCheck],
   ] as const;
+
   function go(label: Page) {
     if (page.value === label && label === "Explore") settings.value = initialFilters();
     navigate(label);
   }
+
   function keydown(e: KeyboardEvent) {
     if (e.key === "Escape" && !panel.value) {
       if (selected.value) selected.value = undefined;
       else if (expanded.value) expanded.value = false;
     }
   }
+
   // Firefox can leave a tabbed-to row partly outside its scroll pane.
   function revealFocus({ target }: FocusEvent) {
     if (!(target instanceof HTMLElement) || !target.matches(":focus-visible")) return;
@@ -40,16 +45,21 @@
     const control = target.closest(".search, .sort") ?? target;
     control.scrollIntoView({ block: "nearest", inline: "nearest" });
   }
+
   useCampusStorage();
+
   onMounted(() => {
     const shortcut = new URLSearchParams(window.location.search).get("view");
     if (shortcut === "quiet") panel.value = "quiet";
     if (shortcut === "trends") go("Trends");
     if (shortcut === "events") go("Events");
+
     window.addEventListener("keydown", keydown);
   });
+
   onBeforeUnmount(() => window.removeEventListener("keydown", keydown));
 </script>
+
 <template>
   <div
     class="app-frame"
@@ -66,8 +76,12 @@
           width="35"
           height="35"
           alt=""
-        /><span>CWRU<span>ded</span></span>
+        />
+
+        <!-- prettier-ignore -->
+        <span>CWRU<span>ded</span></span>
       </button>
+
       <nav aria-label="Main">
         <button
           v-for="[label, icon] of nav"
@@ -78,24 +92,32 @@
           <component
             :is="icon"
             :size="20"
-          />{{ label }}
+          />
+          {{ label }}
         </button>
       </nav>
+
       <div class="header-actions">
         <button
           class="demo"
           aria-label="About demo data"
           @click="panel = 'about'"
         >
-          <Info :size="15" /><span>Demo<span class="long"> data</span></span>
+          <Info :size="15" />
+          <!-- prettier-ignore -->
+          <span>Demo<span class="long"> data</span></span>
         </button>
+
         <button
           class="date-button"
           :class="{ accent: day !== today }"
           @click="panel = 'date'"
         >
-          <CalendarDays :size="17" />{{ dayLabel(day) }}<ChevronDown :size="15" />
+          <CalendarDays :size="17" />
+          {{ dayLabel(day) }}
+          <ChevronDown :size="15" />
         </button>
+
         <button
           class="mode-switch icon-btn"
           :aria-label="appearanceLabel"
@@ -106,7 +128,9 @@
             v-if="dark"
             :size="19"
             aria-hidden="true"
-          /><Moon
+          />
+
+          <Moon
             v-else
             :size="19"
             aria-hidden="true"
@@ -114,12 +138,14 @@
         </button>
       </div>
     </header>
+
     <main
       v-if="page === 'Explore'"
       class="explorer"
     >
       <ExploreView :current="selected ? place(selected) : undefined" />
     </main>
+
     <main
       v-else
       :key="page"
@@ -138,6 +164,7 @@
             >
               This view couldn’t load. Check your connection and reload to try again.
             </p>
+
             <button
               class="secondary"
               @click="navigate('Explore')"
@@ -148,6 +175,7 @@
         </template>
       </NuxtErrorBoundary>
     </main>
+
     <div
       v-if="localOnly"
       class="storage-note"
@@ -155,6 +183,7 @@
     >
       Storage unavailable. Changes last until you reload.
     </div>
+
     <CampusDialog
       v-if="panel"
       :key="panel"

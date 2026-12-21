@@ -7,12 +7,15 @@
 
   const { quiet } = defineProps<{ quiet: boolean }>();
   const { day, time, plan, showPlace, showEvent, toggleSlot, navigate } = useCampus();
+
   const routeFields = [
     ["from", "From"],
     ["to", "Next stop"],
   ] as const;
+
   const matches = ref<HTMLElement>();
   const publicActivities = activities.filter((a) => a !== "Housing");
+
   const prefs = reactive<Preferences>({
     activity: quiet ? "Study" : "Any",
     extras: [],
@@ -23,16 +26,20 @@
     to: "nord",
     quiet,
   });
+
   const results = computed(() =>
     places
       .map((p) => matchSpot(p, prefs))
       .filter((x) => !!x)
       .sort((a, b) => (prefs.quiet ? a.peak - b.peak : b.minutes - a.minutes || a.peak - b.peak)),
   );
+
   const attending = computed(() => possibleEvents(prefs));
 
   type Match = (typeof results.value)[number];
+
   const plannedIds = computed(() => new Set(plan.value.map((slot) => slot.id)));
+
   defineExpose({ matches, count: computed(() => results.value.length) });
 
   function locate(match: Match) {
@@ -43,6 +50,7 @@
 
   function planSpot(match: Match) {
     day.value = prefs.day;
+
     if (!plannedIds.value.has(match.id)) {
       toggleSlot({
         id: match.id,
@@ -54,6 +62,7 @@
         title: prefs.activity === "Study" ? "Study session" : prefs.quiet ? "Quiet time" : "Campus break",
       });
     }
+
     navigate("My day");
   }
 </script>
@@ -61,11 +70,13 @@
 <template>
   <p v-if="quiet">Find spaces below 40% for your whole visit. Amenities are listed by building.</p>
   <p v-else>Allow at least 10 minutes at your stop plus time for both walks.</p>
+
   <VisitTimeFields
     v-model:day="prefs.day"
     v-model:start="prefs.start"
     v-model:duration="prefs.duration"
   />
+
   <div
     v-if="!quiet"
     class="form-grid"
@@ -87,6 +98,7 @@
       </select>
     </label>
   </div>
+
   <div>
     <h3>Activity</h3>
     <div class="chips">
@@ -100,7 +112,9 @@
       </button>
     </div>
   </div>
+
   <AmenityPicker v-model="prefs.extras" />
+
   <div v-if="!quiet && attending.length">
     <h3>Events that fit</h3>
     <button
@@ -109,9 +123,11 @@
       class="mini-event"
       @click="showEvent(e)"
     >
-      {{ e.title }} · {{ clock(e.start) }}<ChevronRight :size="18" />
+      {{ e.title }} · {{ clock(e.start) }}
+      <ChevronRight :size="18" />
     </button>
   </div>
+
   <div
     ref="matches"
     class="match-list"
@@ -129,28 +145,39 @@
         alt=""
         class="match-image"
       />
+
       <button
         class="match-name"
         @click="locate(match)"
       >
-        <b>{{ match.destination.name }}{{ match.space ? " · " + match.space : "" }}</b
-        ><span
+        <b>{{ match.destination.name }}{{ match.space ? " · " + match.space : "" }}</b>
+        <span
           class="occupancy"
           :class="level(match.peak)"
-          ><i class="dot" />{{ capacity(match.peak, isForecast(prefs.day, match.end)) }} peak ·
-          {{ match.minutes }} min</span
         >
-        <small v-if="!prefs.quiet"
-          >Est. walk · {{ match.before }} min there, {{ match.after }} min to {{ place(prefs.to).short }}</small
-        >
+          <i class="dot" />
+          {{ capacity(match.peak, isForecast(prefs.day, match.end)) }} peak · {{ match.minutes }} min
+        </span>
+
+        <small v-if="!prefs.quiet">
+          Est. walk · {{ match.before }} min there, {{ match.after }} min to {{ place(prefs.to).short }}
+        </small>
       </button>
+
       <button
         class="secondary"
         :aria-label="(plannedIds.has(match.id) ? 'View visit to ' : 'Plan visit to ') + match.destination.name"
         @click="planSpot(match)"
       >
-        <template v-if="plannedIds.has(match.id)"><Check :size="16" />Planned</template
-        ><template v-else><Plus :size="16" />Plan</template>
+        <template v-if="plannedIds.has(match.id)">
+          <Check :size="16" />
+          Planned
+        </template>
+
+        <template v-else>
+          <Plus :size="16" />
+          Plan
+        </template>
       </button>
     </div>
   </div>

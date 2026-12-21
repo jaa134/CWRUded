@@ -33,49 +33,63 @@ function meetsPreferences(destination: Place, prefs: Preferences) {
 
 export function matchSpot(destination: Place, prefs: Preferences) {
   if (!meetsPreferences(destination, prefs)) return;
+
   const before = prefs.quiet ? 0 : walkingMinutes(place(prefs.from), destination);
   const after = prefs.quiet ? 0 : walkingMinutes(destination, place(prefs.to));
   const minutes = prefs.duration - before - after;
+
   if (minutes < 10) return;
+
   const start = prefs.start + before / 60;
   const end = prefs.start + (prefs.duration - after) / 60;
+
   if (start < destination.open || end > destination.close) return;
 
   const spaces = prefs.quiet && prefs.activity === "Study" ? breakdowns[destination.id]?.spaces : undefined;
   const candidates = spaces?.flatMap((room, index) => (room.study ? [{ index, name: room.name, peak: 0 }] : [])) ?? [];
   let peak = 0;
+
   // A single floor must stay quiet for the whole visit. Sample all candidates
   // together and stop once every option has exceeded the quiet threshold.
   for (let minute = 0; minute < minutes; minute++) {
     const time = start + minute / 60;
     const overall = crowd(destination, prefs.day, time);
     peak = Math.max(peak, overall ?? 100);
+
     if (candidates.length) {
       const levels = rooms(destination, prefs.day, time, overall);
+
       for (const candidate of candidates) {
         candidate.peak = Math.max(candidate.peak, levels[candidate.index]?.level ?? 100);
       }
     }
+
     if (prefs.quiet && level(peak) !== "Quiet" && candidates.every((option) => level(option.peak) !== "Quiet")) return;
   }
 
   let space: string | undefined;
+
   for (const candidate of candidates) {
     if (candidate.peak < peak) {
       peak = candidate.peak;
       space = candidate.name;
     }
   }
+
   const id = visitId({ day: prefs.day, start, end, location: destination.id, space });
+
   return { id, destination, space, start, end, peak, before, after, minutes };
 }
 
 export function possibleEvents(prefs: Preferences): CampusEvent[] {
   const from = place(prefs.from);
   const to = place(prefs.to);
+
   return events.filter((event) => {
     if (event.day !== prefs.day) return false;
+
     const destination = place(event.location);
+
     return (
       meetsPreferences(destination, prefs) &&
       event.start >= prefs.start + walkingMinutes(from, destination) / 60 &&

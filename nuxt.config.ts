@@ -1,9 +1,12 @@
 const siteUrl = process.env.NUXT_PUBLIC_SITE_URL;
 const title = "CWRUded · Explore campus";
+
 const description =
   "See how busy campus gets at Case Western Reserve University. Find quiet study spaces by floor, compare places and plan your day with simulated data.";
+
 const imageUrl = (file: string) =>
   siteUrl ? new URL("/" + file, siteUrl).href : "https://raw.githubusercontent.com/jaa134/CWRUded/main/public/" + file;
+
 const imageAlt =
   "CWRUded campus map with sample crowd levels at Kelvin Smith Library, Thwing Center and nearby buildings.";
 
