@@ -10,6 +10,7 @@
     places,
     level,
     capacity,
+    isForecast,
     crowd,
     activities,
     amenities,
@@ -166,16 +167,9 @@
           v-if="photo"
           class="full-photo"
           :src="'/spots/' + selected + '.webp'"
-          :alt="'Photo of ' + place(selected).name"
+          :alt="photo.alt ?? 'Photo of ' + place(selected).name"
         />
         <div class="address-card">
-          <img
-            v-if="!photo"
-            :src="'/spots/thumbs/' + selected + '.webp'"
-            alt=""
-            width="86"
-            height="74"
-          />
           <div>
             <strong>{{ destination.address }}</strong>
             <span
@@ -227,6 +221,10 @@
         <p>
           All events, hours, amenities and crowd estimates are fictional. Percentages show simulated occupancy. Quiet
           means under 40%, moderate is 40–69%, and busy is 70% or higher.
+        </p>
+        <p>
+          Now is fixed at Wednesday, September 16 at {{ clock(now) }}. The ≈ symbol and dashed charts mark forecasts
+          after that time.
         </p>
         <p>
           The map uses
@@ -296,7 +294,9 @@
           ><span
             class="occupancy"
             :class="level(crowd(place(event.location), event.day, event.start))"
-            ><i class="dot" />{{ capacity(crowd(place(event.location), event.day, event.start)) }}</span
+            ><i class="dot" />{{
+              capacity(crowd(place(event.location), event.day, event.start), isForecast(event.day, event.start))
+            }}</span
           >
         </div>
         <button
@@ -510,7 +510,8 @@
                 ><span
                   class="occupancy"
                   :class="level(r.peak)"
-                  ><i class="dot" />{{ capacity(r.peak) }} peak · {{ r.minutes }} min</span
+                  ><i class="dot" />{{ capacity(r.peak, isForecast(prefs.day, r.end)) }} peak ·
+                  {{ r.minutes }} min</span
                 >
                 <small v-if="!prefs.quiet"
                   >Est. walk · {{ r.before }} min there, {{ r.after }} min to {{ place(prefs.to).short }}</small

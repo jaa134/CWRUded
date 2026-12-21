@@ -580,7 +580,9 @@ nav button[aria-current]:after {
   align-items: stretch;
 }
 .bars button {
+  position: relative;
   flex: 1;
+  min-width: 0;
   display: flex;
   align-items: end;
   padding: 0 1px;
@@ -591,9 +593,46 @@ nav button[aria-current]:after {
   border-radius: 3px;
   opacity: 0.78;
 }
+.bars .forecast span {
+  opacity: 1;
+  border: 1px dashed var(--label);
+  background: color-mix(in srgb, var(--color) 26%, transparent);
+}
 .bars button:is(:hover, [aria-pressed="true"]) span {
   opacity: 1;
   outline: 2px solid var(--ink);
+}
+/* The Now marker stays put while the selection moves. */
+.bars.has-now {
+  margin-top: 32px;
+}
+.plot.has-now {
+  margin-top: 38px;
+}
+.now-marker {
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  height: 19px;
+  transform: translateX(-50%);
+  border-radius: 5px;
+  background: var(--pale);
+  color: var(--blue);
+  padding: 0 6px;
+  font-size: 11px;
+  font-weight: 760;
+  font-style: normal;
+  line-height: 19px;
+  pointer-events: none;
+}
+.now-marker::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  height: var(--guide-height, 94px);
+  border-left: 1px dashed var(--blue);
+  opacity: 0.72;
 }
 .axis {
   display: flex;
@@ -1368,13 +1407,6 @@ nav button[aria-current]:after {
   font-weight: 660;
   border-radius: 12px;
   gap: 5px;
-}
-.address-card {
-  gap: 14px;
-}
-.address-card img {
-  flex: none;
-  border-radius: 12px;
 }
 .address-card strong {
   font-size: 18px;

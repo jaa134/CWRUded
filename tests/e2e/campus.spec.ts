@@ -28,9 +28,9 @@ test("campus map, timeline and details", async ({ page, isMobile }) => {
   await button(page, "Saved").click();
   await expect(page.locator(".place-row")).toHaveCount(1);
   await button(page, "Compare places").click();
-  await expect(page.locator(".plot path")).toHaveCount(1);
+  await expect(page.locator(".plot .series")).toHaveCount(1);
   await button(page, "Add place").click();
-  await expect(page.locator(".plot path")).toHaveCount(2);
+  await expect(page.locator(".plot .series")).toHaveCount(2);
   await page.getByLabel("Compare at time").press("ArrowRight");
   await expect(page.locator(".chart-title")).toContainText("1:00 PM");
 });

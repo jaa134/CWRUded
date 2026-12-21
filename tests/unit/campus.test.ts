@@ -1,7 +1,20 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { activeEvents, clock, crowd, events, hours, level, places, place } from "../../app/data/campus";
+import {
+  activeEvents,
+  capacity,
+  isForecast,
+  today,
+  now,
+  clock,
+  crowd,
+  events,
+  hours,
+  level,
+  places,
+  place,
+} from "../../app/data/campus";
 import { conflict, matchSpot, possibleEvents, type Preferences } from "../../app/lib/planning";
 import { locations, walkingDirections } from "../../app/data/locations";
 import { photos } from "../../app/data/photos";
@@ -95,18 +108,26 @@ test("a quiet study floor can qualify even when the building is moderate", () =>
   assert.equal(level(crowd(place("ksl"), 2, 10)), "Moderate");
 });
 
-test("each place has directions and a credited photo or a campus address card", () => {
+test("each place has directions and a credited photo", () => {
   assert.deepEqual(Object.keys(locations).sort(), places.map((p) => p.id).sort());
   for (const p of places) {
     const location = locations[p.id]!;
     assert.ok(location.address);
     assert.ok(new URL(walkingDirections(p.id)).searchParams.get("destination")?.startsWith(location.address));
     const photo = photos[p.id];
-    if (photo) {
-      assert.match(photo.source, /^https:\/\//);
-      assert.ok(photo.credit && photo.link);
-    } else {
-      assert.ok(location.code && location.hint && location.marker);
-    }
+    assert.ok(photo, p.name);
+    assert.match(photo.source, /^https:\/\//);
+    assert.ok(photo.credit && photo.link);
   }
+});
+
+test("forecasts are relative to the simulated week and leave closed places alone", () => {
+  assert.equal(isForecast(today - 1, 23.5), false);
+  assert.equal(isForecast(today, now - 0.5), false);
+  assert.equal(isForecast(today, now), false);
+  assert.equal(isForecast(today, now + 0.5), true);
+  assert.equal(isForecast(today + 1, 6), true);
+  assert.equal(capacity(42, true), "≈\u00a042%");
+  assert.equal(capacity(42), "42%");
+  assert.equal(capacity(null, true), "Closed");
 });

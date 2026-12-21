@@ -1,4 +1,4 @@
-export const photos: Record<string, { credit: string; source: string; link: string } | undefined> = {
+export const photos: Record<string, { credit: string; source: string; link: string; alt?: string } | undefined> = {
   ksl: {
     credit: "Usaf 1832",
     source: "https://commons.wikimedia.org/wiki/File:Kelvin_Smith_Library_Case_Western_Reserve_University.jpg",
@@ -171,5 +171,23 @@ export const photos: Record<string, { credit: string; source: string; link: stri
     credit: "Erik Drost",
     source: "https://commons.wikimedia.org/wiki/File:Art_museum_and_lagoon.jpg",
     link: "CC BY 2.0",
+  },
+  wade: {
+    credit: "WOIO · Cleveland 19",
+    source: "https://www.cleveland19.com/story/26074393/increased-security-at-cwru-after-students-robbed/",
+    link: "View source",
+    alt: "The approach to Wade Commons, a low building beyond the tree-lined path",
+  },
+  bingham: {
+    credit: "CWRU University Archives",
+    source: "https://case.edu/its/archives/Buildings/binmec.htm",
+    link: "View source",
+    alt: "Historical view of the Bingham Building facing the Case Quad",
+  },
+  millis: {
+    credit: "CWRU Department of Chemistry",
+    source: "https://chemistry.case.edu/about/find/",
+    link: "View source",
+    alt: "Shared entrance to the Pytte Science Center through Hovorka Atrium",
   },
 };

@@ -37,6 +37,8 @@
   const emit = defineEmits<{ select: [p: Place] }>();
   const day = defineModel<number>("day", { required: true });
   const time = defineModel<number>("time", { required: true });
+  const ticks = computed(() => [6, 9, day.value === today ? now : 12, 15, 18, 21, 23.5]);
+  const isNow = (hour: number) => day.value === today && hour === now;
   const is3d = defineModel<boolean>("three", { required: true });
   const canvas = ref<HTMLCanvasElement>();
   const frame = ref<HTMLElement>();
@@ -50,7 +52,7 @@
   const failed = ref(false);
   const playing = ref(false);
   const dark = useState<boolean>("dark");
-  const { panel } = useCampus();
+  const { panel, forecast } = useCampus();
   watch(panel, stop);
   watch(() => props.selected, stop);
   let timer: ReturnType<typeof setInterval> | undefined;
@@ -319,9 +321,13 @@
       class="map-pin"
       :data-place="pin.p.id"
       :data-size="pin.variant"
-      :class="[level(pin.n), { focused: selected?.id === pin.p.id }]"
+      :class="[level(pin.n), { focused: selected?.id === pin.p.id, forecast: forecast && pin.n !== null }]"
       :style="position(pin.badge)"
-      :aria-label="pin.p.name + ' · ' + (pin.n === null ? 'Closed' : level(pin.n) + ' ' + capacity(pin.n))"
+      :aria-label="
+        pin.p.name +
+        ' · ' +
+        (pin.n === null ? 'Closed' : (forecast ? 'Forecast · ' : '') + level(pin.n) + ' ' + capacity(pin.n))
+      "
       @click="emit('select', pin.p)"
     >
       <span class="pin-badge">
@@ -330,7 +336,7 @@
           :place="pin.p"
           :size="16"
         />
-        <span v-if="pin.variant !== 'icon'">{{ capacity(pin.n) }}</span>
+        <span v-if="pin.variant !== 'icon'">{{ capacity(pin.n, forecast) }}</span>
       </span>
       <span
         v-if="pin.label"
@@ -433,9 +439,11 @@
         <strong>{{ clock(time) }}</strong><button
           v-if="time !== now || day !== today"
           class="reset-time"
+          aria-label="Reset"
+          title="Reset to demo time"
           @click="resetTime"
         >
-          <RefreshCcw :size="11" />Reset</button
+          <RefreshCcw :size="11" />{{ forecast ? "Forecast" : "Reset" }}</button
         ><small v-else>Demo time</small>
       </div>
       <div class="timeline">
@@ -443,7 +451,7 @@
           v-model.number="time"
           type="range"
           aria-label="Campus time"
-          :aria-valuetext="clock(time)"
+          :aria-valuetext="clock(time) + (forecast ? ' forecast' : isNow(time) ? ' now' : '')"
           min="6"
           max="23.5"
           step=".5"
@@ -452,14 +460,17 @@
         />
         <div>
           <button
-            v-for="n in [6, 9, 12, 15, 18, 21, 23.5]"
+            v-for="n in ticks"
             :key="n"
+            :class="{ 'now-tick': isNow(n) }"
+            :style="{ left: ((n - 6) / 17.5) * 100 + '%' }"
+            :title="isNow(n) ? 'Now · ' + clock(n) : undefined"
             @click="
               stop();
               time = n;
             "
           >
-            {{ n === 23.5 ? "11:30 PM" : clock(n, true) }}
+            {{ isNow(n) ? "Now" : clock(n, true) }}
           </button>
         </div>
       </div>

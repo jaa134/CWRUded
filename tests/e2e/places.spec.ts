@@ -1,6 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
 import { places, place } from "../../app/data/campus";
-import { photos } from "../../app/data/photos";
 import { projection } from "../../app/lib/scene";
 
 const click = (page: Page, name: string) => page.getByRole("button", { name, exact: true }).click();
@@ -60,8 +59,8 @@ test("the expanded campus directory, icons and sharing metadata ship in the stat
   const failed = await page.evaluate(
     async (items) => {
       const failures: string[] = [];
-      for (const { id, hasPhoto } of items)
-        for (const folder of hasPhoto ? ["/spots/", "/spots/thumbs/"] : ["/spots/thumbs/"]) {
+      for (const id of items)
+        for (const folder of ["/spots/", "/spots/thumbs/"]) {
           const im = new Image();
           im.src = folder + id + ".webp";
           try {
@@ -72,7 +71,7 @@ test("the expanded campus directory, icons and sharing metadata ship in the stat
         }
       return failures;
     },
-    places.map((p) => ({ id: p.id, hasPhoto: !!photos[p.id] })),
+    places.map((p) => p.id),
   );
   expect(failed).toEqual([]);
   expect(
@@ -94,7 +93,7 @@ test("find a building by its class code or address and get walking directions", 
   await search.fill("2104 Adelbert");
   await page.locator(".place-main").click();
   if (isMobile) await click(page, "View details and activity");
-  await click(page, "Find Bingham Building");
+  await click(page, "View photo of Bingham Building");
   await expect(page.locator(".address-card")).toContainText("BING");
   await expect(page.locator(".address-card")).toContainText("2104 Adelbert Road");
   await expect(page.getByRole("link", { name: "CWRU map" })).toHaveAttribute(
@@ -106,7 +105,7 @@ test("find a building by its class code or address and get walking directions", 
   );
   expect(url.searchParams.get("destination")).toBe("2104 Adelbert Road, Cleveland, OH 44106");
   expect(url.searchParams.get("travelmode")).toBe("walking");
-  await expect(page.locator(".full-photo")).toHaveCount(0);
+  await expect(page.locator(".full-photo")).toHaveAttribute("src", "/spots/bingham.webp");
 });
 
 test("tap a colored building when its label is hidden", async ({ page }) => {

@@ -1,7 +1,8 @@
 <script setup lang="ts">
   import { CalendarDays, MapPin, Clock3, ChevronRight, Check } from "@lucide/vue";
-  import { days, dayLabel, clock, events, place, places } from "../data/campus";
+  import { days, dayLabel, clock, events, place, places, today, now } from "../data/campus";
   const { day, time, plan, showEvent } = useCampus();
+  const atNow = computed(() => day.value === today && time.value === now);
   const agenda = ref<HTMLElement>();
   async function moreEvents(index: number) {
     day.value = index;
@@ -77,7 +78,7 @@
           :aria-pressed="when === w"
           @click="when = w"
         >
-          {{ w }}{{ w === "Happening now" ? " · " + clock(time) : "" }}
+          {{ w === "Happening now" ? (atNow ? "Happening now · " : "At ") + clock(time) : w }}
         </button>
       </div></template
     >
@@ -182,8 +183,7 @@
             <span
               v-if="e.day === day && e.start <= time && time < e.end"
               class="event-status"
-              >Happening now</span
-            ><Check
+              >{{ atNow ? "Happening now" : "At " + clock(time) }}</span><Check
               v-if="plan.some((s) => s.id === e.id)"
               :size="18"
               class="accent"

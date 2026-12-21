@@ -26,19 +26,19 @@ The simulated readings assume equal capacity across a building’s featured spac
 
 Walking directions send the destination to Google Maps when you follow the link. For a large site, a street address may take you to a different side of the building. Check posted signs for entrance changes and accessible routes.
 
-The directory includes 37 photographs. Three buildings use a card with the building code, street number and a landmark. These links open the corresponding university map entries.
+All 40 places have a local photo and a thumbnail. These three views benefit from a little context. The building names open the corresponding markers on the CWRU map.
 
-| Building                                                          | Code | What to look for                                                                                                         |
-| ----------------------------------------------------------------- | ---- | ------------------------------------------------------------------------------------------------------------------------ |
-| [Wade Commons](https://map.case.edu/?id=2244#!m/1046492)          | WADE | 11451 Juniper Road, home of the [North Area Office](https://case.edu/housing/services/residential-area-offices)          |
-| [Bingham Building](https://map.case.edu/?id=2244#!m/1046175)      | BING | 2104 Adelbert Road, on the [Case Quad](https://case.edu/news/notable-campus-sculpture-returns-case-quad) near A.W. Smith |
-| [Millis Science Center](https://map.case.edu/?id=2244#!m/1046160) | MILL | 2074 Adelbert Road, near [Hovorka Atrium](https://chemistry.case.edu/about/find/)                                        |
+| Building                                                          | Code | What to look for                                                                                                                                                                                                                                                              |
+| ----------------------------------------------------------------- | ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Wade Commons](https://map.case.edu/?id=2244#!m/1046492)          | WADE | 11451 Juniper Road. The [walkway photo](https://www.cleveland19.com/story/26074393/increased-security-at-cwru-after-students-robbed/) shows the low building beyond the trees. The [North Area Office](https://case.edu/housing/services/residential-area-offices) is inside. |
+| [Bingham Building](https://map.case.edu/?id=2244#!m/1046175)      | BING | 2104 Adelbert Road, on the Case Quad near A.W. Smith. The [university archives](https://case.edu/its/archives/Buildings/binmec.htm) show the original façade.                                                                                                                 |
+| [Millis Science Center](https://map.case.edu/?id=2244#!m/1046160) | MILL | 2074 Adelbert Road. The glass entrance at [Hovorka Atrium](https://chemistry.case.edu/about/find/) also serves Clapp and DeGrace.                                                                                                                                             |
 
 ## Photographs
 
 The [image credits](../public/photo-credits.txt) identify each photo, source, edits and available license. The same credits apply to photos in the README screenshots. For example, the [KSL exterior by Usaf 1832](https://commons.wikimedia.org/wiki/File:Kelvin_Smith_Library_Case_Western_Reserve_University.jpg) is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-The collection includes 23 Wikimedia Commons photographs, one CC0 photograph from Flickr and 13 campus and archive images. Rights vary. Mary Ann Sullivan permits personal or educational use of her [Clark Hall photographs](https://homepages.bluffton.edu/~SULLIVANM/ohio/cleveland/clark/hunt.html). Some university and archive previews have no stated open license. Confirm permission or replace those images before reuse outside this demo.
+The collection includes 23 Wikimedia Commons photographs, one CC0 photograph from Flickr and 16 campus, archive and news images. Rights vary. Mary Ann Sullivan permits personal or educational use of her [Clark Hall photographs](https://homepages.bluffton.edu/~SULLIVANM/ohio/cleveland/clark/hunt.html). Some campus, archive and news previews have no stated open license. Confirm permission or replace those images before reuse outside this demo.
 
 ## Map and fonts
 

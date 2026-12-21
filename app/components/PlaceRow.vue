@@ -2,7 +2,7 @@
   import { Bookmark } from "@lucide/vue";
   import { type Place, level, capacity, crowd } from "../data/campus";
   const props = defineProps<{ spot: Place }>();
-  const { day, time, showPlace, saved, toggleSaved } = useCampus();
+  const { day, time, forecast, showPlace, saved, toggleSaved } = useCampus();
   const n = computed(() => crowd(props.spot, day.value, time.value));
 </script>
 <template>
@@ -36,7 +36,7 @@
             class="meter"
             aria-hidden="true"
             ><i :style="{ width: n + '%' }" /></span
-          ><b>{{ level(n) }}</b> <span v-if="n !== null">{{ capacity(n) }}</span></span
+          ><b>{{ level(n) }}</b> <span v-if="n !== null">{{ capacity(n, forecast) }}</span></span
         >
       </span>
     </button>

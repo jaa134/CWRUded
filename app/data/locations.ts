@@ -64,7 +64,7 @@ export const locations: Record<string, Location> = {
     marker: 1046492,
     address: "11451 Juniper Road",
     code: "WADE",
-    hint: "Look for the North Area Office and package pickup on Juniper Road.",
+    hint: "Look for the low building at the bend in the path. Wade Commons is between Norton House and Denison Hall, just north of Raymond House.",
   },
   adelbert: { marker: 1046165, address: "2040 Adelbert Road", code: "ADEL" },
   gund: {
@@ -89,7 +89,7 @@ export const locations: Record<string, Location> = {
     marker: 1046175,
     address: "2104 Adelbert Road",
     code: "BING",
-    hint: "On the Case Quad, next to A.W. Smith and near Olin.",
+    hint: "On the Case Quad next to A.W. Smith, near Olin. This archive photo shows the original brick façade.",
   },
   olin: {
     marker: 1046176,
@@ -103,7 +103,7 @@ export const locations: Record<string, Location> = {
     marker: 1046160,
     address: "2074 Adelbert Road",
     code: "MILL",
-    hint: "Look for Hovorka Atrium at the Pytte Science Center.",
+    hint: "Look for the glass entrance to Hovorka Atrium on Adelbert Road. It serves Millis, Clapp and DeGrace.",
   },
   clark: { marker: 1046136, address: "11130 Bellflower Road", code: "CLRK" },
   kent: { marker: 1046178, address: "2100 Adelbert Road", code: "KHSM" },

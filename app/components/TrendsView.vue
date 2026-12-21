@@ -1,23 +1,50 @@
 <script setup lang="ts">
   import { ChevronRight, Plus, X, Bookmark, Clock3 } from "@lucide/vue";
-  import { places, place, crowd, clock, capacity, level, hours, dayLabel, activeEvents } from "../data/campus";
+  import {
+    places,
+    place,
+    crowd,
+    clock,
+    capacity,
+    level,
+    hours,
+    dayLabel,
+    activeEvents,
+    today,
+    now,
+    isForecast,
+  } from "../data/campus";
   import { quieter } from "../lib/planning";
-  const { time, day, compared, saved, showPlace } = useCampus();
+  const { time, day, forecast, compared, saved, showPlace } = useCampus();
   const colors = ["var(--plot-1)", "var(--plot-2)", "var(--plot-3)"];
+  const nowPosition = (hours.indexOf(now) / (hours.length - 1)) * 100 + "%";
+  function line(samples: (number | null)[], day: number, future: boolean) {
+    const points: string[] = [];
+    let drawing = false;
+    hours.forEach((hour, index) => {
+      const value = samples[index];
+      // Include Now on both segments so the forecast starts where the solid line ends.
+      const boundary = day === today && hour === now;
+      if (value == null || (!boundary && isForecast(day, hour) !== future)) {
+        drawing = false;
+        return;
+      }
+      points.push((drawing ? "L" : "M") + index * 20 + "," + (100 - value) * 2);
+      drawing = true;
+    });
+    return points.join(" ");
+  }
+
   const data = computed(() =>
     compared.value.map((id, i) => {
       const p = place(id);
       const n = crowd(p, day.value, time.value);
       const samples = hours.map((h) => crowd(p, day.value, h));
-      const path = samples
-        .map((value, index) =>
-          value === null ? "" : (samples[index - 1] == null ? "M" : "L") + index * 20 + "," + (100 - value) * 2,
-        )
-        .join(" ");
       return {
         p,
         n,
-        path,
+        past: line(samples, day.value, false),
+        future: line(samples, day.value, true),
         color: colors[i],
         next: quieter(p, day.value, time.value),
         event: activeEvents(p, day.value, time.value)[0],
@@ -76,7 +103,7 @@
               {{ p.short }}
             </option>
           </select>
-          <strong>{{ capacity(item.n) }}</strong>
+          <strong>{{ capacity(item.n, forecast) }}</strong>
           <button
             v-if="data.length > 1"
             :aria-label="'Remove ' + item.p.name"
@@ -95,10 +122,11 @@
       </div>
       <div class="chart-title">
         <h3>{{ clock(time) }}</h3>
-        <span>Occupancy · {{ dayLabel(day) }}</span>
+        <span>{{ forecast ? "Forecast" : "Occupancy" }} · {{ dayLabel(day) }}</span>
       </div>
       <div
         class="plot"
+        :class="{ 'has-now': day === today }"
         @pointerdown="scrub"
         @pointermove="$event.buttons === 1 && scrub($event)"
       >
@@ -108,22 +136,49 @@
           :style="{ top: 100 - n + '%' }"
           >{{ n }}%</span
         >
+        <div
+          v-if="day === today"
+          class="now-marker"
+          :style="{ left: nowPosition }"
+          aria-hidden="true"
+        >
+          Now
+        </div>
         <svg
           viewBox="0 0 700 200"
           preserveAspectRatio="none"
           role="img"
-          aria-label="Simulated occupancy by half hour"
+          :aria-label="
+            'Simulated occupancy by half hour. ' +
+            (day === today
+              ? 'Dashed forecasts after ' + clock(now) + '.'
+              : day > today
+                ? 'Forecast for the entire day.'
+                : 'Earlier readings.')
+          "
         >
-          <path
+          <g
             v-for="r in data"
             :key="r.p.id"
-            :d="r.path"
+            class="series"
             :stroke="r.color"
             stroke-width="3"
             fill="none"
             stroke-linejoin="round"
-            vector-effect="non-scaling-stroke"
-          />
+          >
+            <path
+              v-if="r.past"
+              :d="r.past"
+              vector-effect="non-scaling-stroke"
+            />
+            <path
+              v-if="r.future"
+              class="forecast"
+              :d="r.future"
+              stroke-dasharray="6 6"
+              vector-effect="non-scaling-stroke"
+            />
+          </g>
         </svg>
         <div
           class="cursor"
@@ -148,7 +203,7 @@
         class="compare-range"
         :style="{ '--progress': ((time - 6) / 17.5) * 100 + '%' }"
         aria-label="Compare at time"
-        :aria-valuetext="clock(time)"
+        :aria-valuetext="clock(time) + (forecast ? ' forecast' : '')"
       />
       <p class="quiet-forecast">
         <Clock3 :size="16" />
@@ -171,7 +226,7 @@
         <span
           :class="level(r.n)"
           class="occupancy"
-          ><i class="dot" />{{ capacity(r.n) }} {{ r.n === null ? "" : level(r.n) }}</span
+          ><i class="dot" />{{ capacity(r.n, forecast) }} {{ r.n === null ? "" : level(r.n) }}</span
         >
         <small v-if="r.event">{{ r.event.title }} ends at {{ clock(r.event.end) }}.</small>
         <small v-else>{{ r.next ? "Next quiet time · " + clock(r.next) : "No later quiet time today" }}</small>

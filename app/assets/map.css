@@ -57,6 +57,13 @@
 .pin-badge svg {
   stroke-width: 2.4;
 }
+/* Keep the same badge boxes as the timeline moves through Now. */
+.map-pin.forecast .pin-badge {
+  gap: 3px;
+  letter-spacing: -0.15px;
+  white-space: nowrap;
+  font-size: 13px;
+}
 .map-pin.Closed .pin-badge {
   font-size: 12px;
 }
@@ -110,6 +117,9 @@
   .pin-badge svg {
     width: 14px;
     height: 14px;
+  }
+  .map-pin.forecast .pin-badge {
+    font-size: 11.5px;
   }
   .map-pin.Closed .pin-badge {
     font-size: 11px;
@@ -244,6 +254,7 @@
 }
 .time-value small,
 .reset-time {
+  white-space: nowrap;
   font-size: 12px;
 }
 .reset-time {
@@ -282,13 +293,35 @@
   border-radius: 50%;
 }
 .timeline div {
-  display: flex;
-  justify-content: space-between;
+  position: relative;
+  height: 16px;
+  margin-inline: 9px;
 }
 .timeline button {
+  position: absolute;
+  white-space: nowrap;
+  transform: translateX(-50%);
   font-size: 11px;
   color: var(--dim);
   font-weight: 580;
+}
+.timeline button:first-child {
+  transform: translateX(-9px);
+}
+.timeline button:last-child {
+  transform: translateX(calc(9px - 100%));
+}
+.timeline .now-tick {
+  color: var(--blue);
+  font-weight: 760;
+}
+.now-tick::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  height: 5px;
+  border-left: 2px solid;
 }
 .source {
   position: absolute;
@@ -410,6 +443,11 @@
   }
   .source {
     bottom: 22px;
+  }
+}
+@container (max-width: 355px) {
+  .timeline button:nth-child(5) {
+    display: none;
   }
 }
 @media (max-height: 735px) and (max-width: 760px) {

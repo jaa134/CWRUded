@@ -32,7 +32,9 @@ This independent demo takes place **September 14–20, 2026** in Cleveland. Crow
 
 **Quiet** is under 40%, **Moderate** is 40–69% and **Busy** starts at 70%. A closed place shows **Closed**. The map always shows overall occupancy. Floor and area selections change the detail chart and the planned destination.
 
-**Have a building code from your schedule?** Search for `SMTH` to find A.W. Smith or `2104 Adelbert` to find Bingham. Tap the address for walking directions. Open a thumbnail to see a larger photo or address card, plus a link to the university map where available.
+**Reading a forecast.** The demo clock stays at Wednesday, 12:30 PM. Drag the map timeline to 3:30 PM and look for `≈` beside each percentage. In Trends, the lines turn dashed after **Now**. On a floor chart, dashed bars show the same forecast period. Try Tuesday and Thursday to see a whole day of earlier readings or forecasts.
+
+**Have a building code from your schedule?** Search for `SMTH` to find A.W. Smith or `2104 Adelbert` to find Bingham. Tap the address for walking directions. Open a thumbnail to see a larger photo, building code and a link to the university map where available.
 
 <details>
 <summary>See the comparison chart and events on mobile</summary>

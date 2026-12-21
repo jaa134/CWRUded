@@ -4,7 +4,7 @@
   import { breakdowns, rooms } from "../data/spaces";
 
   const props = defineProps<{ place: Place }>();
-  const { day, time, space } = useCampus();
+  const { day, time, forecast, space } = useCampus();
   const info = computed(() => breakdowns[props.place.id]);
   const rows = computed(() => [
     { name: "Overall", detail: "", level: crowd(props.place, day.value, time.value) },
@@ -50,7 +50,7 @@
             aria-hidden="true"
             ><i :style="{ width: row.level + '%' }"
           /></span>
-          <b>{{ capacity(row.level) }}</b>
+          <b>{{ capacity(row.level, forecast) }}</b>
         </span>
       </button>
     </div>

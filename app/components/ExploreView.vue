@@ -25,6 +25,9 @@
     crowd,
     level,
     capacity,
+    today,
+    now,
+    isForecast,
     places,
     events,
     activeEvents,
@@ -34,10 +37,10 @@
   } from "../data/campus";
   import { breakdowns, reading } from "../data/spaces";
   import { locations, walkingDirections } from "../data/locations";
-  import { photos } from "../data/photos";
   import { quieter } from "../lib/planning";
   const {
     time,
+    forecast,
     day,
     selected,
     space,
@@ -95,9 +98,17 @@
     expanded.value = false;
   }
   const n = computed(() => (props.current ? crowd(props.current, day.value, time.value) : null));
-  const chart = computed(() =>
-    props.current ? hours.map((h) => ({ h, value: reading(props.current!, day.value, h, space.value) })) : [],
-  );
+  const chart = computed(() => {
+    const p = props.current;
+    if (!p) return [];
+    return hours.map((h) => {
+      const value = reading(p, day.value, h, space.value);
+      const future = isForecast(day.value, h) && value !== null;
+      const isNow = day.value === today && h === now;
+      const label = [clock(h), isNow ? "Now" : future ? "Forecast" : "", capacity(value)].filter(Boolean).join(" · ");
+      return { h, value, future, isNow, label };
+    });
+  });
   const currentReading = computed(() =>
     props.current ? reading(props.current, day.value, time.value, space.value) : null,
   );
@@ -239,7 +250,8 @@
           <span
             :class="level(n)"
             class="occupancy"
-            ><i class="dot" />{{ level(n) }} {{ n === null ? "" : capacity(n) }} · {{ clock(time) }}</span
+            ><i class="dot" />{{ level(n) }} {{ n === null ? "" : capacity(n, forecast) }} · {{ clock(time)
+            }}{{ forecast && n !== null ? " · Forecast" : "" }}</span
           >
         </button>
         <button
@@ -267,7 +279,7 @@
         <div class="detail-meta">
           <button
             class="detail-photo"
-            :aria-label="(photos[current.id] ? 'View photo of ' : 'Find ') + current.name"
+            :aria-label="'View photo of ' + current.name"
             @click="panel = 'photo'"
           >
             <img
@@ -316,20 +328,29 @@
             <span
               class="occupancy"
               :class="level(currentReading)"
-              >{{ capacity(currentReading) }}</span
+              >{{ capacity(currentReading, forecast) }}</span
             >
           </h3>
-          <div class="bars">
+          <div
+            class="bars"
+            :class="{ 'has-now': day === today }"
+          >
             <button
-              v-for="{ h, value } in chart"
+              v-for="{ h, value, future, isNow, label } in chart"
               :key="h"
-              :class="level(value)"
-              :title="clock(h) + ' · ' + capacity(value)"
-              :aria-label="clock(h) + ' · ' + capacity(value)"
+              :class="[level(value), { forecast: future }]"
+              :title="label"
+              :aria-label="label"
               :aria-pressed="time === h"
               @click="time = h"
             >
               <span :style="{ height: (value ?? 3) + '%' }" />
+              <i
+                v-if="isNow"
+                class="now-marker"
+                aria-hidden="true"
+                >Now</i
+              >
             </button>
           </div>
           <div class="axis"><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>12 AM</span></div>

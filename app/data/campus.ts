@@ -876,5 +876,8 @@ export function crowd(p: Place, day: number, time: number) {
   return Math.min(99, base + delta);
 }
 export const level = (n: number | null) => (n === null ? "Closed" : n < 40 ? "Quiet" : n < 70 ? "Moderate" : "Busy");
-export const capacity = (n: number | null) => (n === null ? "Closed" : n + "%");
+// The simulated clock stays fixed when the user explores a different time.
+export const isForecast = (day: number, time: number) => day > today || (day === today && time > now);
+export const capacity = (n: number | null, forecast = false) =>
+  n === null ? "Closed" : (forecast ? "≈\u00a0" : "") + n + "%";
 export const hours = Array.from({ length: 36 }, (_, i) => 6 + i * 0.5);

@@ -1,4 +1,4 @@
-import { today, now, place, events, type CampusEvent, type Place } from "../data/campus";
+import { today, now, isForecast, place, events, type CampusEvent, type Place } from "../data/campus";
 import type { Slot } from "../lib/planning";
 export type Page = "Explore" | "Trends" | "Events" | "Saved" | "My day";
 export type Panel = "quiet" | "break" | "about" | "date" | "event" | "block" | "filters" | "photo";
@@ -7,6 +7,7 @@ export function useCampus() {
   const panel = useState<Panel | undefined>("panel");
   const day = useState("day", () => today);
   const time = useState("time", () => now);
+  const forecast = computed(() => isForecast(day.value, time.value));
   const selected = useState<string | undefined>("selected");
   const space = useState<string | undefined>("space");
   const currentEvent = useState<string | undefined>("event");
@@ -78,6 +79,7 @@ export function useCampus() {
   return {
     day,
     time,
+    forecast,
     page,
     panel,
     selected,
