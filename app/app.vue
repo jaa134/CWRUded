@@ -22,8 +22,7 @@
     ["My day", CalendarCheck],
   ] as const;
   function go(label: Page) {
-    if (page.value === label && label === "Explore")
-      settings.value = { search: "", activity: "All", order: "Recommended", open: false, quiet: false, extras: [] };
+    if (page.value === label && label === "Explore") settings.value = initialFilters();
     navigate(label);
   }
   function keydown(e: KeyboardEvent) {
@@ -34,6 +33,10 @@
   }
   onMounted(() => {
     init();
+    const shortcut = new URLSearchParams(window.location.search).get("view");
+    if (shortcut === "quiet") panel.value = "quiet";
+    if (shortcut === "trends") go("Trends");
+    if (shortcut === "events") go("Events");
     window.addEventListener("keydown", keydown);
   });
   onBeforeUnmount(() => window.removeEventListener("keydown", keydown));
@@ -49,7 +52,7 @@
         <img
           src="/mark.svg"
           width="35"
-          height="39"
+          height="35"
           alt=""
         /><span>CWRU<span>ded</span></span>
       </button>

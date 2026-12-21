@@ -377,6 +377,34 @@ nav button[aria-current]:after {
   align-items: flex-start;
   position: relative;
 }
+.spaces-link {
+  position: absolute;
+  bottom: 7px;
+  right: -3px;
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  gap: 2px;
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 650;
+}
+.spaces-link:hover {
+  text-decoration: underline;
+}
+.row-scroll .place-row {
+  container-type: inline-size;
+}
+@container (width < 336px) {
+  .place-main .meter {
+    width: 32px;
+  }
+}
+.space-note {
+  margin-bottom: 12px;
+  font-size: 13px;
+  color: var(--dim);
+}
 .place-row + .place-row {
   border-top: 1px solid var(--line);
 }
@@ -756,7 +784,7 @@ nav button[aria-current]:after {
   }
   .brand img {
     width: 26px;
-    height: 32px;
+    height: auto;
   }
   .date-button {
     font-size: 12px;
@@ -1097,9 +1125,6 @@ nav button[aria-current]:after {
 .plan-image,
 .match-name img {
   filter: var(--art);
-}
-:root[data-theme="dark"] .brand img {
-  filter: brightness(1.25) saturate(0.9);
 }
 :root[data-theme="dark"] :is(.Quiet, .Busy, .Moderate, .Closed) {
   --color: var(--label);

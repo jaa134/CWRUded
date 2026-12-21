@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/jaa134/CWRUded/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/jaa134/CWRUded/actions/workflows/ci.yml) [![Nuxt 4](docs/images/badges/nuxt.svg)](nuxt.config.ts) [![Vue 3](docs/images/badges/vue.svg)](app/app.vue) [![TypeScript](docs/images/badges/typescript.svg)](tsconfig.json) [![Playwright](docs/images/badges/playwright.svg)](playwright.config.ts)
 
-**Find a quiet floor before you walk across campus.** CWRUded (say “crowded”) simulates a week at 40 places around Case Western Reserve University. Explore campus in 2D or 3D, compare study spots and fit a visit between classes.
+**Find a quiet floor before you walk across campus.** CWRUded (say “crowded”) simulates a week at 70 places around Case Western Reserve University. Explore campus in 2D or 3D, compare study spots and fit a visit between classes.
 
 [Try a study session](#try-a-study-session) · [Explore campus](#explore-campus) · [Run locally](#run-locally) · [Development](docs/development.md) · [Deploy](#deploy)
 
@@ -34,6 +34,8 @@ This independent demo takes place **September 14–20, 2026** in Cleveland. Crow
 
 **Reading a forecast.** The demo clock stays at Wednesday, 12:30 PM. Drag the map timeline to 3:30 PM and look for `≈` beside each percentage. In Trends, the lines turn dashed after **Now**. On a floor chart, dashed bars show the same forecast period. Try Tuesday and Thursday to see a whole day of earlier readings or forecasts.
 
+**Looking for a floor?** Choose **Floor details** in the filters or search for a room like `Nord 204`. Tap **6 floors** beside Nord Hall to see the basement through fifth floor. Residence halls show shared spaces for residents and guests. The quiet finder and break planner skip restricted buildings.
+
 **Have a building code from your schedule?** Search for `SMTH` to find A.W. Smith or `2104 Adelbert` to find Bingham. Tap the address for walking directions. Open a thumbnail to see a larger photo, building code and a link to the university map where available.
 
 <details>
@@ -49,6 +51,7 @@ This independent demo takes place **September 14–20, 2026** in Cleveland. Crow
 - Drag to pan, pinch or scroll to zoom, and use the rotation buttons in 3D. A right-button drag also rotates the scene. Zoom in to reveal more names.
 - With the map focused, use the arrow keys to pan, **+** and **−** to zoom and **Home** to reset.
 - Tap or swipe the handle above search to open the full directory on a phone.
+- On supported devices, the installed app offers shortcuts to quiet spots, events and trends.
 - The sun or moon switches themes. CWRUded follows the device setting until you choose a theme. Your choice, bookmarks and schedule stay in this browser.
 
 </details>
@@ -70,7 +73,7 @@ Open [localhost:3000](http://localhost:3000) or the address Nuxt prints. The sit
 
 A [canvas renderer](app/lib/scene.ts) draws both projections of the same OpenStreetMap building footprints. The [label layout](app/lib/mapLayout.ts) reserves room for controls and markers before placing names. A selected place gets priority.
 
-[Daily crowd profiles](app/data/campus.ts) change with time, day of the week and nearby activity at the venue. [Floor and area data](app/data/spaces.ts) cover 45 floors across 15 buildings and 15 areas at seven other places. The demo covers selected spaces, including all four KSL levels and all seven floors of Sears think[box].
+[Daily crowd profiles](app/data/campus.ts) change with time, day of the week and nearby activity at the venue. [Floor and area data](app/data/spaces.ts) cover 148 floors across 41 buildings and 48 areas at 19 other places. The demo covers selected spaces, including all four KSL levels and all seven floors of Sears think[box].
 
 ## Test a change
 

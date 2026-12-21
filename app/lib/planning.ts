@@ -25,6 +25,8 @@ export type Preferences = {
   quiet: boolean;
 };
 export function matchSpot(p: Place, f: Preferences) {
+  // People can plan their own visits, but we cannot assume they have access.
+  if (p.access) return;
   if ((f.activity !== "Any" && !p.activities.includes(f.activity)) || !f.extras.every((a) => p.extras.includes(a)))
     return;
   const before = f.quiet ? 0 : walk(place(f.from), p);

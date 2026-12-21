@@ -2,10 +2,15 @@
   import { Check, ExternalLink } from "@lucide/vue";
   import { capacity, clock, crowd, level, type Place } from "../data/campus";
   import { breakdowns, rooms } from "../data/spaces";
+  import { photos } from "../data/photos";
 
   const props = defineProps<{ place: Place }>();
   const { day, time, forecast, space } = useCampus();
   const info = computed(() => breakdowns[props.place.id]);
+  const guide = computed(
+    () =>
+      info.value?.guide ?? (props.place.activities.includes("Housing") ? photos[props.place.id]?.source : undefined),
+  );
   const rows = computed(() => [
     { name: "Overall", detail: "", level: crowd(props.place, day.value, time.value) },
     ...rooms(props.place, day.value, time.value),
@@ -21,6 +26,12 @@
       <h3>{{ info.type === "Floor" ? "By floor" : "By area" }}</h3>
       <span>{{ clock(time) }}</span>
     </div>
+    <p
+      v-if="place.access"
+      class="space-note"
+    >
+      {{ place.access }}
+    </p>
     <div
       class="space-list"
       role="group"
@@ -55,9 +66,9 @@
       </button>
     </div>
     <a
-      v-if="info.guide"
+      v-if="guide"
       class="space-guide"
-      :href="info.guide"
+      :href="guide"
       target="_blank"
       rel="noopener"
       >CWRU building guide <ExternalLink :size="13"

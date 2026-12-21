@@ -45,13 +45,22 @@ test("the expanded campus directory, icons and sharing metadata ship in the stat
   const app = await (await page.request.get(manifest!)).json();
   expect(app.short_name).toBe("CWRUded");
   expect(app.display).toBe("standalone");
+  expect(app.screenshots.map((shot: { form_factor: string }) => shot.form_factor).sort()).toEqual(["narrow", "wide"]);
+  for (const { src, sizes } of [...app.icons, ...app.screenshots]) {
+    const dimensions = await page.evaluate(async (path) => {
+      const img = new Image();
+      img.src = path;
+      await img.decode();
+      return img.naturalWidth + "x" + img.naturalHeight;
+    }, src);
+    expect(dimensions, src).toBe(sizes);
+  }
   const icons = await page
     .locator('link[rel="icon"], link[rel="apple-touch-icon"], link[rel="mask-icon"]')
     .evaluateAll((nodes) => nodes.map((el) => el.getAttribute("href")!));
   expect(icons).toContain("/apple-touch-icon.png");
   expect(icons).toContain("/favicon.ico");
-  for (const src of [...icons, ...app.icons.map((icon: { src: string }) => icon.src)])
-    expect((await page.request.get(src)).ok()).toBe(true);
+  for (const src of icons) expect((await page.request.get(src)).ok()).toBe(true);
   expect(await page.locator('meta[property="og:image"]').getAttribute("content")).toMatch(
     /^https:\/\/.+social-preview.png$/,
   );
@@ -122,4 +131,44 @@ test("tap a colored building when its label is hidden", async ({ page }) => {
   await expect(page.locator('.map-pin[data-place="severance"]')).toHaveCount(0);
   await map.click({ position: point });
   await expect(page.locator(".detail-name")).toContainText(target.name);
+});
+
+test("search by room, filter by floor and open a residence hall’s shared spaces", async ({ page }) => {
+  await page.goto("/");
+  const search = page.getByRole("searchbox");
+  await search.fill("Nord 204");
+  await click(page, "View 6 floors at Nord Hall");
+  await expect(page.locator(".room strong")).toHaveText([
+    "Overall",
+    "Basement",
+    "1st floor",
+    "2nd floor",
+    "3rd floor",
+    "4th floor",
+    "5th floor",
+  ]);
+  await expect(page.locator(".room").nth(3)).toContainText("204");
+  await click(page, "Back to places");
+  await search.fill("dorm");
+  await click(page, "Filter places");
+  await click(page, "Floor details");
+  await click(page, "Show places");
+  await expect(page.locator(".place-row").filter({ hasText: "Norton House" })).toHaveCount(0);
+  await click(page, "View 12 floors at Clarke Tower");
+  await expect(page.locator(".space-note")).toContainText("shared spaces");
+  await expect(page.locator(".room").last()).toContainText("11th floor");
+});
+
+test("home screen shortcuts open the intended view", async ({ page }) => {
+  const manifest = await (await page.request.get("/site.webmanifest")).json();
+  for (const [name, target] of [
+    ["Find a quiet spot", "dialog"],
+    ["Campus events", "Events"],
+    ["Compare crowd trends", "Trends"],
+  ] as const) {
+    const shortcut = manifest.shortcuts.find((s: { name: string }) => s.name === name);
+    await page.goto(shortcut.url);
+    if (target === "dialog") await expect(page.getByRole("dialog")).toContainText("Find a quiet spot");
+    else await expect(page.getByRole("button", { name: target, exact: true })).toHaveAttribute("aria-current", "page");
+  }
 });

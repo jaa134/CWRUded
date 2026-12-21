@@ -2,6 +2,18 @@ import { today, now, isForecast, place, events, type CampusEvent, type Place } f
 import type { Slot } from "../lib/planning";
 export type Page = "Explore" | "Trends" | "Events" | "Saved" | "My day";
 export type Panel = "quiet" | "break" | "about" | "date" | "event" | "block" | "filters" | "photo";
+export function initialFilters() {
+  return {
+    search: "",
+    activity: "All",
+    order: "Recommended",
+    open: false,
+    quiet: false,
+    floors: false,
+    extras: [] as number[],
+  };
+}
+
 export function useCampus() {
   const page = useState<Page>("page", () => "Explore");
   const panel = useState<Panel | undefined>("panel");
@@ -15,14 +27,7 @@ export function useCampus() {
   const plan = useState<Slot[]>("plan", () => []);
   const compared = useState<string[]>("compared", () => ["ksl", "tink", "thwing"]);
   const expanded = useState("expanded", () => false);
-  const settings = useState("settings", () => ({
-    search: "",
-    activity: "All",
-    order: "Recommended",
-    open: false,
-    quiet: false,
-    extras: [] as number[],
-  }));
+  const settings = useState("settings", initialFilters);
   const three = useState("three", () => true);
   const localOnly = useState("local-only", () => false);
   function toggleSaved(id: string) {

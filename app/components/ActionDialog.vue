@@ -50,6 +50,7 @@
     event: "Event details",
   };
   const filter = reactive({ ...settings.value, extras: [...settings.value.extras] });
+  const publicActivities = activities.filter((a) => a !== "Housing");
   const prefs = reactive<Preferences>({
     activity: panel.value === "quiet" ? "Study" : "Any",
     extras: [],
@@ -319,6 +320,12 @@
           >
             Quiet only
           </button>
+          <button
+            :aria-pressed="filter.floors"
+            @click="filter.floors = !filter.floors"
+          >
+            Floor details
+          </button>
         </div>
       </template>
       <template v-else>
@@ -428,7 +435,7 @@
           <h3>Activity</h3>
           <div class="chips">
             <button
-              v-for="a in ['Any', ...activities] as const"
+              v-for="a in ['Any', ...publicActivities] as const"
               :key="a"
               :aria-pressed="prefs.activity === a"
               @click="prefs.activity = a"
@@ -458,13 +465,7 @@
         >
           <button
             class="secondary"
-            @click="
-              filter.open = false;
-              filter.quiet = false;
-              filter.extras = [];
-              filter.activity = 'All';
-              filter.search = '';
-            "
+            @click="Object.assign(filter, initialFilters())"
           >
             Reset filters</button
           ><button

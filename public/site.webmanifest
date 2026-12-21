@@ -9,10 +9,65 @@
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#3159e9",
-  "categories": ["education", "navigation", "productivity"],
+  "categories": [
+    "education",
+    "navigation",
+    "productivity"
+  ],
   "icons": [
-    {"src":"/icon-192.png","type":"image/png","sizes":"192x192","purpose":"any"},
-    {"src":"/icon-512.png","type":"image/png","sizes":"512x512","purpose":"any"},
-    {"src":"/icon-maskable-512.png","type":"image/png","sizes":"512x512","purpose":"maskable"}
+    {
+      "src": "/icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Find a quiet spot",
+      "url": "/?view=quiet"
+    },
+    {
+      "name": "Campus events",
+      "url": "/?view=events"
+    },
+    {
+      "name": "Compare crowd trends",
+      "url": "/?view=trends"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/preview-phone.webp",
+      "type": "image/webp",
+      "sizes": "828x1840",
+      "form_factor": "narrow",
+      "label": "Compare the four floors of Kelvin Smith Library in dark mode"
+    },
+    {
+      "src": "/preview-desktop.webp",
+      "type": "image/webp",
+      "sizes": "1310x920",
+      "form_factor": "wide",
+      "label": "Explore simulated crowd levels on the 3D campus map"
+    }
   ]
 }

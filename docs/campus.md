@@ -18,15 +18,19 @@ The [university campus map](https://case.edu/facilities/sites/default/files/2024
 | Crawford Hall and Tomlinson Hall                                | Study seating and campus dining                                 | [Study guide](https://observer.case.edu/a-letter-to-those-interested-in-new-study-spots/) and [dining changes](https://observer.case.edu/tomlinson-hall-unveils-renovated-first-floor-and-expanded-dining-options/) |
 | A.W. Smith, Bingham and Millis                                  | Selected floors and corridors                                   | [CWRU floor landmarks](https://case.edu/news/find-bottle-filling-stations-campus)                                                                                                                                   |
 
+The [university classroom list](https://case.edu/utech/departments/mediavision/technology-enhanced-classroom-tec/list-classrooms) includes room numbers for Nord, Glennan, Clark, Haydn, Mather Memorial and other academic buildings. The [Weatherhead study room guide](https://case.edu/weatherhead/about/facilities/peter-b-lewis-building/study-rooms), [Allen Library guide](https://case.edu/chslibrary/about-us/allen-memorial-medical-library) and [Health Education Campus guide](https://hec.case.edu/campus-information/dining-and-study-spaces) describe additional spaces.
+
+For 17 residence halls, the demo models only shared spaces, such as lounges and laundry rooms. The links in each hall’s details open its University Housing page. Examples include [Clarke Tower](https://case.edu/housing/facilities/first-year-buildings/clarke-tower) and [Taplin House](https://case.edu/housing/facilities/first-year-buildings/taplin-house). The demo assumes access restrictions for residence halls, Samson Pavilion, Denison Hall and Wolstein Research Building. These places are excluded from automatic suggestions.
+
 The simulated readings assume equal capacity across a building’s featured spaces. A floor’s popularity changes throughout the day. A scheduled event can shift more people toward a particular floor. Rounding can make the average of the displayed percentages differ slightly from the building value.
 
 ## Finding an entrance
 
-[Directory entries](../app/data/locations.ts) link to 35 markers on the [CWRU map](https://map.case.edu/?id=2244). Search also recognizes 31 building codes used in the student information system. The [Cleveland Museum of Art](https://www.clevelandart.org/plan-your-visit/directions-and-parking), [Cleveland Botanical Garden](https://holdenfg.org/cleveland-botanical-garden/) and [Severance Music Center](https://www.clevelandorchestra.com/visit/severance-music-center/parking-and-directions) publish their own visitor information.
+[Directory entries](../app/data/locations.ts) link to 62 markers on the [CWRU map](https://map.case.edu/?id=2244). Search also recognizes 42 building codes used in the student information system. The [Cleveland Museum of Art](https://www.clevelandart.org/plan-your-visit/directions-and-parking), [Cleveland Botanical Garden](https://holdenfg.org/cleveland-botanical-garden/), [moCa Cleveland](https://www.mocacleveland.org/visit) and [Severance Music Center](https://www.clevelandorchestra.com/visit/severance-music-center/parking-and-directions) publish their own visitor information.
 
 Walking directions send the destination to Google Maps when you follow the link. For a large site, a street address may take you to a different side of the building. Check posted signs for entrance changes and accessible routes.
 
-All 40 places have a local photo and a thumbnail. These three views benefit from a little context. The building names open the corresponding markers on the CWRU map.
+All 70 places have a local photo and a thumbnail. These three views benefit from a little context. The building names open the corresponding markers on the CWRU map.
 
 | Building                                                          | Code | What to look for                                                                                                                                                                                                                                                              |
 | ----------------------------------------------------------------- | ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -38,7 +42,7 @@ All 40 places have a local photo and a thumbnail. These three views benefit from
 
 The [image credits](../public/photo-credits.txt) identify each photo, source, edits and available license. The same credits apply to photos in the README screenshots. For example, the [KSL exterior by Usaf 1832](https://commons.wikimedia.org/wiki/File:Kelvin_Smith_Library_Case_Western_Reserve_University.jpg) is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-The collection includes 23 Wikimedia Commons photographs, one CC0 photograph from Flickr and 16 campus, archive and news images. Rights vary. Mary Ann Sullivan permits personal or educational use of her [Clark Hall photographs](https://homepages.bluffton.edu/~SULLIVANM/ohio/cleveland/clark/hunt.html). Some campus, archive and news previews have no stated open license. Confirm permission or replace those images before reuse outside this demo.
+The collection includes 26 Wikimedia Commons photographs, one CC0 photograph from Flickr and 43 other campus, archive and news images. Rights vary. Mary Ann Sullivan permits personal or educational use of her [Clark Hall photographs](https://homepages.bluffton.edu/~SULLIVANM/ohio/cleveland/clark/hunt.html). Some campus, archive and news previews have no stated open license. Confirm permission or replace those images before reuse outside this demo.
 
 ## Map and fonts
 

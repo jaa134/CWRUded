@@ -32,11 +32,22 @@ const preferences: Preferences = {
 test("chart, venues and map data cover every spot", () => {
   const data = JSON.parse(readFileSync("public/campus.json", "utf-8"));
   for (const p of places) {
-    if (p.building)
-      assert.ok(
-        data.buildings.some(([id]: [number]) => id === p.building),
-        p.name,
-      );
+    if (p.building) {
+      const building = data.buildings.find(([id]: [number]) => id === p.building);
+      assert.ok(building, p.name);
+      const outline: number[] = building[2];
+      // A pin inside a U-shaped courtyard can miss the selectable roof.
+      // Count intersections of a ray from the pin to the right.
+      let inside = false;
+      for (let i = 0, j = outline.length - 2; i < outline.length; j = i, i += 2) {
+        const x = outline[i]!,
+          y = outline[i + 1]!;
+        const x2 = outline[j]!,
+          y2 = outline[j + 1]!;
+        if (y > p.y !== y2 > p.y && p.x < x + ((p.y - y) * (x2 - x)) / (y2 - y)) inside = !inside;
+      }
+      assert.ok(inside, p.name + " marker falls outside its footprint");
+    }
     assert.equal(rooms(p, 2, 12.5).length, breakdowns[p.id]?.spaces.length ?? 0);
     for (let day = 0; day < 7; day++)
       for (const h of hours) {
@@ -130,4 +141,36 @@ test("forecasts are relative to the simulated week and leave closed places alone
   assert.equal(capacity(42, true), "≈\u00a042%");
   assert.equal(capacity(42), "42%");
   assert.equal(capacity(null, true), "Closed");
+});
+
+test("only public places are suggested for quiet time and breaks", () => {
+  for (const p of places) {
+    if (p.activities.includes("Housing")) {
+      assert.ok(p.access, p.name);
+      assert.ok(breakdowns[p.id]?.spaces.length, p.name);
+    }
+    if (!p.access) continue;
+    for (const quiet of [false, true]) {
+      const request: Preferences = {
+        ...preferences,
+        activity: "Any",
+        from: p.id,
+        to: p.id,
+        extras: [],
+        start: p.open,
+        quiet,
+      };
+      assert.equal(matchSpot(p, request), undefined, p.name);
+    }
+  }
+});
+
+test("each listed floor has a distinct name and a valid building", () => {
+  for (const [id, listing] of Object.entries(breakdowns)) {
+    assert.ok(place(id), id);
+    assert.ok(listing?.spaces.length, id);
+    const names = listing!.spaces.map((s) => s.name);
+    assert.equal(new Set(names).size, names.length, id);
+    assert.ok(!names.includes("Overall"));
+  }
 });

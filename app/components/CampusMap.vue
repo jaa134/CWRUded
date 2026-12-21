@@ -174,7 +174,7 @@
     const { angle, scale, tilt } = camera;
     const u = dx / scale,
       v = dy / (Math.cos(tilt) * scale);
-    camera.x = Math.min(720, Math.max(-720, camera.x - u * Math.cos(angle) - v * Math.sin(angle)));
+    camera.x = Math.min(720, Math.max(-1150, camera.x - u * Math.cos(angle) - v * Math.sin(angle)));
     camera.y = Math.min(940, Math.max(-940, camera.y + u * Math.sin(angle) - v * Math.cos(angle)));
   }
   const touches = new Map<number, { x: number; y: number }>();

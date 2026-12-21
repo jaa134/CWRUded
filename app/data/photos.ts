@@ -190,4 +190,143 @@ export const photos: Record<string, { credit: string; source: string; link: stri
     link: "View source",
     alt: "Shared entrance to the Pytte Science Center through Hovorka Atrium",
   },
+  allen: {
+    credit: "Percival Kestreltail",
+    source: "https://commons.wikimedia.org/wiki/File:Allen_Memorial_Medical_Library_02-2024.jpg",
+    link: "CC BY-SA 4.0",
+  },
+  samson: { credit: "Roger Mastroianni / CWRU", source: "https://hec.case.edu/", link: "View source" },
+  maltz: {
+    credit: "Pprincehouse",
+    source: "https://commons.wikimedia.org/wiki/File:Maltz_Performing_Arts_Center,_CWRU.jpg",
+    link: "CC0",
+  },
+  memorial: {
+    credit: "CWRU",
+    source: "https://case.edu/news/guess-where-mather-memorial-building",
+    link: "View source",
+  },
+  guilford: { credit: "CWRU", source: "https://case.edu/news/guess-where-guilford-house", link: "View source" },
+  dively: {
+    credit: "CWRU",
+    source: "https://case.edu/weatherhead/about/facilities/george-s-dively-building",
+    link: "View source",
+  },
+  wickenden: {
+    credit: "Rathburn photo archive",
+    source: "https://rathburn.net/photos/index.php?%2Fcategory%2F238",
+    link: "View source",
+  },
+  denison: {
+    credit: "CWRU",
+    source: "https://case.edu/artsci/music/about/facilities-policies/buildings-access/denison-hall",
+    link: "View source",
+  },
+  research: { credit: "Burberry Lab", source: "https://burberrylab.org/", link: "View source" },
+  community: {
+    credit: "CWRU",
+    source: "https://case.edu/socialwork/about/events/master-social-work-and-master-nonprofit-organizations-open-house",
+    link: "View source",
+  },
+  hillel: {
+    credit: "Jason Linn / The Observer",
+    source: "https://observer.case.edu/new-hillel-cwru/",
+    link: "View source",
+  },
+  bellflower: {
+    credit: "Warren LeMay",
+    source:
+      "https://commons.wikimedia.org/wiki/File:Bellflower_Hall,_Case_Western_Reserve_University,_Cleveland,_OH_(28593955417).jpg",
+    link: "CC0",
+  },
+  moca: {
+    credit: "Mary Ann Sullivan",
+    source: "https://homepages.bluffton.edu/~sullivanm/ohio/cleveland/moca/moussavi.html",
+    link: "View source",
+  },
+  clarke: {
+    credit: "CWRU University Housing",
+    source: "https://case.edu/housing/facilities/first-year-buildings/clarke-tower",
+    link: "View source",
+  },
+  jones: {
+    credit: "CWRU University Housing",
+    source: "https://case.edu/housing/facilities/upperclass-buildings/stephanie-tubbs-jones-residence-hall",
+    link: "View source",
+  },
+  cutler: {
+    credit: "CWRU University Housing",
+    source: "https://case.edu/housing/facilities/first-year-buildings/cutler-house",
+    link: "View source",
+  },
+  cutter: {
+    credit: "CWRU University Housing",
+    source: "https://case.edu/housing/facilities/first-year-buildings/cutter-house",
+    link: "View source",
+  },
+  hitchcock: {
+    credit: "CWRU University Housing",
+    source: "https://case.edu/housing/facilities/first-year-buildings/hitchcock-house",
+    link: "View source",
+  },
+  norton: {
+    credit: "CWRU University Housing",
+    source: "https://case.edu/housing/facilities/first-year-buildings/norton-house",
+    link: "View source",
+  },
+  pierce: {
+    credit: "CWRU University Housing",
+    source: "https://case.edu/housing/facilities/first-year-buildings/pierce-house",
+    link: "View source",
+  },
+  raymond: {
+    credit: "CWRU University Housing",
+    source: "https://case.edu/housing/facilities/first-year-buildings/raymond-house",
+    link: "View source",
+  },
+  sherman: {
+    credit: "CWRU University Housing",
+    source: "https://case.edu/housing/facilities/first-year-buildings/sherman-house",
+    link: "View source",
+  },
+  smith: {
+    credit: "CWRU University Housing",
+    source: "https://case.edu/housing/facilities/first-year-buildings/smith-house",
+    link: "View source",
+  },
+  storrs: {
+    credit: "CWRU University Housing",
+    source: "https://case.edu/housing/facilities/first-year-buildings/storrs-house",
+    link: "View source",
+  },
+  taft: {
+    credit: "CWRU University Housing",
+    source: "https://case.edu/housing/facilities/first-year-buildings/taft-house",
+    link: "View source",
+  },
+  taplin: {
+    credit: "CWRU University Housing",
+    source: "https://case.edu/housing/facilities/first-year-buildings/taplin-house",
+    link: "View source",
+  },
+  tyler: {
+    credit: "CWRU University Housing",
+    source: "https://case.edu/housing/facilities/first-year-buildings/tyler-house",
+    link: "View source",
+  },
+  howe: {
+    credit: "CWRU University Housing",
+    source: "https://case.edu/housing/facilities/second-year-buildings/howe-house",
+    link: "View source",
+  },
+  staley: {
+    credit: "CWRU University Housing",
+    source: "https://case.edu/housing/facilities/second-year-buildings/staley-house",
+    link: "View source",
+  },
+  tippit: {
+    credit: "CWRU University Housing",
+    source: "https://case.edu/housing/facilities/second-year-buildings/tippit-house",
+    link: "View source",
+  },
 };

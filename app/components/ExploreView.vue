@@ -57,26 +57,36 @@
   const props = defineProps<{ current?: Place }>();
   const scroll = ref<HTMLElement>();
 
-  const count = computed(() => Number(filters.value.open) + Number(filters.value.quiet) + filters.value.extras.length);
+  const count = computed(
+    () =>
+      Number(filters.value.open) +
+      Number(filters.value.quiet) +
+      Number(filters.value.floors) +
+      filters.value.extras.length,
+  );
   const categories = ["All", ...activities];
   const list = computed(() => {
     const f = filters.value;
+    const terms = f.search.trim().toLowerCase().split(/\s+/);
     const matches = places.filter((p) => {
       const n = crowd(p, day.value, time.value);
+      const listing = breakdowns[p.id];
+      const location = locations[p.id];
+      const text = [
+        p.name,
+        p.aliases,
+        location?.code,
+        location?.address,
+        p.area,
+        ...p.activities,
+        ...(listing?.spaces.map((s) => s.name + " " + s.detail) ?? []),
+      ]
+        .join(" ")
+        .toLowerCase();
       return (
         (f.activity === "All" || p.activities.some((a) => a === f.activity)) &&
-        [
-          p.name,
-          p.aliases,
-          locations[p.id]?.code,
-          locations[p.id]?.address,
-          p.area,
-          ...p.activities,
-          ...(breakdowns[p.id]?.spaces.map((s) => s.name + " " + s.detail) ?? []),
-        ]
-          .join(" ")
-          .toLowerCase()
-          .includes(f.search.trim().toLowerCase()) &&
+        (!f.floors || listing?.type === "Floor") &&
+        terms.every((term) => text.includes(term)) &&
         (!f.open || n !== null) &&
         (!f.quiet || level(n) === "Quiet") &&
         f.extras.every((i) => p.extras.includes(i))
@@ -90,7 +100,7 @@
     return matches;
   });
   function clearFilters() {
-    filters.value = { search: "", activity: "All", order: "Recommended", open: false, quiet: false, extras: [] };
+    filters.value = initialFilters();
   }
   function selectPin(p: Place) {
     space.value = undefined;
@@ -153,7 +163,7 @@
             ><Search :size="19" /><input
               v-model="filters.search"
               type="search"
-              placeholder="Place, code or address…"
+              placeholder="Place, room or code…"
               aria-label="Search places"
               @focus="expanded = true" /><button
               v-if="filters.search"
@@ -217,6 +227,7 @@
             v-for="p in list"
             :key="p.id"
             :spot="p"
+            with-spaces
           />
           <div
             v-if="!list.length"

@@ -36,6 +36,8 @@ zone("3rd floor", "Quiet study & carrels", [-14, -21, -10], true);
 
 The space readings are adjusted together so their mean tracks the overall percentage. The **Overall** row is generated automatically. Selecting a floor changes the chart and the visit editor. The campus map keeps the overall reading.
 
+Use the `access` field for locations that require special access. This displays a note and excludes the location from quiet and break suggestions. The `residence` helper sets the shared access note and demo hours for residence halls.
+
 The event schedule uses Monday as day 0 and decimal hours in Cleveland time. The fields are day, start, end, place ID, title, room, description and occupancy increase in percentage points. Start a room label with the exact floor or area name to associate its increase with that space. Use a unique combination of day, place and start time for each event.
 
 The simulation uses `today` and `now` in [campus.ts](../app/data/campus.ts) as its fixed reference. Moving the slider changes the selected time. `isForecast` checks both day and time against the reference. The chart paths share the same point at **Now** to avoid a break in the lines. Closed places have no numeric estimate.
@@ -57,6 +59,8 @@ Install the two test browsers once with `npx playwright install chromium webkit`
 The browser stores saved places and visits in `cwruded-v1` and the theme override in `cwruded-appearance`. Use a fresh browser profile to test first use. The site keeps operating in memory if browser storage is unavailable.
 
 ## Publish a static build
+
+The [app mark](../public/mark.svg) is the source artwork for the browser and home screen icons. Keep Apple touch icons opaque with square corners. Leave room for circular masks on the two maskable icons. Update both install previews in the [manifest](../public/site.webmanifest) and the [sharing image](../public/social-preview.png) after a visual redesign.
 
 Set `NUXT_PUBLIC_SITE_URL` to the site's absolute HTTPS origin before building. Without that value, the page omits its canonical URL and social cards use the repository's copy of [social-preview.png](../public/social-preview.png). A GitHub Actions build can read the same value from a repository variable.
 
