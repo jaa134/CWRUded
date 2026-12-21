@@ -13,6 +13,7 @@ export type Slot = {
   event?: boolean;
   space?: string;
 };
+
 // A visit is the same whether it came from the planner or a suggested spot.
 export function visitId({
   day,
@@ -28,34 +29,35 @@ export function visitId({
 
 export function restorePlan(entries: unknown): Slot[] {
   if (!Array.isArray(entries)) return [];
+
   const slots = new Map<string, Slot>();
+
   for (const entry of entries) {
     if (!entry || typeof entry !== "object") continue;
+
     if (entry.event === true) {
       const event = eventsById.get(entry.id);
       if (event) slots.set(event.id, { ...event, event: true });
       continue;
     }
+
     const { day, start, end, location, space, title } = entry;
-    const p = findPlace(location);
-    if (
-      !p ||
-      !Number.isInteger(day) ||
-      !days[day] ||
-      typeof title !== "string" ||
-      !title.trim() ||
-      !Number.isFinite(start) ||
-      !Number.isFinite(end) ||
-      start < p.open ||
-      end > p.close ||
-      start >= end ||
-      (space !== undefined && !breakdowns[location]?.spaces.some((s) => s.name === space))
-    )
-      continue;
+    const destination = findPlace(location);
+
+    if (!destination || !Number.isInteger(day) || !days[day]) continue;
+    if (typeof title !== "string" || !title.trim()) continue;
+
+    if (!Number.isFinite(start) || !Number.isFinite(end) || start >= end) continue;
+    if (start < destination.open || end > destination.close) continue;
+
+    const rooms = breakdowns[destination.id]?.spaces;
+    if (space !== undefined && !rooms?.some((room) => room.name === space)) continue;
+
     // Older builds used separate IDs for manual visits and recommendations.
     const id = visitId(entry);
     if (!slots.has(id)) slots.set(id, { id, day, start, end, location, space, title });
   }
+
   return [...slots.values()].sort(byTime);
 }
 
@@ -67,12 +69,15 @@ export const conflict = (a: Slot, b: Slot) => a.id !== b.id && a.day === b.day &
 export function conflictingIds(schedule: readonly Slot[]) {
   const conflicts = new Set<string>();
   let latest: Slot | undefined;
+
   for (const entry of schedule) {
     if (latest && conflict(latest, entry)) {
       conflicts.add(latest.id);
       conflicts.add(entry.id);
     }
+
     if (!latest || latest.day !== entry.day || latest.end < entry.end) latest = entry;
   }
+
   return conflicts;
 }
