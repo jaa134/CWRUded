@@ -31,6 +31,9 @@ export default createConfigForNuxt(
     files: ["app/components/**/*.vue"],
     rules: {
       "vue/multi-word-component-names": "error",
+      "vue/component-name-in-template-casing": ["error", "PascalCase"],
+      "vue/no-unused-refs": "error",
+      "vue/no-unused-vars": "error",
     },
   },
   prettier,

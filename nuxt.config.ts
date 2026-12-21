@@ -13,6 +13,11 @@ const imageAlt =
 export default defineNuxtConfig({
   compatibilityDate: "2025-12-01",
   telemetry: false,
+  typescript: {
+    tsConfig: {
+      compilerOptions: { noUnusedLocals: true, noUnusedParameters: true },
+    },
+  },
   components: [{ path: "~/components", pathPrefix: false }],
   devtools: { enabled: false },
   postcss: { plugins: { "postcss-custom-media": {} } },

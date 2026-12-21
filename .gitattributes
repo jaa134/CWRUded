@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.webp binary
+*.png binary
+*.ico binary
+
+# Review changes to the generated geometry through the map and its tests.
+public/campus.json -diff linguist-generated=true
+app/data/walkways.json -diff linguist-generated=true
+package-lock.json linguist-generated=true
