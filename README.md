@@ -2,63 +2,45 @@
 
 [![CI](https://github.com/jaa134/CWRUded/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/jaa134/CWRUded/actions/workflows/ci.yml) [![Nuxt 4](docs/images/badges/nuxt.svg)](nuxt.config.ts) [![Vue 3](docs/images/badges/vue.svg)](app/app.vue) [![TypeScript](docs/images/badges/typescript.svg)](tsconfig.json) [![Playwright](docs/images/badges/playwright.svg)](playwright.config.ts)
 
-**Find a quiet floor before you walk across campus.** CWRUded (say “crowded”) simulates a week at 70 places around Case Western Reserve University. Explore campus in 2D or 3D, compare study spots and fit a visit between classes.
+**Find a quiet floor before you walk across campus.** CWRUded (pronounced “crowded”) simulates a week at Case Western Reserve University. Explore 70 places in 2D or 3D, compare crowd levels and fit a study session between classes.
 
 [Try a study session](#try-a-study-session) · [Explore campus](#explore-campus) · [Run locally](#run-locally) · [Development](docs/development.md) · [Deploy](#deploy)
 
 <picture>
   <source media="(max-width: 600px)" srcset="docs/images/campus-small.webp">
-  <img src="docs/images/campus.webp" alt="The 3D campus map on desktop and Kelvin Smith Library on a phone. At 10 AM the library is 43% full overall and its third floor is 26% full.">
+  <img src="docs/images/campus.webp" alt="At 10 AM the campus map shows Kelvin Smith Library at 43% occupancy. The phone shows its four floors, with the third floor selected at 26%.">
 </picture>
 
-This independent demo takes place **September 14–20, 2026** in Cleveland. Crowd levels, opening hours, amenities and events are fictional. The campus map and photographs show real places. CWRUded uses no location tracking, sign-in or university feed.
+This independent demo uses real campus maps and photos. **Crowd levels, hours, amenities and events are fictional.** The demo opens at 12:30 PM on Wednesday, September 16, 2026, in Cleveland.
 
 ## Try a study session
 
-1. **Find Kelvin Smith Library.** Select its marker or search for `KSL`. On a phone, tap **View details and activity**. The demo opens on Wednesday at 12:30 PM during a research and writing clinic.
-2. **Choose a time.** Select the **10 AM** bar in the chart. The library is 43% full overall. The first floor is at 62%, while the third floor is at 26%.
-3. **Pick the third floor.** Select **3rd floor** to see its half-hour chart. Choose **Plan a visit** and add a 30-minute study session to **My day**. Reopen it to return to the same floor.
-4. **Compare alternatives.** Try **Find a quiet spot** with Study and Outlets. A suggested spot must stay below 40% occupancy for your whole visit. A quiet floor can qualify even when the building is busy.
+1. Drag the map timeline back to **10 AM**. Kelvin Smith Library shows **43%** occupancy.
+2. Search for `KSL` and tap **4 floors**. The first floor is **62%** full, while the third floor is **26%** full.
+3. Select **3rd floor**, choose **Plan a visit** and tap **Add to My day**. Reopen the visit to see the same floor and time.
+
+Flexible about where to study? **Find a quiet spot** checks which spaces stay below 40% occupancy throughout your visit. Choose an activity, duration and amenities such as outlets or whiteboards.
 
 ## Explore campus
 
-| View        | What to try                                                                                                                                                    |
-| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Explore** | Switch between the street map and 3D campus. Tap a colored building or marker, then open the photo for a closer look. Play the timeline to see the lunch rush. |
-| **Trends**  | Compare up to three places on one chart. Drag the time slider to find a quieter half hour.                                                                     |
-| **Events**  | Browse 36 activities by time, location or calendar. Open an event to see the venue at its start time.                                                          |
-| **Saved**   | Bookmark a few regular stops and compare their crowd levels together.                                                                                          |
-| **My day**  | Combine events and visits, check for overlaps or use **Plan a break** to allow time for both walks.                                                            |
+| View        | What to try                                                                                            |
+| ----------- | ------------------------------------------------------------------------------------------------------ |
+| **Explore** | Search for a room like `Nord 204`, check the entrance photo or open walking directions.                |
+| **Trends**  | Compare up to three places and drag the timeline to find a quieter half hour.                          |
+| **Events**  | Browse 36 activities by time, location or calendar. Open an event to see its venue at the start time.  |
+| **Saved**   | Bookmark your usual stops to check them together.                                                      |
+| **My day**  | Check for overlapping visits and events. Use **Plan a break** in Explore to allow time for both walks. |
 
-**Quiet** is under 40%, **Moderate** is 40–69% and **Busy** starts at 70%. A closed place shows **Closed**. The map always shows overall occupancy. Floor and area selections change the detail chart and the planned destination.
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/images/trends-and-events.webp">
+  <img src="docs/images/campus-day.webp" alt="Wednesday afternoon on mobile. Trends forecasts 76% occupancy at Kelvin Smith Library at 3:30 PM, during the study skills workshop shown in Events.">
+</picture>
 
-**Reading a forecast.** The demo clock stays at Wednesday, 12:30 PM. Drag the map timeline to 3:30 PM and look for `≈` beside each percentage. In Trends, the lines turn dashed after **Now**. On a floor chart, dashed bars show the same forecast period. Try Tuesday and Thursday to see a whole day of earlier readings or forecasts.
-
-**Looking for a floor?** Choose **Floor details** in the filters or search for a room like `Nord 204`. Tap **6 floors** beside Nord Hall to see the basement through fifth floor. Residence halls show shared spaces for residents and guests. The quiet finder and break planner skip restricted buildings.
-
-**Have a building code from your schedule?** Search for `SMTH` to find A.W. Smith or `2104 Adelbert` to find Bingham. Tap the address for walking directions. Open a thumbnail to see a larger photo, building code and a link to the university map where available.
-
-<details>
-<summary>See the comparison chart and events on mobile</summary>
-
-![Three campus crowd curves and Wednesday’s event schedule in dark mode](docs/images/trends-and-events.webp)
-
-</details>
-
-<details>
-<summary>Map controls, appearance and saved data</summary>
-
-- Drag to pan, pinch or scroll to zoom, and use the rotation buttons in 3D. A right-button drag also rotates the scene. Zoom in to reveal more names.
-- With the map focused, use the arrow keys to pan, **+** and **−** to zoom and **Home** to reset.
-- Tap the place count above search or swipe up to browse on a phone. Choose **Show map** to return to the map.
-- On supported devices, the installed app offers shortcuts to quiet spots, events and trends. In **Find a quiet spot** or **Plan a break**, tap the match count to jump to the results. Tap **Edit** to return to your choices.
-- The sun or moon switches themes. CWRUded follows the device setting until you choose a theme. Your choice, bookmarks and schedule stay in this browser.
-
-</details>
+Move the timeline past **Now** to see forecasts. The map adds `≈` before each estimate and charts switch to dashed lines or bars. Green means **quiet** (under 40%), amber means **moderate** (40–69%) and red means **busy** (70% or more).
 
 ## Run locally
 
-Use [Node.js 24](.nvmrc) and npm. With nvm, run `nvm install` in the cloned repository before installing dependencies.
+Use [Node.js 24](.nvmrc) and npm.
 
 ```sh
 git clone https://github.com/jaa134/CWRUded.git
@@ -67,27 +49,21 @@ npm ci
 npm run dev
 ```
 
-Open [localhost:3000](http://localhost:3000) or the address Nuxt prints. The site bundles its maps, images, icons and fonts. It needs no API key or database. Walking directions open Google Maps in a separate tab.
+Open [localhost:3000](http://localhost:3000) or the address Nuxt prints. The app bundles its maps, photos and fonts. Your theme, bookmarks and schedule stay in your browser. CWRUded uses no accounts or location tracking.
 
-## How it works
+## Development
 
-A [canvas renderer](app/lib/scene.ts) draws both projections of the same OpenStreetMap building footprints. The [label layout](app/lib/mapLayout.ts) reserves room for controls and markers before placing names. A selected place gets priority.
-
-[Daily crowd profiles](app/data/campus.ts) change with time, day of the week and nearby activity at the venue. [Floor and area data](app/data/spaces.ts) cover 148 floors across 41 buildings and 48 areas at 19 other places. The demo covers selected spaces, including all four KSL levels and all seven floors of Sears think[box].
-
-## Test a change
+The [map renderer](app/lib/scene.ts) draws both views from OpenStreetMap building footprints. [Daily profiles and events](app/data/campus.ts) determine each building’s occupancy. [Floor data](app/data/spaces.ts) covers 148 floors across 41 buildings.
 
 ```sh
 npx playwright install chromium webkit
 npm run check
 ```
 
-The full check runs linting, formatting, type checks, unit tests, static generation and browser tests in desktop Chromium and mobile WebKit. The [development guide](docs/development.md) covers adding a building, editing floor estimates and testing the generated site.
+The full check runs linting, formatting, type checks, unit tests, a static build and browser tests. The [development guide](docs/development.md) explains how to add a building, adjust floor estimates and update events.
 
 ## Deploy
 
-Run `npm run build`, then `npm run preview` to open the static site at [localhost:4398](http://127.0.0.1:4398). Publish the **contents** of `.output/public` at the root of a static host. Set `NUXT_PUBLIC_SITE_URL` before building to use your own domain for canonical and sharing links.
+Run `npm run build` and preview with `npm run preview`. Publish the contents of `.output/public` at the root of a static host. Set `NUXT_PUBLIC_SITE_URL` before building to use your domain for canonical and sharing links.
 
-[GitHub Actions](.github/workflows/ci.yml) saves the tested site as the **cwruded-static** artifact after a successful push to `main`.
-
-[Campus data and imagery](docs/campus.md) · [Image credits](public/photo-credits.txt) · [Report an issue](https://github.com/jaa134/CWRUded/issues/new) · [Development guide](docs/development.md)
+[Campus data and imagery](docs/campus.md) · [Photo credits](public/photo-credits.txt) · [GitHub Actions builds](https://github.com/jaa134/CWRUded/actions/workflows/ci.yml) · [Report an issue](https://github.com/jaa134/CWRUded/issues/new)
