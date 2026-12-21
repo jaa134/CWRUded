@@ -1,0 +1,249 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  font-family: "DM Sans Variable", sans-serif;
+  font-size: 15px;
+  background: var(--surface);
+  color: var(--ink);
+  accent-color: var(--solid);
+  --header: 74px;
+  --nav: 0px;
+  --pad: 24px;
+  --side: 400px;
+  -webkit-font-smoothing: antialiased;
+}
+body,
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+body {
+  overscroll-behavior: none;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button,
+select {
+  cursor: pointer;
+}
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-weight: 600;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+button,
+a,
+input,
+select,
+.search,
+.sort {
+  scroll-margin-block: 7px;
+  outline-offset: 2px;
+}
+:focus-visible,
+.sort:focus-within,
+.search:has(input:focus-visible) {
+  outline: 2px solid var(--focus);
+}
+.brand,
+.demo,
+.spaces-link,
+.detail-name,
+.text-btn,
+.location-link,
+.match-name,
+.sort,
+.plan-main,
+.timeline button {
+  border-radius: 6px;
+}
+:is(.row-scroll, .detail-scroll, .content, .drawer, dialog, .grab):focus-visible {
+  outline-offset: -3px;
+}
+/* Full-height tabs and rows need room above and below the ring.
+   Draw inside the vertical bounds without shrinking their hit areas. */
+nav button:focus-visible,
+.row-scroll .place-main:focus-visible,
+.event-row:focus-visible {
+  outline: none;
+}
+nav button:focus-visible::before,
+.row-scroll .place-main:focus-visible::before,
+.event-row:focus-visible::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: 4px -7px;
+  border: 2px solid var(--focus);
+  border-radius: 12px;
+}
+nav button:focus-visible::before {
+  inset: 9px -5px;
+}
+@media (max-width: 960px) {
+  nav button:focus-visible::before {
+    inset: 5px 3px;
+  }
+}
+@media (max-height: 480px) {
+  nav button:focus-visible::before {
+    inset: 4px 1px;
+    border-radius: 9px;
+  }
+  .masthead .mode-switch.icon-btn {
+    width: 34px;
+    height: 34px;
+  }
+}
+svg {
+  flex-shrink: 0;
+  vertical-align: middle;
+  stroke-width: 1.9;
+}
+input[type="search"]::-webkit-search-cancel-button {
+  display: none;
+}
+h1,
+h2,
+h3,
+.brand,
+.time-value strong {
+  font-family: "Outfit Variable", sans-serif;
+}
+h1 {
+  font-size: 29px;
+  line-height: 1.18;
+  letter-spacing: -0.04em;
+  font-weight: 690;
+}
+h2 {
+  font-size: 23px;
+  letter-spacing: -0.03em;
+}
+h3 {
+  font-size: 18px;
+  letter-spacing: -0.02em;
+  font-weight: 610;
+}
+p,
+small {
+  color: var(--dim);
+  line-height: 1.5;
+}
+a {
+  color: var(--blue);
+}
+.app-frame {
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: var(--header) minmax(0, 1fr);
+  padding-bottom: var(--nav);
+  overflow: hidden;
+}
+.masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--panel);
+  padding: 0 30px 0 var(--pad);
+  border-bottom: 1px solid var(--line);
+  z-index: 10;
+}
+.brand,
+.header-actions,
+nav,
+nav button,
+.date-button,
+.demo,
+.text-btn,
+.primary,
+.secondary,
+.icon-btn,
+.spot-actions,
+.occupancy,
+.detail-head,
+.quick-actions,
+.searchline,
+.search,
+.sort,
+.list-header,
+.row-type,
+.detail-meta,
+.mini-event,
+.room,
+.tags,
+.chips {
+  display: flex;
+  align-items: center;
+}
+.brand {
+  font-weight: 780;
+  font-size: 28px;
+  letter-spacing: -1.25px;
+  gap: 7px;
+}
+.brand > span > span {
+  color: var(--blue);
+}
+nav {
+  height: 100%;
+  gap: clamp(17px, 2.45vw, 46px);
+}
+nav button {
+  gap: 8px;
+  color: var(--dim);
+  height: 100%;
+  font-size: 15px;
+  position: relative;
+  font-weight: 615;
+  padding: 0 4px;
+}
+nav button[aria-current],
+.accent,
+nav button:hover {
+  color: var(--blue);
+}
+nav button[aria-current]:after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  border-radius: 5px 5px 0 0;
+  background: var(--solid);
+}
+.header-actions {
+  gap: 14px;
+}
+.date-button {
+  font-size: 14px;
+  border: 1px solid var(--edge-line);
+  border-radius: 11px;
+  padding: 11px 13px;
+  gap: 9px;
+}
+.demo {
+  font-size: 13px;
+  gap: 6px;
+  color: var(--dim);
+  font-weight: 550;
+}
+.demo:hover {
+  color: var(--blue);
+}

@@ -1,0 +1,97 @@
+.space-heading,
+.chart-heading,
+.space-copy strong {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.space-heading,
+.chart-heading {
+  justify-content: space-between;
+}
+.space-heading {
+  margin-bottom: 10px;
+}
+.space-heading span {
+  color: var(--dim);
+}
+.space-heading span,
+.space-guide {
+  font-size: 13px;
+  font-weight: 600;
+}
+.space-selector .space-heading h3 {
+  margin: 0;
+}
+.space-list {
+  border: 1px solid var(--edge-line);
+  border-radius: 13px;
+  overflow: hidden;
+}
+.space-list .room {
+  padding: 9px 12px;
+  gap: 8px;
+  min-height: 44px;
+}
+.space-list .room:focus-visible {
+  outline-offset: -3px;
+}
+.space-list .room + .room {
+  border-top: 1px solid var(--line);
+}
+.space-list .room:hover {
+  background: var(--well);
+}
+.space-list .room[aria-pressed="true"] {
+  background: var(--pale);
+  color: var(--blue);
+}
+.space-copy {
+  min-width: 0;
+}
+.space-copy strong {
+  font-size: 14px;
+  font-weight: 720;
+}
+.space-copy strong svg {
+  stroke-width: 3;
+}
+.space-copy small {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--dim);
+  margin-top: 2px;
+  line-height: 1.3;
+}
+.space-list .meter {
+  width: clamp(36px, 13vw, 58px);
+}
+.space-list .occupancy {
+  flex: none;
+}
+.space-list .occupancy b {
+  min-width: 34px;
+  text-align: right;
+}
+.space-guide {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 9px;
+  color: var(--blue);
+  text-decoration: none;
+  padding-block: 3px;
+}
+.space-guide:hover {
+  text-decoration: underline;
+}
+@media (max-width: 360px) {
+  .detail-photo img {
+    width: 82px;
+    height: 78px;
+  }
+  .space-list .room {
+    padding-inline: 9px;
+  }
+}

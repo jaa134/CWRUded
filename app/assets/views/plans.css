@@ -1,0 +1,155 @@
+/* Saved places and My day */
+.empty.card {
+  padding: clamp(32px, 6vh, 62px) 18px;
+  gap: 10px;
+}
+.empty.card p {
+  max-width: 360px;
+  text-wrap: pretty;
+  line-height: 1.6;
+}
+.empty.card h2 {
+  font-size: clamp(21px, 2.3vw, 26px);
+  letter-spacing: -0.03em;
+}
+.empty.card .primary {
+  padding-inline: 22px;
+}
+.saved-list.card {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 16px;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  box-shadow: none;
+}
+.saved-list .place-row {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: var(--lift);
+  padding: 0 18px;
+  min-width: 0;
+}
+.saved-list .place-row:hover,
+.summary:hover {
+  border-color: var(--blue);
+}
+.saved-list .place-main {
+  padding-block: 19px;
+}
+.saved-list .place-main img {
+  width: 88px;
+  height: 78px;
+}
+.saved-list .place-row .save-button {
+  top: 13px;
+  right: 9px;
+}
+.saved-list .row-body {
+  gap: 7px;
+}
+.schedule.card {
+  padding-block: 2px;
+}
+.plan-row {
+  --node: var(--blue);
+  gap: 12px;
+}
+.plan-row.meeting {
+  --node: var(--purple);
+}
+.plan-row.clash {
+  --node: var(--busy);
+}
+.plan-main {
+  gap: 17px;
+  min-width: 0;
+}
+.plan-image {
+  width: 72px;
+  height: 60px;
+  border-radius: 11px;
+  object-fit: cover;
+}
+.plan-row .icon-btn,
+.plan-main > svg,
+.event-row > svg:last-child {
+  color: var(--muted);
+}
+.plan-row .icon-btn:hover {
+  color: var(--busy);
+}
+.plan-row .event-name small,
+.expected {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.plan-row .event-name small svg {
+  flex-shrink: 0;
+}
+.event-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.time-node {
+  position: relative;
+  width: 10px;
+  flex: 0 0 10px;
+  align-self: stretch;
+}
+.time-node::before,
+.time-node::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.time-node::before {
+  top: -19px;
+  bottom: -19px;
+  width: 2px;
+  background: var(--line);
+}
+.plan-row:first-child .time-node::before {
+  top: 50%;
+}
+.plan-row:last-child .time-node::before {
+  bottom: 50%;
+}
+.time-node::after {
+  top: 50%;
+  margin-top: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--node);
+  box-shadow: 0 0 0 4px var(--panel);
+}
+.duration,
+.event-status {
+  padding: 5px 9px;
+  font-size: 12px;
+  font-weight: 640;
+  border-radius: 8px;
+  background: var(--well);
+  color: var(--dim);
+  white-space: nowrap;
+}
+.overlap {
+  color: var(--warning);
+  background: var(--warn-bg);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 7px;
+  border-radius: 7px;
+  margin-top: 7px;
+  font-size: 12px;
+}
+.event-time {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}

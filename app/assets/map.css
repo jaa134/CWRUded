@@ -338,9 +338,17 @@
 }
 .map-error {
   position: absolute;
-  top: 20%;
-  width: 100%;
+  inset: 50% 60px auto 10px;
+  transform: translateY(-50%);
+  max-width: 320px;
+  margin-inline: auto;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--panel);
   text-align: center;
+}
+.map-error .text-btn {
+  margin: 8px auto 0;
 }
 @media (max-width: 1030px) {
   .campus-map {

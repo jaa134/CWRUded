@@ -1,0 +1,145 @@
+@media (max-height: 480px) and (orientation: landscape) {
+  :root {
+    --header: 46px;
+    --nav: calc(46px + env(safe-area-inset-bottom));
+    --side: clamp(272px, 36vw, 322px);
+    --pad: 12px;
+  }
+  .brand {
+    font-size: 19px;
+  }
+  .brand img {
+    width: 25px;
+  }
+  .masthead .date-button {
+    padding: 5px 8px;
+  }
+  nav button {
+    flex-direction: row;
+    gap: 6px;
+  }
+  nav button svg {
+    height: 17px;
+  }
+  .explorer {
+    display: grid;
+    grid-template-columns: var(--side) 1fr;
+  }
+  .drawer,
+  .drawer.expanded {
+    position: relative;
+    inset: auto;
+    height: 100%;
+    border-radius: 0;
+    overflow: auto;
+  }
+  .drawer .sidebar-title,
+  .drawer .grab,
+  .drawer .show-details {
+    display: none;
+  }
+  .drawer .searchline {
+    margin-block: 0 7px;
+  }
+  .drawer .search,
+  .drawer .filter-btn {
+    height: 38px;
+  }
+  .drawer .search input {
+    font-size: 14px;
+  }
+  .drawer .drawer-top {
+    padding-block: 8px;
+  }
+  .drawer .quick-actions button {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .drawer .places-list,
+  .drawer:not(.expanded) .places-list {
+    display: block;
+    flex: none;
+  }
+  .drawer .categories {
+    gap: 0;
+    padding: 6px;
+  }
+  .drawer .categories button {
+    font-size: 10.5px;
+    letter-spacing: -0.24px;
+    padding: 6px 1px;
+  }
+  .drawer .place-main img {
+    width: 50px;
+    height: 50px;
+  }
+  .drawer .row-type {
+    font-size: 11px;
+  }
+  .drawer .row-body strong {
+    font-size: 13px;
+  }
+  .drawer .place-main {
+    padding-block: 12px;
+  }
+  .drawer .spaces-link {
+    font-size: 11px;
+    bottom: 1px;
+    gap: 0;
+  }
+  .drawer .place-main .meter {
+    display: none;
+  }
+  .drawer .place-main .occupancy {
+    font-size: 12px;
+  }
+  .drawer .detail-head {
+    padding-top: 9px;
+  }
+  .drawer:not(.expanded) .detail-scroll {
+    overflow: visible;
+  }
+  .drawer:not(.expanded) .detail-meta,
+  .drawer:not(.expanded) .spot-actions {
+    display: flex;
+  }
+  .drawer:not(.expanded) .detail-section {
+    display: block;
+  }
+  .drawer .spot-actions button {
+    font-size: 12px;
+    padding: 6px;
+  }
+  .drawer:not(.expanded) .detail-name strong {
+    white-space: normal;
+  }
+  .campus-map {
+    position: relative;
+    inset: auto;
+    --edge: 8px;
+  }
+  .campus-map .legend {
+    padding: 11px 7px;
+    font-size: 10px;
+    gap: 5px;
+  }
+  .campus-map .map-toolbar button {
+    font-size: 11px;
+    padding: 6px;
+  }
+  .campus-map .time-bar {
+    bottom: 16px;
+    padding: 6px;
+    width: calc(100% - 12px);
+  }
+  .campus-map .source {
+    bottom: 0;
+  }
+  .campus-map .timeline button {
+    font-size: 9px;
+  }
+  .campus-map .map-tools button {
+    height: 30px;
+    width: 33px;
+  }
+}

@@ -1,0 +1,54 @@
+/* Event calendar and list */
+.agenda {
+  display: grid;
+  gap: 22px;
+  scroll-margin-top: 18px;
+}
+.calendar .cal-more {
+  display: block;
+  width: 96%;
+  min-height: 34px;
+  margin: 6px auto 0;
+  font-size: 13px;
+  color: var(--blue);
+}
+.cal-event.inplan {
+  box-shadow: inset 3px 0 var(--quiet);
+}
+.cal-event {
+  min-height: 72px;
+  overflow-wrap: anywhere;
+}
+.calendar .chosen {
+  background: var(--well);
+}
+.event-row {
+  position: relative;
+}
+.happening .event-time b {
+  color: var(--quiet);
+}
+.event-status {
+  background: color-mix(in srgb, var(--quiet) 9%, var(--panel));
+  color: var(--quiet);
+}
+.event-row .event-name small {
+  line-height: 1.35;
+}
+.event-group h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.event-group h3 small {
+  margin: 0;
+  letter-spacing: 0;
+}
+.event-img {
+  filter: var(--art);
+}
+.event-row:hover .event-img {
+  box-shadow: 0 0 0 2px var(--pale);
+}

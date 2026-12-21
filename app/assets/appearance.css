@@ -1,0 +1,158 @@
+.mode-switch.icon-btn {
+  background: var(--well);
+  border: 1px solid var(--line);
+  color: var(--dim);
+  width: 42px;
+  height: 42px;
+}
+.mode-switch.icon-btn:hover {
+  background: var(--pale);
+  color: var(--blue);
+}
+:root[data-theme="dark"] .mode-switch.icon-btn {
+  color: #ffda90;
+}
+.date-button,
+.quick-actions button,
+.segments button,
+.page-title > button,
+.match .secondary {
+  white-space: nowrap;
+}
+.place-main img,
+.event-img,
+.detail-meta img,
+.plan-image,
+.match-name img {
+  filter: var(--art);
+}
+:root[data-theme="dark"] :is(.Quiet, .Busy, .Moderate, .Closed) {
+  --color: var(--label);
+}
+:root[data-theme="dark"] .save-button:not([aria-pressed="true"]) {
+  color: var(--muted);
+}
+:root[data-theme="dark"] .primary {
+  box-shadow: inset 0 1px #ffffff23;
+}
+:root[data-theme="dark"] option {
+  background: var(--panel);
+  color: var(--ink);
+}
+:root[data-theme="dark"] dialog::backdrop {
+  background: #030817a6;
+}
+:root[data-theme="dark"] .grab span {
+  background: #596b86;
+}
+@media (max-width: 1020px) and (min-width: 961px) {
+  .demo span {
+    display: none;
+  }
+  .header-actions {
+    gap: 8px;
+  }
+  nav {
+    gap: 7px;
+  }
+}
+@media (max-width: 760px) {
+  .mode-switch.icon-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+  }
+  .mode-switch svg {
+    width: 17px;
+    height: 17px;
+  }
+  .demo {
+    min-height: 36px;
+  }
+  .demo svg {
+    display: none;
+  }
+  .date-button {
+    height: 34px;
+    background: var(--well);
+    padding: 0 8px;
+  }
+  .masthead {
+    padding: 0 12px;
+  }
+  .demo span {
+    display: inline;
+  }
+  .demo .long {
+    display: none;
+  }
+  nav button[aria-current] svg {
+    stroke-width: 2.35;
+  }
+  nav button[aria-current]::after {
+    display: block;
+    bottom: auto;
+    top: -1px;
+    margin: auto;
+    width: 32px;
+    height: 3px;
+    border-radius: 0 0 3px 3px;
+  }
+}
+@media (max-width: 374px) {
+  .header-actions {
+    gap: 4px;
+  }
+  .demo span {
+    display: none;
+  }
+  .demo svg {
+    display: block;
+  }
+  .demo {
+    width: 25px;
+    justify-content: center;
+  }
+  .brand {
+    font-size: 20px;
+  }
+  .brand img {
+    width: 23px;
+  }
+  .masthead {
+    padding: 0 9px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  button {
+    transition:
+      border-color 0.15s,
+      box-shadow 0.15s;
+  }
+  .pin-badge {
+    transition: box-shadow 0.15s;
+  }
+  .mode-switch svg {
+    animation: rise 0.18s ease-out;
+  }
+  /* Fade only the backdrop so controls stay still and text keeps full contrast. */
+  dialog[open]::backdrop {
+    animation: reveal 0.15s ease-out;
+  }
+  @keyframes reveal {
+    from {
+      opacity: 0.6;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes rise {
+    from {
+      transform: translateY(7px);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+}
