@@ -6,16 +6,22 @@ Use Node.js 24 and npm. Run `npm ci` from the project root, then `npm run dev`. 
 
 ## Where to make a change
 
-| Change                                                   | Start here                                                                                                                    |
-| -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| Places, amenities, hours, daily profiles and events      | [campus.ts](../app/data/campus.ts)                                                                                            |
-| Floor names, study areas and estimated demand            | [spaces.ts](../app/data/spaces.ts) and [SpaceSelector.vue](../app/components/SpaceSelector.vue)                               |
-| Building codes, addresses, walking directions and photos | [locations.ts](../app/data/locations.ts) and [photos.ts](../app/data/photos.ts)                                               |
-| 2D and 3D rendering, markers and label placement         | [scene.ts](../app/lib/scene.ts), [CampusMap.vue](../app/components/CampusMap.vue) and [mapLayout.ts](../app/lib/mapLayout.ts) |
-| Quiet spots, break planning and schedule conflicts       | [planning.ts](../app/lib/planning.ts)                                                                                         |
-| Navigation, bookmarks and visits                         | [useCampus.ts](../app/composables/useCampus.ts)                                                                               |
-| Appearance and shared styles                             | [useAppearance.ts](../app/composables/useAppearance.ts) and [colors.css](../app/assets/colors.css)                            |
-| Home screen icons, page metadata and sharing             | [site.webmanifest](../public/site.webmanifest) and [nuxt.config.ts](../nuxt.config.ts)                                        |
+The app separates the [campus catalog](../app/data) from the [calculations](../app/lib) and [Vue state](../app/composables). The [Explore](../app/components/explore) screen opens first. The [other tabs](../app/components/views) load when you open them.
+
+| Change                                         | Start here                                                                                                                                             |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Buildings, amenities, hours and daily profiles | [places.ts](../app/data/places.ts)                                                                                                                     |
+| Events and location lookups                    | [events.ts](../app/data/events.ts)                                                                                                                     |
+| Floor names and study areas                    | [spaces.ts](../app/data/spaces.ts) and [SpaceSelector.vue](../app/components/explore/SpaceSelector.vue)                                                |
+| Building codes, addresses and photos           | [locations.ts](../app/data/locations.ts) and [photos.ts](../app/data/photos.ts)                                                                        |
+| Search and sort order                          | [directory.ts](../app/lib/directory.ts)                                                                                                                |
+| Timeline, forecasts and room demand            | [time.ts](../app/lib/time.ts) and [occupancy.ts](../app/lib/occupancy.ts)                                                                              |
+| Map gestures and controls                      | [useMapCamera.ts](../app/composables/useMapCamera.ts) and [CampusMap.vue](../app/components/map/CampusMap.vue)                                         |
+| Map loading, drawing and labels                | [scene.ts](../app/lib/map/scene.ts), [renderer.ts](../app/lib/map/renderer.ts) and [markerLayout.ts](../app/lib/map/markerLayout.ts)                   |
+| Quiet spots, breaks and visit conflicts        | [planning.ts](../app/lib/planning.ts), [schedule.ts](../app/lib/schedule.ts) and [dialog forms](../app/components/dialogs)                             |
+| Navigation, bookmarks and browser storage      | [useCampus.ts](../app/composables/useCampus.ts), [useCampusStorage.ts](../app/composables/useCampusStorage.ts) and [storage.ts](../app/lib/storage.ts) |
+| Themes and responsive layouts                  | [useAppearance.ts](../app/composables/useAppearance.ts), [colors.css](../app/assets/colors.css) and [stylesheet order](../app/assets/main.css)         |
+| Home screen icons, metadata and sharing        | [site.webmanifest](../public/site.webmanifest) and [nuxt.config.ts](../nuxt.config.ts)                                                                 |
 
 ## Add a place
 
@@ -40,9 +46,9 @@ Use the `access` field for locations that require special access. This displays 
 
 The event schedule uses Monday as day 0 and decimal hours in Cleveland time. The fields are day, start, end, place ID, title, room, description and occupancy increase in percentage points. Start a room label with the exact floor or area name to associate its increase with that space. Use a unique combination of day, place and start time for each event.
 
-The simulation uses `today` and `now` in [campus.ts](../app/data/campus.ts) as its fixed reference. Moving the slider changes the selected time. `isForecast` checks both day and time against the reference. The chart paths share the same point at **Now** to avoid a break in the lines. Closed places have no numeric estimate.
+The simulation uses `today` and `now` in [time.ts](../app/lib/time.ts) as its fixed reference. Moving the slider changes the selected time. `isForecast` checks both day and time against the reference. The chart paths share the same point at **Now** to avoid a break in the lines. Closed places have no numeric estimate.
 
-The quiet finder samples each minute of a proposed stay. Break planning estimates both walks from straight-line distance with a detour allowance and leaves at least ten minutes at the destination. These estimates are local calculations. Opening walking directions is a separate action.
+The quiet finder checks each minute of a proposed stay. It stops early if every eligible space has reached 40% at least once. Break planning estimates both walks from straight-line distance with a detour allowance and leaves at least ten minutes at the destination. These estimates are local calculations. Opening walking directions is a separate action.
 
 ## Run checks
 
@@ -70,6 +76,19 @@ The generator renders the [wide X card](../public/social-wide.png) and [square i
 
 ## Publish a static build
 
-Set `NUXT_PUBLIC_SITE_URL` to the site's absolute HTTPS origin before building. Without that value, the page omits its canonical URL and sharing links use the public images from the repository. A GitHub Actions build can read the same value from a repository variable.
+For Hostinger, connect the Git integration using these settings.
 
-Publish the contents of `.output/public` at the root of the host. The asset paths start at `/`. Keep the credits and licenses alongside the generated site. The [workflow](../.github/workflows/ci.yml) checks pull requests and pushes to `main`. A successful push saves a downloadable static site for seven days. Hosting is separate.
+| Setting                   | Value                                                                           |
+| ------------------------- | ------------------------------------------------------------------------------- |
+| Repository                | `https://github.com/jaa134/CWRUded.git`                                         |
+| Branch                    | [`production`](https://github.com/jaa134/CWRUded/tree/production)               |
+| Site directory            | The document root for the domain or subdomain                                   |
+| Build command on the host | None. The branch already contains `index.html`, `_nuxt/` and the campus assets. |
+
+Enable automatic deployment in Hostinger if you want it to pull each release. The [workflow](../.github/workflows/ci.yml) checks pull requests and pushes to `main`. After a successful push, the [publish script](../hosting/publish-production.sh) copies the exact tested files to `production`. It skips unchanged builds and refuses to publish an older revision over a newer `main`. Each release commit records its source revision.
+
+Make changes on `main`. To roll back, revert the relevant source change and let the checks run again. A green build confirms publication to GitHub. Verify the connected domain separately after Hostinger pulls the release.
+
+For canonical links and social cards, set the GitHub Actions variable `NUXT_PUBLIC_SITE_URL` to the HTTPS origin before building. Without it, the page omits its canonical link and uses public repository images for sharing.
+
+For local preview, run `npm run build` and `npm run preview`. For another host, publish the contents of `.output/public` at the domain root. Keep the credits and licenses with the site.

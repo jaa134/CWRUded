@@ -53,7 +53,7 @@ Open [localhost:3000](http://localhost:3000) or the address Nuxt prints. The app
 
 ## Development
 
-The [map renderer](app/lib/scene.ts) draws both views from OpenStreetMap building footprints. [Daily profiles and events](app/data/campus.ts) determine each building’s occupancy. [Floor data](app/data/spaces.ts) covers 148 floors across 41 buildings.
+The [map renderer](app/lib/map/renderer.ts) draws both views from OpenStreetMap building footprints. [Daily profiles](app/data/places.ts) and [events](app/data/events.ts) determine each building’s [occupancy](app/lib/occupancy.ts). [Floor data](app/data/spaces.ts) covers 148 floors across 41 buildings.
 
 ```sh
 npx playwright install chromium firefox webkit
@@ -64,6 +64,6 @@ The full check runs linting, formatting, type checks, unit tests, a static build
 
 ## Deploy
 
-Run `npm run build` and preview with `npm run preview`. Publish the contents of `.output/public` at the root of a static host. Set `NUXT_PUBLIC_SITE_URL` before building to use your domain for canonical and sharing links.
+GitHub Actions checks every push to `main` and publishes the tested static files to [`production`](https://github.com/jaa134/CWRUded/tree/production). Connect Hostinger’s Git integration to that branch. The [deployment guide](docs/development.md#publish-a-static-build) covers the branch settings, sharing links and local preview.
 
 [Campus data and imagery](docs/campus.md) · [Photo credits](public/photo-credits.txt) · [GitHub Actions builds](https://github.com/jaa134/CWRUded/actions/workflows/ci.yml) · [Report an issue](https://github.com/jaa134/CWRUded/issues/new)

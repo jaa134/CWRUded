@@ -41,3 +41,23 @@ jobs:
           path: .output/public/
           if-no-files-found: error
           retention-days: 7
+          overwrite: true
+
+  publish:
+    name: Publish static site for Hostinger
+    needs: check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'jaa134/CWRUded'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    concurrency:
+      group: hostinger-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: cwruded-static
+          path: .output/public
+      - run: bash hosting/publish-production.sh
