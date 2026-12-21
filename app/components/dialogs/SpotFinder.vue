@@ -18,7 +18,7 @@
 
   const prefs = reactive<Preferences>({
     activity: quiet ? "Study" : "Any",
-    extras: [],
+    amenities: [],
     start: time.value,
     duration: quiet ? 30 : 45,
     lowNoise: false,
@@ -125,7 +125,7 @@
     Low noise for the whole visit
   </label>
 
-  <AmenityPicker v-model="prefs.extras" />
+  <AmenityPicker v-model="prefs.amenities" />
 
   <div v-if="!quiet && attending.length">
     <h3>Events that fit</h3>

@@ -42,8 +42,8 @@ test("both crowd sort orders sample once per place, keep ties stable and put clo
 
 test("amenity drafts are independent and quiet searches exclude closed and moderate places", () => {
   const filters = initialFilters();
-  filters.extras.push(0);
-  assert.deepEqual(initialFilters().extras, []);
+  filters.amenities.push("Outlets");
+  assert.deepEqual(initialFilters().amenities, []);
 
   const matches = searchPlaces({ ...filters, quiet: true, floors: true }, (p) =>
     p.id === "ksl" ? 39 : p.id === "tink" ? 40 : null,

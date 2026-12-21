@@ -12,7 +12,7 @@
     Clock3,
     CalendarDays,
   } from "@lucide/vue";
-  import { amenities, type Place } from "~/data/places";
+  import type { Place } from "~/data/places";
   import { clock, today, now, isForecast, hours } from "~/lib/time";
   import { level, capacity, typical, reading } from "~/lib/occupancy";
   import { eventsAt, activeEvents } from "~/data/events";
@@ -229,10 +229,10 @@
     <h3>Amenities</h3>
     <div class="tags">
       <span
-        v-for="i in current.extras"
-        :key="i"
+        v-for="amenity in current.amenities"
+        :key="amenity"
       >
-        {{ amenities[i] }}
+        {{ amenity }}
       </span>
 
       <span

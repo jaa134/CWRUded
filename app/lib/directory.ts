@@ -1,6 +1,6 @@
 import { matchesLayers, type Layer } from "../data/layers";
 import { locations } from "../data/locations";
-import { places, type Activity, type Place } from "../data/places";
+import { places, type Activity, type Amenity, type Place } from "../data/places";
 import { breakdowns } from "../data/spaces";
 import { level } from "./occupancy";
 
@@ -13,11 +13,11 @@ interface DirectoryFilters {
   open: boolean;
   quiet: boolean;
   floors: boolean;
-  extras: number[];
+  amenities: Amenity[];
 }
 
 export function initialFilters(): DirectoryFilters {
-  return { search: "", activity: "All", order: "Recommended", open: false, quiet: false, floors: false, extras: [] };
+  return { search: "", activity: "All", order: "Recommended", open: false, quiet: false, floors: false, amenities: [] };
 }
 
 // Normalize static campus metadata once, independently of the clock.
@@ -41,7 +41,7 @@ const directory = places.map((place) => {
 });
 
 export function searchPlaces(filters: DirectoryFilters, read: (place: Place) => number | null, layers: Layer[] = []) {
-  const { activity, extras, floors, open, quiet, order } = filters;
+  const { activity, amenities, floors, open, quiet, order } = filters;
   const terms = filters.search.toLowerCase().split(/\s+/).filter(Boolean);
   const sortByCrowd = order === "Quietest" || order === "Busiest";
 
@@ -53,7 +53,7 @@ export function searchPlaces(filters: DirectoryFilters, read: (place: Place) => 
     if (activity !== "All" && !place.activities.includes(activity)) continue;
     if (floors && !hasFloors) continue;
     if (!terms.every((term) => text.includes(term))) continue;
-    if (!extras.every((amenity) => place.extras.includes(amenity))) continue;
+    if (!amenities.every((amenity) => place.amenities.includes(amenity))) continue;
 
     // Only subscribe the list to timeline changes when it depends on occupancy.
     if (open || quiet || sortByCrowd) {

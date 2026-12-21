@@ -1,24 +1,10 @@
 <script setup lang="ts">
-  import {
-    Search,
-    Layers,
-    List,
-    Map as MapIcon,
-    ChevronUp,
-    SlidersHorizontal,
-    ChevronDown,
-    ArrowLeft,
-    Bookmark,
-    X,
-    Headphones,
-    Coffee,
-    ArrowUpDown,
-  } from "@lucide/vue";
-  import { activities, type Place } from "~/data/places";
+  import { List, Map as MapIcon, ChevronUp, ChevronDown, ArrowLeft, Bookmark } from "@lucide/vue";
+  import type { Place } from "~/data/places";
   import { walkingRoute } from "~/lib/walking";
   import { clock } from "~/lib/time";
   import { crowd, level, capacity } from "~/lib/occupancy";
-  import { initialFilters, searchPlaces, sortOrders } from "~/lib/directory";
+  import { searchPlaces } from "~/lib/directory";
 
   const {
     time,
@@ -28,7 +14,6 @@
     saved,
     settings: filters,
     expanded,
-    panel,
     layers,
     walk,
     editingWalk,
@@ -37,24 +22,16 @@
   } = useCampus();
 
   const props = defineProps<{ current?: Place }>();
-  const drawer = ref<HTMLElement>();
-  const scroll = ref<HTMLElement>();
 
-  const count = computed(
-    () =>
-      Number(filters.value.open) +
-      Number(filters.value.quiet) +
-      Number(filters.value.floors) +
-      filters.value.extras.length,
-  );
-
-  const categories = ["All", ...activities] as const;
+  const drawer = useTemplateRef("drawer");
+  const directory = useTemplateRef("directory");
+  const details = useTemplateRef("details");
+  const content = computed(() => directory.value?.scroller ?? details.value);
+  const { startSwipe, endSwipe } = useExploreDrawer(drawer, content);
 
   const list = computed(() =>
     searchPlaces(filters.value, (place) => crowd(place, day.value, time.value), layers.value),
   );
-
-  const layerLabel = computed(() => (layers.value.length > 1 ? layers.value.length + " layers" : layers.value[0]));
 
   const route = computed(() => {
     if (!walk.value) return;
@@ -63,69 +40,8 @@
     return walkingRoute(walk.value);
   });
 
-  function clearFilters() {
-    filters.value = initialFilters();
-    layers.value = [];
-  }
-
   const map = useTemplateRef("map");
   const overall = computed(() => (props.current ? crowd(props.current, day.value, time.value) : null));
-
-  // The list scrolls on tall screens. On short landscape screens the whole drawer scrolls.
-  let listPosition = 0;
-  let drawerPosition = 0;
-  let listWasOpen = false;
-
-  watch([selected, expanded], async ([id], [previous, wasOpen]) => {
-    if (id === previous) return;
-
-    if (!previous) {
-      listWasOpen = wasOpen;
-      listPosition = scroll.value?.scrollTop ?? 0;
-      drawerPosition = drawer.value?.scrollTop ?? 0;
-    }
-
-    if (!id) expanded.value = listWasOpen;
-
-    await nextTick();
-    scroll.value?.scrollTo(0, id ? 0 : listPosition);
-    drawer.value?.scrollTo(0, id ? 0 : drawerPosition);
-  });
-
-  // A route temporarily replaces the drawer. Keep the user's place in a long list
-  // or the nearby suggestions when they close it without changing destinations.
-  let beforeWalk: { id?: string; content: number; drawer: number } | undefined;
-
-  watch(
-    () => !!walk.value,
-    async (walking) => {
-      if (walking) {
-        beforeWalk = {
-          id: selected.value,
-          content: scroll.value?.scrollTop ?? 0,
-          drawer: drawer.value?.scrollTop ?? 0,
-        };
-
-        drawer.value?.scrollTo(0, 0);
-        return;
-      }
-
-      if (!beforeWalk || selected.value !== beforeWalk.id) return;
-
-      await nextTick();
-      scroll.value?.scrollTo(0, beforeWalk.content);
-      drawer.value?.scrollTo(0, beforeWalk.drawer);
-    },
-  );
-
-  watch(filters, () => scroll.value?.scrollTo(0, 0), { deep: true });
-
-  const touch = ref(0);
-
-  function swipe(e: TouchEvent) {
-    const y = e.changedTouches[0]!.clientY - touch.value;
-    if (Math.abs(y) > 18) expanded.value = y < 0;
-  }
 </script>
 
 <template>
@@ -146,8 +62,8 @@
         class="grab"
         :aria-label="expanded ? 'Collapse list' : 'Expand list'"
         :aria-expanded="expanded"
-        @touchstart="touch = $event.touches[0]!.clientY"
-        @touchend="swipe"
+        @touchstart="startSwipe"
+        @touchend="endSwipe"
         @click="expanded = !expanded"
       >
         <span
@@ -168,143 +84,11 @@
         </template>
       </button>
 
-      <template v-if="!current">
-        <div class="drawer-top">
-          <div class="sidebar-title">
-            <h1>Explore campus</h1>
-            <p>Case Western Reserve University</p>
-          </div>
-
-          <div class="searchline">
-            <label class="search">
-              <Search :size="19" />
-              <input
-                v-model="filters.search"
-                type="search"
-                placeholder="Place, room or code…"
-                aria-label="Search places"
-                @focus="expanded = true"
-              />
-
-              <button
-                v-if="filters.search"
-                aria-label="Clear search"
-                @click.prevent="filters.search = ''"
-              >
-                <X :size="17" />
-              </button>
-            </label>
-
-            <button
-              class="filter-btn"
-              aria-label="Filter places"
-              :class="{ chosen: count }"
-              @click="panel = 'filters'"
-            >
-              <SlidersHorizontal :size="19" />
-              <small v-if="count">{{ count }}</small>
-            </button>
-          </div>
-
-          <div class="quick-actions">
-            <button @click="panel = 'quiet'">
-              <Headphones :size="18" />
-              Find a quiet spot
-            </button>
-
-            <button @click="panel = 'break'">
-              <Coffee :size="18" />
-              Plan a break
-            </button>
-          </div>
-        </div>
-
-        <div class="places-list">
-          <div
-            class="categories"
-            role="group"
-            aria-label="Activity"
-          >
-            <button
-              v-for="c in categories"
-              :key="c"
-              :aria-pressed="filters.activity === c"
-              @click="filters.activity = c"
-            >
-              <SpotIcon
-                :activity="c"
-                :size="18"
-              />
-              {{ c }}
-            </button>
-          </div>
-
-          <div class="list-header">
-            <strong
-              class="result-count"
-              role="status"
-            >
-              {{ list.length }} {{ list.length === 1 ? "place" : "places" }}
-            </strong>
-
-            <button
-              v-if="layers.length"
-              class="layer-tag"
-              :title="layers.join(', ')"
-              :aria-label="'Edit map layers · ' + layers.join(', ')"
-              @click="panel = 'layers'"
-            >
-              <span class="layer-label">{{ layerLabel }}</span>
-              <span class="layer-count">
-                <Layers :size="14" />
-                {{ layers.length }}
-              </span>
-            </button>
-
-            <label class="sort">
-              <ArrowUpDown :size="14" />
-              {{ filters.order }}
-              <ChevronDown :size="14" />
-              <select
-                v-model="filters.order"
-                aria-label="Sort places"
-              >
-                <option
-                  v-for="o in sortOrders"
-                  :key="o"
-                >
-                  {{ o }}
-                </option>
-              </select>
-            </label>
-          </div>
-
-          <div
-            ref="scroll"
-            class="row-scroll"
-          >
-            <PlaceRow
-              v-for="p in list"
-              :key="p.id"
-              :spot="p"
-              with-spaces
-            />
-
-            <div
-              v-if="!list.length"
-              class="empty"
-            >
-              <h3>No places match</h3>
-              <button
-                class="text-btn"
-                @click="clearFilters"
-              >
-                Clear filters
-              </button>
-            </div>
-          </div>
-        </div>
-      </template>
+      <PlaceDirectory
+        v-if="!current"
+        ref="directory"
+        :list="list"
+      />
 
       <template v-else>
         <div class="detail-head">
@@ -350,7 +134,7 @@
         </div>
 
         <div
-          ref="scroll"
+          ref="details"
           class="detail-scroll"
         >
           <PlaceDetails

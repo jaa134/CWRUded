@@ -4,7 +4,7 @@
   const { settings, panel, expanded } = useCampus();
 
   // Editing or cancelling a draft must not mutate the directory.
-  const filter = ref({ ...settings.value, extras: [...settings.value.extras] });
+  const filter = ref({ ...settings.value, amenities: [...settings.value.amenities] });
 
   function apply() {
     settings.value = filter.value;
@@ -36,7 +36,7 @@
       Floor details
     </button>
   </div>
-  <AmenityPicker v-model="filter.extras" />
+  <AmenityPicker v-model="filter.amenities" />
   <div class="spot-actions">
     <button
       class="secondary"

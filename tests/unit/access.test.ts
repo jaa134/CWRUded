@@ -47,7 +47,7 @@ test("midday gaps disallow visits that start and finish in different windows", (
     from: p.id,
     to: p.id,
     activity: "Dining",
-    extras: [],
+    amenities: [],
     quiet: false,
   };
 
@@ -90,7 +90,7 @@ test("low noise can be required independently of low occupancy", () => {
     from: gym.id,
     to: gym.id,
     activity: "Fitness",
-    extras: [],
+    amenities: [],
     quiet: true,
   };
 

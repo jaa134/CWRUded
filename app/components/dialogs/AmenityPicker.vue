@@ -1,10 +1,12 @@
 <script setup lang="ts">
-  import { amenities } from "~/data/places";
+  import { amenities, type Amenity } from "~/data/places";
 
-  const extras = defineModel<number[]>({ required: true });
+  const selected = defineModel<Amenity[]>({ required: true });
 
-  function toggle(index: number) {
-    extras.value = extras.value.includes(index) ? extras.value.filter((id) => id !== index) : [...extras.value, index];
+  function toggle(amenity: Amenity) {
+    selected.value = selected.value.includes(amenity)
+      ? selected.value.filter((item) => item !== amenity)
+      : [...selected.value, amenity];
   }
 </script>
 
@@ -13,12 +15,12 @@
     <h3>Amenities</h3>
     <div class="chips">
       <button
-        v-for="(a, i) in amenities"
-        :key="a"
-        :aria-pressed="extras.includes(i)"
-        @click="toggle(i)"
+        v-for="amenity in amenities"
+        :key="amenity"
+        :aria-pressed="selected.includes(amenity)"
+        @click="toggle(amenity)"
       >
-        {{ a }}
+        {{ amenity }}
       </button>
     </div>
   </div>

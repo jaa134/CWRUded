@@ -10,7 +10,7 @@ import { level, crowd } from "../../app/lib/occupancy";
 
 const preferences: Preferences = {
   activity: "Study",
-  extras: [0],
+  amenities: ["Outlets"],
   start: 12.5,
   duration: 30,
   from: "ksl",
@@ -26,7 +26,7 @@ const request: Preferences = {
   from: "ksl",
   to: "nord",
   activity: "Any",
-  extras: [],
+  amenities: [],
   quiet: true,
 };
 
@@ -74,8 +74,8 @@ test("events must fit the day, activity, amenities and travel at both ends", () 
   }
 
   const lunch = { ...workshop, start: 13, from: "pbl", to: "pbl" };
-  assert.equal(possibleEvents({ ...lunch, extras: [0, 1] }).length, 1);
-  assert.deepEqual(possibleEvents({ ...lunch, extras: [0, 3] }), []);
+  assert.equal(possibleEvents({ ...lunch, amenities: ["Outlets", "Wi-Fi"] }).length, 1);
+  assert.deepEqual(possibleEvents({ ...lunch, amenities: ["Outlets", "Coffee"] }), []);
 });
 
 test("next quiet time uses the selected floor and never repeats the current time", () => {
@@ -150,7 +150,7 @@ test("only public places are suggested for quiet time and breaks", () => {
         activity: "Any",
         from: p.id,
         to: p.id,
-        extras: [],
+        amenities: [],
         start: p.open,
         quiet,
       };

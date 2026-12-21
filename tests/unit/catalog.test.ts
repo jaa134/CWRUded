@@ -20,8 +20,10 @@ test("place and building identifiers are unique and every demand profile covers 
     assert.equal(spot.profile.length, knots.length, spot.name);
     assert.ok(spot.profile.every(Number.isFinite));
 
+    assert.equal(new Set(spot.amenities).size, spot.amenities.length, spot.name);
+
     assert.ok(
-      spot.extras.every((index) => amenities[index]),
+      spot.amenities.every((name) => amenities.includes(name)),
       spot.name,
     );
   }

@@ -1,4 +1,4 @@
-import { type Activity, type Place, place } from "../data/places";
+import { type Activity, type Amenity, type Place, place } from "../data/places";
 import { type CampusEvent, events } from "../data/events";
 import { breakdowns } from "../data/spaces";
 import { crowd, reading, rooms, level } from "./occupancy";
@@ -10,7 +10,7 @@ import { canVisit } from "./access";
 
 export type Preferences = {
   activity: Activity | "Any";
-  extras: number[];
+  amenities: Amenity[];
   day: number;
   start: number;
   duration: number;
@@ -24,7 +24,7 @@ function meetsPreferences(destination: Place, prefs: Preferences) {
   return (
     !destination.access &&
     (prefs.activity === "Any" || destination.activities.includes(prefs.activity)) &&
-    prefs.extras.every((amenity) => destination.extras.includes(amenity))
+    prefs.amenities.every((amenity) => destination.amenities.includes(amenity))
   );
 }
 
