@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { places } from "../../app/data/campus";
+import { places } from "../../app/data/places";
 
 const button = (page: Page, name: string) => page.getByRole("button", { name, exact: true });
 

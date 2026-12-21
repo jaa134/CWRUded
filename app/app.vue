@@ -10,9 +10,11 @@
     Moon,
     Sun,
   } from "@lucide/vue";
-  import { today, dayLabel, place } from "./data/campus";
+  import { today, dayLabel } from "./lib/time";
+  import { place } from "./data/places";
+  import { initialFilters } from "./lib/directory";
   import type { Page } from "./composables/useCampus";
-  const { page, navigate, panel, day, init, localOnly, selected, settings, expanded } = useCampus();
+  const { page, navigate, panel, day, localOnly, selected, settings, expanded } = useCampus();
   const { dark, label: appearanceLabel, toggle } = useAppearance();
   const nav = [
     ["Explore", MapIcon],
@@ -38,8 +40,8 @@
     const control = target.closest(".search, .sort") ?? target;
     control.scrollIntoView({ block: "nearest", inline: "nearest" });
   }
+  useCampusStorage();
   onMounted(() => {
-    init();
     const shortcut = new URLSearchParams(window.location.search).get("view");
     if (shortcut === "quiet") panel.value = "quiet";
     if (shortcut === "trends") go("Trends");
@@ -123,19 +125,40 @@
       :key="page"
       class="content"
     >
-      <TrendsView v-if="page === 'Trends'" />
-      <EventsView v-else-if="page === 'Events'" />
-      <PlanView v-else />
+      <NuxtErrorBoundary>
+        <LazyTrendsView v-if="page === 'Trends'" />
+        <LazyEventsView v-else-if="page === 'Events'" />
+        <LazySavedView v-else-if="page === 'Saved'" />
+        <LazyMyDayView v-else />
+        <template #error>
+          <div class="page-wrap">
+            <p
+              class="notice"
+              role="alert"
+            >
+              This view couldn’t load. Check your connection and reload to try again.
+            </p>
+            <button
+              class="secondary"
+              @click="navigate('Explore')"
+            >
+              Back to Explore
+            </button>
+          </div>
+        </template>
+      </NuxtErrorBoundary>
     </main>
     <div
       v-if="localOnly"
       class="storage-note"
+      role="status"
     >
       Storage unavailable. Changes last until you reload.
     </div>
-    <ActionDialog
+    <CampusDialog
       v-if="panel"
       :key="panel"
+      :panel="panel"
     />
   </div>
 </template>

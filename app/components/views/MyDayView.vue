@@ -1,79 +1,26 @@
 <script setup lang="ts">
-  import {
-    Coffee,
-    MapPin,
-    ChartNoAxesColumn,
-    CalendarPlus,
-    CalendarDays,
-    Trash2,
-    TriangleAlert,
-    ChevronRight,
-  } from "@lucide/vue";
-  import { place, clock, dayLabel, events } from "../data/campus";
-  import { conflict, type Slot } from "../lib/planning";
-  const { day, time, page, plan, saved, compared, showPlace, showEvent, panel, toggleSlot, navigate } = useCampus();
+  import { Coffee, MapPin, CalendarPlus, CalendarDays, Trash2, TriangleAlert, ChevronRight } from "@lucide/vue";
+  import { place } from "~/data/places";
+  import { clock, dayLabel, timeStep } from "~/lib/time";
+  import { eventsById } from "~/data/events";
+  import { conflictingIds, type Slot } from "~/lib/schedule";
+  const { day, time, plan, showPlace, showEvent, panel, toggleSlot, navigate } = useCampus();
   const schedule = computed(() => plan.value.filter((s) => s.day === day.value));
-  function open(s: Slot) {
-    if (s.event) showEvent(events.find((e) => e.id === s.id)!);
-    else {
-      time.value = Math.floor(s.start * 2) / 2;
-      showPlace(place(s.location), s.space);
+  const conflicts = computed(() => conflictingIds(schedule.value));
+  const otherDays = computed(() => [...new Set(plan.value.map((entry) => entry.day))].filter((d) => d !== day.value));
+
+  function open(entry: Slot) {
+    const event = entry.event && eventsById.get(entry.id);
+    if (event) {
+      showEvent(event);
+      return;
     }
-  }
-  function compare() {
-    compared.value = saved.value.slice(0, 3);
-    navigate("Trends");
+    time.value = Math.floor(entry.start / timeStep) * timeStep;
+    showPlace(place(entry.location), entry.space);
   }
 </script>
 <template>
-  <div
-    v-if="page === 'Saved'"
-    class="page-wrap saved-page"
-  >
-    <div class="page-title">
-      <div>
-        <h1>Saved places</h1>
-        <p>{{ dayLabel(day) }} · {{ clock(time) }}<span class="storage-hint"> · Saved in this browser</span></p>
-      </div>
-      <button
-        v-if="saved.length"
-        class="primary"
-        :aria-label="saved.length > 3 ? 'Compare first three' : 'Compare places'"
-        @click="compare"
-      >
-        <ChartNoAxesColumn :size="18" /><span>Compare {{ saved.length > 3 ? "first three" : "places" }}</span
-        ><span class="compact-copy">{{ saved.length > 3 ? "Compare 3" : "Compare" }}</span>
-      </button>
-    </div>
-    <div
-      v-if="!saved.length"
-      class="empty card"
-    >
-      <CampusArt />
-      <h2>Save your go-to spots</h2>
-      <p>Bookmark a place to check its crowd level here and compare it with your other favorites.</p>
-      <button
-        class="primary"
-        @click="navigate('Explore')"
-      >
-        Explore campus
-      </button>
-    </div>
-    <div
-      v-else
-      class="card saved-list"
-    >
-      <PlaceRow
-        v-for="id in saved"
-        :key="id"
-        :spot="place(id)"
-      />
-    </div>
-  </div>
-  <div
-    v-else
-    class="page-wrap day-page"
-  >
+  <div class="page-wrap day-page">
     <div class="page-title">
       <div>
         <h1>My day</h1>
@@ -94,7 +41,7 @@
           <CalendarDays :size="17" />Events</button
         ><button
           class="primary"
-          @click="panel = 'block'"
+          @click="panel = 'visit'"
         >
           <CalendarPlus :size="17" />Plan a visit
         </button>
@@ -123,7 +70,7 @@
         v-for="s in schedule"
         :key="s.id"
         class="plan-row"
-        :class="{ clash: schedule.some((b) => conflict(b, s)), meeting: s.event }"
+        :class="{ clash: conflicts.has(s.id), meeting: s.event }"
       >
         <button
           class="plan-main"
@@ -143,7 +90,7 @@
             ><strong>{{ s.title }}</strong
             ><small><MapPin :size="14" /> {{ place(s.location).name }}{{ s.space ? " · " + s.space : "" }}</small
             ><span
-              v-if="schedule.some((b) => conflict(b, s))"
+              v-if="conflicts.has(s.id)"
               class="overlap"
               ><TriangleAlert :size="15" /> Time conflict</span
             ></span
@@ -159,12 +106,12 @@
       </div>
     </div>
     <div
-      v-if="plan.some((s) => s.day !== day)"
+      v-if="otherDays.length"
       class="tags"
     >
       <span>Also planned</span
       ><button
-        v-for="d in [...new Set(plan.map((s) => s.day))].filter((d) => d !== day)"
+        v-for="d in otherDays"
         :key="d"
         class="secondary"
         @click="day = d"

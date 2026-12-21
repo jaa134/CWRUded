@@ -1,6 +1,8 @@
 <script setup lang="ts">
   import { CalendarDays, MapPin, Clock3, ChevronRight, Check } from "@lucide/vue";
-  import { days, dayLabel, clock, events, place, places, today, now } from "../data/campus";
+  import { days, dayLabel, clock, today, now } from "~/lib/time";
+  import { events, eventsAt } from "~/data/events";
+  import { place, places } from "~/data/places";
   const { day, time, plan, showEvent } = useCampus();
   const atNow = computed(() => day.value === today && time.value === now);
   const timeFilter = computed(() => (atNow.value ? "Happening now · " : "At ") + clock(time.value));
@@ -18,10 +20,10 @@
     ["Location", MapPin],
     ["Calendar", CalendarDays],
   ] as const;
+  const weekEvents = days.map((_, d) => events.filter((e) => e.day === d));
+  const plannedIds = computed(() => new Set(plan.value.map((slot) => slot.id)));
   const results = computed(() =>
-    events.filter((e) => {
-      if (view.value === "Location") return where.value === "All locations" || where.value === e.location;
-      if (e.day !== day.value) return false;
+    weekEvents[day.value]!.filter((e) => {
       if (view.value === "Calendar") return true;
       switch (when.value) {
         case "Happening now":
@@ -37,15 +39,12 @@
       }
     }),
   );
-  const weekEvents = days.map((_, d) => events.filter((e) => e.day === d));
-  const locations = places
-    .filter((p) => events.some((e) => e.location === p.id))
-    .sort((a, b) => a.name.localeCompare(b.name));
+  const locations = places.filter((p) => eventsAt(p.id).length).sort((a, b) => a.name.localeCompare(b.name));
   const groups = computed(() =>
     view.value === "Location"
       ? locations
-          .map((p) => ({ name: p.name, rows: results.value.filter((e) => e.location === p.id) }))
-          .filter((g) => g.rows.length)
+          .filter((p) => where.value === "All locations" || where.value === p.id)
+          .map((p) => ({ name: p.name, rows: eventsAt(p.id) }))
       : [{ name: dayLabel(day.value), rows: results.value }],
   );
 </script>
@@ -123,7 +122,7 @@
           v-for="e in weekEvents[i]!.slice(0, 3)"
           :key="e.id"
           class="cal-event"
-          :class="{ inplan: plan.some((s) => s.id === e.id) }"
+          :class="{ inplan: plannedIds.has(e.id) }"
           @click="
             day = i;
             showEvent(e);
@@ -191,7 +190,7 @@
               v-if="e.day === day && e.start <= time && time < e.end"
               class="event-status"
               >{{ atNow ? "Happening now" : "At " + clock(time) }}</span><Check
-              v-if="plan.some((s) => s.id === e.id)"
+              v-if="plannedIds.has(e.id)"
               :size="18"
               class="accent"
               aria-label="In My day"

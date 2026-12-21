@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
-import { places, place } from "../../app/data/campus";
-import { projection } from "../../app/lib/scene";
+import { places, place } from "../../app/data/places";
+import { projection } from "../../app/lib/map/projection";
 
 const click = (page: Page, name: string) => page.getByRole("button", { name, exact: true }).click();
 

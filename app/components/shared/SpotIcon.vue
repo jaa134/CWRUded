@@ -1,6 +1,6 @@
 <script setup lang="ts">
   import { BookOpen, Utensils, Dumbbell, Users, Trees, Coffee, House, LayoutGrid } from "@lucide/vue";
-  import type { Activity, Place } from "../data/campus";
+  import type { Activity, Place } from "~/data/places";
   defineProps<{ place?: Place; activity?: Activity | "All"; size?: number }>();
   const icons = {
     All: LayoutGrid,

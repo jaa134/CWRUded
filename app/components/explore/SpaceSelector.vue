@@ -1,10 +1,12 @@
 <script setup lang="ts">
   import { Check, ExternalLink } from "@lucide/vue";
-  import { capacity, clock, crowd, level, type Place } from "../data/campus";
-  import { breakdowns, rooms } from "../data/spaces";
-  import { photos } from "../data/photos";
+  import { capacity, level, rooms } from "~/lib/occupancy";
+  import { clock } from "~/lib/time";
+  import type { Place } from "~/data/places";
+  import { breakdowns } from "~/data/spaces";
+  import { photos } from "~/data/photos";
 
-  const props = defineProps<{ place: Place }>();
+  const props = defineProps<{ place: Place; overall: number | null }>();
   const { day, time, forecast, space } = useCampus();
   const info = computed(() => breakdowns[props.place.id]);
   const guide = computed(
@@ -12,8 +14,8 @@
       info.value?.guide ?? (props.place.activities.includes("Housing") ? photos[props.place.id]?.source : undefined),
   );
   const rows = computed(() => [
-    { name: "Overall", detail: "", level: crowd(props.place, day.value, time.value) },
-    ...rooms(props.place, day.value, time.value),
+    { name: "Overall", detail: "", level: props.overall },
+    ...rooms(props.place, day.value, time.value, props.overall),
   ]);
 </script>
 

@@ -1,170 +1,29 @@
-import { places, level, crowd } from "../data/campus";
-import type { Place } from "../data/campus";
+import type { Place } from "../../data/places";
+import { level } from "../occupancy";
+import { overlaps, type MapBounds } from "./markerLayout";
+import { projection, type Camera } from "./projection";
+import { palettes } from "./palette";
+import { heightScale, type Scene } from "./scene";
 
-import { overlaps, type MapBounds } from "./mapLayout";
+interface DrawOptions {
+  scene: Scene;
+  camera: Camera;
+  readings: ReadonlyMap<string, number | null>;
+  selected?: Place;
+  dark: boolean;
+  reserved: readonly MapBounds[];
+}
 
-const heightScale = 1.32;
-export interface Camera {
-  width: number;
-  height: number;
-  scale: number;
-  angle: number;
-  tilt: number;
-  x: number;
-  y: number;
+function canvasContext(canvas: HTMLCanvasElement) {
+  const context = canvas.getContext("2d");
+  if (!context) throw new Error("Canvas rendering unavailable");
+  return context;
 }
-interface Geometry {
-  layers: Record<string, number[][]>;
-  buildings: [number, number, number[]][];
-  roads: [string, number, number, number, number][];
-  trees: number[];
-}
-function path(points: number[], close = true) {
-  const p = new Path2D();
-  p.moveTo(points[0]!, points[1]!);
-  for (let i = 2; i < points.length; i += 2) p.lineTo(points[i]!, points[i + 1]!);
-  if (close) p.closePath();
-  return p;
-}
-const light = {
-  Quiet: ["#85d6b2", "#449a83", "#65b79c"],
-  Moderate: ["#ffd78c", "#df9f54", "#f0b963"],
-  Busy: ["#ffada4", "#d46863", "#eb867c"],
-  Closed: ["#d4d9e1", "#9eaab5", "#b8c2cb"],
-};
-const night = {
-  Quiet: ["#35b998", "#196a62", "#268b77"],
-  Moderate: ["#ecb157", "#9a613c", "#bc8346"],
-  Busy: ["#eb786e", "#984750", "#c15954"],
-  Closed: ["#8595ad", "#4b5c75", "#677692"],
-};
-// Ground and building colors stay separate so the streets remain legible in both projections.
-const palettes = {
-  day: {
-    land: "#eeeee9",
-    park: "#c5e6bc",
-    grass: "#d0ebc6",
-    field: "#acdba9",
-    chalk: "#f3f9ed",
-    water: "#98d2f2",
-    shore: "#91c9eb",
-    parking: "#e2e3e1",
-    rail: "#d3d4d2",
-    paving: "#faf9f3",
-    path: "#fffefa",
-    drive: "#fcfcfb",
-    curb: "#dcded9",
-    street: "#fff",
-    main: "#fff",
-    building: ["#fdfcfa", "#abb3bd", "#cdd1d4"],
-    floor: "#ffffff46",
-    flat: "#d8dce0",
-    edge: "#bdc4cb",
-    outline: "#c5cbd2",
-    highlight: "#335bf8",
-    spots: light,
-    leaves: ["#92c593", "#acd49c", "#86be92", "#9ece93"],
-    sun: "#d5efa051",
-    shade: "#42674122",
-    shadow: "#46526825",
-    halo: "#ffffffde",
-    roadName: "#728092",
-    areaName: "#627781",
-  },
-  night: {
-    land: "#202d42",
-    park: "#163738",
-    grass: "#21413f",
-    field: "#205046",
-    chalk: "#407063",
-    water: "#164e79",
-    shore: "#25669a",
-    parking: "#253449",
-    rail: "#1a263e",
-    paving: "#304355",
-    path: "#384b5c",
-    drive: "#34445a",
-    curb: "#1a2738",
-    street: "#435470",
-    main: "#516381",
-    building: ["#445773", "#233249", "#31425d"],
-    floor: "#90b1da40",
-    flat: "#374a67",
-    edge: "#5a708c",
-    outline: "#506484",
-    highlight: "#c1d4ff",
-    spots: night,
-    leaves: ["#23524a", "#326458", "#24564f", "#2c5e50"],
-    sun: "#72babf24",
-    shade: "#0617245c",
-    shadow: "#080f217a",
-    halo: "#111d31e0",
-    roadName: "#b6c8df",
-    areaName: "#a5b9cb",
-  },
-};
-export function prepare(data: Geometry) {
-  const ground: Record<string, Path2D> = {};
-  for (const [key, values] of Object.entries(data.layers)) {
-    const layer = new Path2D();
-    for (const points of values) layer.addPath(path(points, false));
-    ground[key] = layer;
-  }
-  const buildings = data.buildings
-    .filter((b) => b[2].length >= 6)
-    .map(([id, h, pts]) => {
-      const xs = pts.filter((_, i) => !(i % 2)),
-        ys = pts.filter((_, i) => i % 2);
-      const x = (Math.min(...xs) + Math.max(...xs)) / 2,
-        y = (Math.min(...ys) + Math.max(...ys)) / 2;
-      let area = 0;
-      for (let i = 0; i < pts.length; i += 2)
-        area += pts[i]! * pts[(i + 3) % pts.length]! - pts[i + 1]! * pts[(i + 2) % pts.length]!;
-      const faces = xs.map((u, i) => {
-        const v = ys[i]!,
-          dx = xs[(i + 1) % xs.length]! - u,
-          dy = ys[(i + 1) % ys.length]! - v;
-        return { u, v, dx, dy };
-      });
-      return { x, y, h, faces, outline: path(pts), dir: Math.sign(area), spot: places.find((p) => p.building === id) };
-    });
-  const trees = [];
-  for (let i = 0; i < data.trees.length; i += 2) {
-    const x = data.trees[i]!,
-      y = data.trees[i + 1]!;
-    trees.push({ x, y, r: 3.1 + Math.abs((x * 7 + y * 13) % 31) / 8 });
-  }
-  const roofs = new Map<string, number>();
-  for (const { spot, h } of buildings) if (spot) roofs.set(spot.id, h * heightScale);
-  return { buildings, trees, ground, roads: data.roads, roofs };
-}
-export type Scene = ReturnType<typeof prepare>;
-export function projection(camera: Camera) {
-  const { width, height, scale, angle, tilt, x, y } = camera;
-  const a = Math.cos(angle) * scale,
-    c = -Math.sin(angle) * scale;
-  const b = -c * Math.cos(tilt),
-    d = a * Math.cos(tilt),
-    z = Math.sin(tilt) * scale;
-  const e = width * 0.5 - a * x - c * y,
-    f = height * 0.49 - b * x - d * y;
-  const project = (u: number, v: number, h = 0) => ({ x: u * a + v * c + e, y: u * b + v * d + f - h * z });
-  return { a, b, c, d, e, f, z, project };
-}
-export function draw(
-  canvas: HTMLCanvasElement,
-  scene: Scene,
-  camera: Camera,
-  visible: Place[],
-  day: number,
-  time: number,
-  selected?: Place,
-  dark = false,
-  reserved: readonly MapBounds[] = [],
-) {
+
+export function draw(canvas: HTMLCanvasElement, { scene, camera, readings, selected, dark, reserved }: DrawOptions) {
   const { width, height, scale, tilt } = camera;
   const palette = dark ? palettes.night : palettes.day;
-  const ctx = canvas.getContext("2d")!;
+  const ctx = canvasContext(canvas);
   const density = Math.min(window.devicePixelRatio, 2);
   if (canvas.width !== Math.round(width * density) || canvas.height !== Math.round(height * density)) {
     canvas.width = Math.round(width * density);
@@ -214,9 +73,12 @@ export function draw(
     .map((item) => ({ ...project(item.x, item.y), item }))
     .filter((o) => o.x > -200 * scale && o.x < width + 200 * scale && o.y > -200 * scale && o.y < height + 200 * scale)
     .sort((l, r) => l.y - r.y);
-  const trees = scene.trees
-    .map((item) => ({ ...project(item.x, item.y), r: item.r * scale }))
-    .filter((o) => o.x > -15 && o.x < width + 15 && o.y > -15 && o.y < height + 30);
+  // Most trees are outside the viewport. Only allocate a record for visible ones.
+  const trees = [];
+  for (const tree of scene.trees) {
+    const { x, y } = project(tree.x, tree.y);
+    if (x > -15 && x < width + 15 && y > -15 && y < height + 30) trees.push({ x, y, r: tree.r * scale });
+  }
   ctx.fillStyle = palette.shadow;
   for (const { item } of buildings) {
     const shadow = tilt ? item.h * scale * 0.52 : 2;
@@ -234,8 +96,8 @@ export function draw(
   // Extrude each footprint vertically. Winding determines which wall normals face the viewer.
   for (const { item } of buildings) {
     const { spot, h, outline, dir, faces } = item;
-    const tinted = spot && (spot === selected || visible.includes(spot));
-    const colors = tinted ? palette.spots[level(crowd(spot, day, time))] : palette.building;
+    const tinted = spot && readings.has(spot.id);
+    const colors = tinted ? palette.spots[level(readings.get(spot.id) ?? null)] : palette.building;
     const lift = z * h * heightScale;
     if (tilt) {
       screen();
@@ -380,7 +242,7 @@ export function draw(
       world(0, -z * item.h * heightScale);
       if (!ctx.isPointInPath(item.outline, x * density, y * density)) continue;
       screen();
-      return item.spot && (item.spot === selected || visible.includes(item.spot)) ? item.spot : undefined;
+      return item.spot && readings.has(item.spot.id) ? item.spot : undefined;
     }
     screen();
     return undefined;

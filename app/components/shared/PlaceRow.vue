@@ -1,7 +1,8 @@
 <script setup lang="ts">
   import { Bookmark, ChevronRight } from "@lucide/vue";
-  import { type Place, level, capacity, crowd } from "../data/campus";
-  import { breakdowns } from "../data/spaces";
+  import type { Place } from "~/data/places";
+  import { level, capacity, crowd } from "~/lib/occupancy";
+  import { breakdowns } from "~/data/spaces";
   const props = defineProps<{ spot: Place; withSpaces?: boolean }>();
   const spacesLabel = computed(() => {
     const listing = breakdowns[props.spot.id];
@@ -13,12 +14,12 @@
     expanded.value = true;
   }
   const { day, time, forecast, showPlace, expanded, saved, toggleSaved } = useCampus();
-  const n = computed(() => crowd(props.spot, day.value, time.value));
+  const occupancy = computed(() => crowd(props.spot, day.value, time.value));
 </script>
 <template>
   <div
     class="place-row"
-    :class="level(n)"
+    :class="level(occupancy)"
   >
     <button
       class="place-main"
@@ -42,11 +43,12 @@
         >
         <span class="occupancy"
           ><span
-            v-if="n !== null"
+            v-if="occupancy !== null"
             class="meter"
             aria-hidden="true"
-            ><i :style="{ width: n + '%' }" /></span
-          ><b>{{ level(n) }}</b> <span v-if="n !== null">{{ capacity(n, forecast) }}</span></span
+            ><i :style="{ width: occupancy + '%' }" /></span
+          ><b>{{ level(occupancy) }}</b>
+          <span v-if="occupancy !== null">{{ capacity(occupancy, forecast) }}</span></span
         >
       </span>
     </button>

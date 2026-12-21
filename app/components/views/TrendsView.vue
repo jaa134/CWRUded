@@ -1,24 +1,26 @@
 <script setup lang="ts">
   import { ChevronRight, Plus, X, Bookmark, Clock3 } from "@lucide/vue";
+  import { places, place } from "~/data/places";
+  import { crowd, capacity, level } from "~/lib/occupancy";
   import {
-    places,
-    place,
-    crowd,
     clock,
-    capacity,
-    level,
     hours,
     dayLabel,
-    activeEvents,
     today,
     now,
     isForecast,
-  } from "../data/campus";
-  import { quieter } from "../lib/planning";
+    timePosition,
+    timeAt,
+    firstHour,
+    lastHour,
+    timeStep,
+  } from "~/lib/time";
+  import { activeEvents } from "~/data/events";
+  import { nextQuietTime } from "~/lib/planning";
   const { time, day, forecast, compared, saved, showPlace } = useCampus();
   const colors = ["var(--plot-1)", "var(--plot-2)", "var(--plot-3)"];
-  const nowPosition = (hours.indexOf(now) / (hours.length - 1)) * 100 + "%";
-  function line(samples: (number | null)[], day: number, future: boolean) {
+  const nowPosition = timePosition(now);
+  function chartPath(samples: (number | null)[], day: number, future: boolean) {
     const points: string[] = [];
     let drawing = false;
     hours.forEach((hour, index) => {
@@ -35,22 +37,28 @@
     return points.join(" ");
   }
 
-  const data = computed(() =>
+  const series = computed(() =>
     compared.value.map((id, i) => {
-      const p = place(id);
-      const n = crowd(p, day.value, time.value);
-      const samples = hours.map((h) => crowd(p, day.value, h));
+      const destination = place(id);
+      const samples = hours.map((h) => crowd(destination, day.value, h));
       return {
-        p,
-        n,
-        past: line(samples, day.value, false),
-        future: line(samples, day.value, true),
+        destination,
+        samples,
+        past: chartPath(samples, day.value, false),
+        future: chartPath(samples, day.value, true),
         color: colors[i],
-        next: quieter(p, day.value, time.value),
-        event: activeEvents(p, day.value, time.value)[0],
       };
     }),
   );
+  const data = computed(() =>
+    series.value.map((line) => ({
+      ...line,
+      occupancy: crowd(line.destination, day.value, time.value),
+      next: nextQuietTime(line.destination, day.value, time.value),
+      event: activeEvents(line.destination, day.value, time.value)[0],
+    })),
+  );
+
   function change(index: number, e: Event) {
     compared.value[index] = (e.target as HTMLSelectElement).value;
   }
@@ -59,11 +67,13 @@
     if (p) compared.value.push(p.id);
   }
   const common = computed(() =>
-    hours.find((h) => h >= time.value && data.value.every((r) => (crowd(r.p, day.value, h) ?? 100) < 40)),
+    hours.find(
+      (h, index) => h >= time.value && series.value.every((line) => level(line.samples[index] ?? null) === "Quiet"),
+    ),
   );
   function scrub(e: PointerEvent) {
     const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
-    time.value = 6 + Math.max(0, Math.min(35, Math.round(((e.clientX - rect.left) / rect.width) * 35))) / 2;
+    time.value = timeAt((e.clientX - rect.left) / rect.width);
   }
 </script>
 <template>
@@ -87,11 +97,11 @@
       <div class="compare-fields">
         <div
           v-for="(item, i) in data"
-          :key="item.p.id"
+          :key="item.destination.id"
           class="compare-field"
         >
           <i :style="{ background: item.color }" /><select
-            :value="item.p.id"
+            :value="item.destination.id"
             :aria-label="'Place ' + (i + 1)"
             @change="change(i, $event)"
           >
@@ -99,15 +109,15 @@
               v-for="p in places"
               :key="p.id"
               :value="p.id"
-              :disabled="p !== item.p && compared.includes(p.id)"
+              :disabled="p !== item.destination && compared.includes(p.id)"
             >
               {{ p.short }}
             </option>
           </select>
-          <strong>{{ capacity(item.n, forecast) }}</strong>
+          <strong>{{ capacity(item.occupancy, forecast) }}</strong>
           <button
             v-if="data.length > 1"
-            :aria-label="'Remove ' + item.p.name"
+            :aria-label="'Remove ' + item.destination.name"
             @click="compared.splice(i, 1)"
           >
             <X :size="16" />
@@ -159,23 +169,23 @@
           "
         >
           <g
-            v-for="r in data"
-            :key="r.p.id"
+            v-for="item in data"
+            :key="item.destination.id"
             class="series"
-            :stroke="r.color"
+            :stroke="item.color"
             stroke-width="3"
             fill="none"
             stroke-linejoin="round"
           >
             <path
-              v-if="r.past"
-              :d="r.past"
+              v-if="item.past"
+              :d="item.past"
               vector-effect="non-scaling-stroke"
             />
             <path
-              v-if="r.future"
+              v-if="item.future"
               class="forecast"
-              :d="r.future"
+              :d="item.future"
               stroke-dasharray="6 6"
               vector-effect="non-scaling-stroke"
             />
@@ -183,14 +193,14 @@
         </svg>
         <div
           class="cursor"
-          :style="{ left: ((time - 6) / 17.5) * 100 + '%' }"
+          :style="{ left: timePosition(time) }"
         >
           <template
-            v-for="r in data"
-            :key="r.p.id"
+            v-for="item in data"
+            :key="item.destination.id"
             ><i
-              v-if="r.n !== null"
-              :style="{ background: r.color, top: 100 - r.n + '%' }"
+              v-if="item.occupancy !== null"
+              :style="{ background: item.color, top: 100 - item.occupancy + '%' }"
           /></template>
         </div>
       </div>
@@ -198,11 +208,11 @@
       <input
         v-model.number="time"
         type="range"
-        min="6"
-        max="23.5"
-        step=".5"
+        :min="firstHour"
+        :max="lastHour"
+        :step="timeStep"
         class="compare-range"
-        :style="{ '--progress': ((time - 6) / 17.5) * 100 + '%' }"
+        :style="{ '--progress': timePosition(time) }"
         aria-label="Compare at time"
         :aria-valuetext="clock(time) + (forecast ? ' forecast' : '')"
       />
@@ -213,24 +223,25 @@
     </section>
     <div class="compare-cards">
       <button
-        v-for="r in data"
-        :key="r.p.id"
+        v-for="item in data"
+        :key="item.destination.id"
         class="card summary"
-        @click="showPlace(r.p)"
+        @click="showPlace(item.destination)"
       >
         <strong
           ><img
-            :src="'/spots/thumbs/' + r.p.id + '.webp'"
+            :src="'/spots/thumbs/' + item.destination.id + '.webp'"
             alt=""
-            :style="{ '--series': r.color }" />{{ r.p.short }}<ChevronRight :size="17"
+            :style="{ '--series': item.color }" />{{ item.destination.short }}<ChevronRight :size="17"
         /></strong>
         <span
-          :class="level(r.n)"
+          :class="level(item.occupancy)"
           class="occupancy"
-          ><i class="dot" />{{ capacity(r.n, forecast) }} {{ r.n === null ? "" : level(r.n) }}</span
+          ><i class="dot" />{{ capacity(item.occupancy, forecast) }}
+          {{ item.occupancy === null ? "" : level(item.occupancy) }}</span
         >
-        <small v-if="r.event">{{ r.event.title }} ends at {{ clock(r.event.end) }}.</small>
-        <small v-else>{{ r.next ? "Next quiet time · " + clock(r.next) : "No later quiet time today" }}</small>
+        <small v-if="item.event">{{ item.event.title }} ends at {{ clock(item.event.end) }}.</small>
+        <small v-else>{{ item.next ? "Next quiet time · " + clock(item.next) : "No later quiet time today" }}</small>
       </button>
     </div>
   </div>

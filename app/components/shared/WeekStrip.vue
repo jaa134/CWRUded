@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { days, dayLabel } from "../data/campus";
+  import { days, dayLabel } from "~/lib/time";
   const { day, plan } = useCampus();
   defineProps<{ schedule?: boolean }>();
 </script>

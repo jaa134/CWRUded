@@ -10,9 +10,16 @@ const imageAlt =
 export default defineNuxtConfig({
   compatibilityDate: "2025-12-01",
   telemetry: false,
+  components: [{ path: "~/components", pathPrefix: false }],
   devtools: { enabled: false },
   css: ["@fontsource-variable/dm-sans", "@fontsource-variable/outfit", "~/assets/main.css"],
   hooks: {
+    // Let students who only use the map skip the other tabs' JavaScript.
+    "build:manifest"(manifest) {
+      for (const chunk of Object.values(manifest)) {
+        if (!chunk.isEntry && chunk.file.endsWith(".js")) chunk.prefetch = false;
+      }
+    },
     // Nuxt still supplies the old CSS option when preparing Vite's client and server.
     "vite:extendConfig"(config) {
       if (config.css?.devSourcemap === undefined) return;

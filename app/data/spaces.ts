@@ -1,5 +1,3 @@
-import { activeEvents, crowd, type Place } from "./campus";
-
 interface Space {
   name: string;
   detail: string;
@@ -393,39 +391,3 @@ export const breakdowns: Record<string, Breakdown | undefined> = {
   staley: sharedRooms,
   tippit: sharedRooms,
 };
-
-// Treat the featured spaces as equal capacity in the demo. Redistribute overflow
-// so even very busy or very quiet buildings stay consistent with the map.
-export function rooms(p: Place, day: number, time: number) {
-  const spaces = breakdowns[p.id]?.spaces ?? [];
-  if (!spaces.length) return [];
-  const total = crowd(p, day, time);
-  const events = activeEvents(p, day, time);
-  const values = spaces.map(({ name, demand }) => {
-    const [am, mid, pm] = demand;
-    const offset =
-      time < 12 ? mid + (am - mid) * Math.min(1, (12 - time) / 4) : mid + (pm - mid) * Math.min(1, (time - 12) / 8);
-    const boost = events.reduce((sum, e) => sum + (e.room.startsWith(name) ? e.boost : 0), 0);
-    return offset + boost;
-  });
-  const counts = values.map(() => 0);
-  let available = (total ?? 0) * spaces.length;
-  let pending = values.map((_, i) => i);
-  while (pending.length) {
-    const shift = (available - pending.reduce((n, i) => n + values[i]!, 0)) / pending.length;
-    const remaining: number[] = [];
-    for (const i of pending) {
-      const v = shift + values[i]!;
-      counts[i] = Math.max(1, Math.min(99, v));
-      if (v <= 1 || v >= 99) available -= counts[i]!;
-      else remaining.push(i);
-    }
-    if (remaining.length === pending.length) break;
-    pending = remaining;
-  }
-  return spaces.map((space, i) => ({ ...space, level: total === null ? null : Math.round(counts[i]!) }));
-}
-
-export function reading(p: Place, day: number, time: number, space?: string) {
-  return space ? (rooms(p, day, time).find((r) => r.name === space)?.level ?? null) : crowd(p, day, time);
-}

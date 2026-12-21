@@ -1,7 +1,23 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { events, place, today } from "../../app/data/campus";
-import { matchSpot, possibleEvents, quieter, restorePlan, visitId, type Preferences } from "../../app/lib/planning";
+import { events } from "../../app/data/events";
+import { place, places } from "../../app/data/places";
+import { today } from "../../app/lib/time";
+import { matchSpot, possibleEvents, nextQuietTime, type Preferences } from "../../app/lib/planning";
+import { restorePlan, visitId } from "../../app/lib/schedule";
+import { breakdowns } from "../../app/data/spaces";
+import { level, crowd } from "../../app/lib/occupancy";
+
+const preferences: Preferences = {
+  activity: "Study",
+  extras: [0],
+  start: 12.5,
+  duration: 30,
+  from: "ksl",
+  to: "nord",
+  quiet: true,
+  day: 2,
+};
 
 const request: Preferences = {
   day: today,
@@ -61,9 +77,9 @@ test("events must fit the day, activity, amenities and travel at both ends", () 
 
 test("next quiet time uses the selected floor and never repeats the current time", () => {
   const library = place("ksl");
-  assert.equal(quieter(library, today, 12.5), undefined);
-  assert.equal(quieter(library, today, 12.5, "3rd floor"), 23.5);
-  assert.equal(quieter(library, today, 23.5, "3rd floor"), undefined);
+  assert.equal(nextQuietTime(library, today, 12.5), undefined);
+  assert.equal(nextQuietTime(library, today, 12.5, "3rd floor"), 23.5);
+  assert.equal(nextQuietTime(library, today, 23.5, "3rd floor"), undefined);
 });
 
 test("equivalent minute values share one visit ID while distinct destinations stay separate", () => {
@@ -91,4 +107,46 @@ test("reloading a schedule refreshes events from the catalog and sorts across da
   );
   assert.deepEqual(plan[1], { ...event, event: true });
   assert.deepEqual(restorePlan(null), []);
+});
+
+test("check quiet threshold, whole interval, amenities and walk allowance", () => {
+  assert.ok(matchSpot(place("thwing"), preferences));
+  assert.equal(matchSpot(place("ksl"), preferences), undefined);
+  assert.equal(matchSpot(place("lagoon"), preferences), undefined);
+  assert.equal(matchSpot(place("pbl"), { ...preferences, duration: 120 }), undefined);
+  assert.equal(matchSpot(place("nord"), { ...preferences, quiet: false, duration: 15 }), undefined);
+  const meeting = matchSpot(place("thwing"), { ...preferences, quiet: false, duration: 45 })!;
+  assert.equal(meeting.minutes + meeting.before + meeting.after, 45);
+  assert.ok(meeting.before > 0 && meeting.after > 0);
+  assert.equal(possibleEvents({ ...preferences, quiet: false, duration: 45 }).length, 0);
+  assert.ok(possibleEvents({ ...preferences, quiet: false, duration: 120 }).length);
+});
+
+test("a quiet study floor can qualify even when the building is moderate", () => {
+  const r = matchSpot(place("ksl"), { ...preferences, duration: 30, start: 10 });
+  assert.equal(r?.space, "3rd floor");
+  assert.ok(r.peak < 40);
+  assert.equal(level(crowd(place("ksl"), 2, 10)), "Moderate");
+});
+
+test("only public places are suggested for quiet time and breaks", () => {
+  for (const p of places) {
+    if (p.activities.includes("Housing")) {
+      assert.ok(p.access, p.name);
+      assert.ok(breakdowns[p.id]?.spaces.length, p.name);
+    }
+    if (!p.access) continue;
+    for (const quiet of [false, true]) {
+      const request: Preferences = {
+        ...preferences,
+        activity: "Any",
+        from: p.id,
+        to: p.id,
+        extras: [],
+        start: p.open,
+        quiet,
+      };
+      assert.equal(matchSpot(p, request), undefined, p.name);
+    }
+  }
 });

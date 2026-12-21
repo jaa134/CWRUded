@@ -1,4 +1,4 @@
-import type { Place } from "../data/campus";
+import type { Place } from "../../data/places";
 
 export type MapBounds = Pick<DOMRect, "top" | "left" | "bottom" | "right">;
 export type Size = { width: number; height: number };

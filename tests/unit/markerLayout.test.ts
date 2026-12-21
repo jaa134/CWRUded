@@ -1,8 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { place, places } from "../../app/data/campus";
-import { layoutMarkers, overlaps, type Anchor } from "../../app/lib/mapLayout";
-import { projection } from "../../app/lib/scene";
+import { place, places } from "../../app/data/places";
+import { layoutMarkers, overlaps, type Anchor } from "../../app/lib/map/markerLayout";
+import { projection } from "../../app/lib/map/projection";
 
 const phone = { width: 390, height: 580 };
 function point(id: string, x: number, y: number): Anchor {

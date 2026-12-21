@@ -3,8 +3,9 @@ import { chromium } from "@playwright/test";
 import { CalendarDays, ChartNoAxesColumn, Headphones } from "@lucide/vue";
 import { h } from "vue";
 import { renderToString } from "vue/server-renderer";
-import { capacity, clock, level, longDays, place, today } from "../app/data/campus.ts";
-import { rooms } from "../app/data/spaces.ts";
+import { capacity, level, rooms } from "../app/lib/occupancy.ts";
+import { clock, longDays, today } from "../app/lib/time.ts";
+import { place } from "../app/data/places.ts";
 
 const mark = await readFile("public/mark.svg", "utf8");
 const square = mark.replace('rx="24"', 'rx="0"');
