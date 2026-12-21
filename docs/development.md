@@ -8,28 +8,43 @@ Use Node.js 24 and npm. Run `npm ci` from the project root, then `npm run dev`. 
 
 The app separates the [campus catalog](../app/data) from the [calculations](../app/lib) and [Vue state](../app/composables). The [Explore](../app/components/explore) screen opens first. The [other tabs](../app/components/views) load when you open them.
 
-| Change                                         | Start here                                                                                                                                                           |
-| ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Buildings, amenities, hours and daily profiles | [places.ts](../app/data/places.ts)                                                                                                                                   |
-| Events and location lookups                    | [events.ts](../app/data/events.ts)                                                                                                                                   |
-| Floor names and study areas                    | [spaces.ts](../app/data/spaces.ts) and [SpaceSelector.vue](../app/components/explore/SpaceSelector.vue)                                                              |
-| Building codes, addresses and photos           | [locations.ts](../app/data/locations.ts) and [photos.ts](../app/data/photos.ts)                                                                                      |
-| Search and sort order                          | [directory.ts](../app/lib/directory.ts)                                                                                                                              |
-| Timeline, forecasts and room demand            | [time.ts](../app/lib/time.ts) and [occupancy.ts](../app/lib/occupancy.ts)                                                                                            |
-| Access windows, noise and crowd changes        | [access.ts](../app/lib/access.ts), [insights.ts](../app/lib/insights.ts)                                                                                             |
-| Weekly heatmap and keyboard controls           | [heatmap.ts](../app/lib/heatmap.ts), [WeeklyHeatmap.vue](../app/components/dialogs/WeeklyHeatmap.vue) and [HeatmapRow.vue](../app/components/dialogs/HeatmapRow.vue) |
-| Walking routes and recommendations             | [walking.ts](../app/lib/walking.ts), [walkways.json](../app/data/walkways.json) and [alternatives.ts](../app/lib/alternatives.ts)                                    |
-| Map layers and simulated facilities            | [layers.ts](../app/data/layers.ts) and [MapLayers.vue](../app/components/dialogs/MapLayers.vue)                                                                      |
-| Map gestures and controls                      | [useMapCamera.ts](../app/composables/useMapCamera.ts), [fit.ts](../app/lib/map/fit.ts) and [CampusMap.vue](../app/components/map/CampusMap.vue)                      |
-| Map loading, drawing and labels                | [scene.ts](../app/lib/map/scene.ts), [renderer.ts](../app/lib/map/renderer.ts) and [markerLayout.ts](../app/lib/map/markerLayout.ts)                                 |
-| Quiet spots, breaks and visit conflicts        | [planning.ts](../app/lib/planning.ts), [schedule.ts](../app/lib/schedule.ts) and [dialog forms](../app/components/dialogs)                                           |
-| Navigation, bookmarks and browser storage      | [useCampus.ts](../app/composables/useCampus.ts), [useCampusStorage.ts](../app/composables/useCampusStorage.ts) and [storage.ts](../app/lib/storage.ts)               |
-| Themes and responsive layouts                  | [useAppearance.ts](../app/composables/useAppearance.ts), [colors.css](../app/assets/colors.css) and [stylesheet order](../app/assets/main.css)                       |
-| Home screen icons, metadata and sharing        | [site.webmanifest](../public/site.webmanifest) and [nuxt.config.ts](../nuxt.config.ts)                                                                               |
+| Change                                         | Start here                                                                                                                                                                                                |
+| ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Buildings, amenities, hours and daily profiles | [places.ts](../app/data/places.ts)                                                                                                                                                                        |
+| Events and location lookups                    | [events.ts](../app/data/events.ts)                                                                                                                                                                        |
+| Floor names and study areas                    | [spaces.ts](../app/data/spaces.ts) and [SpaceSelector.vue](../app/components/explore/SpaceSelector.vue)                                                                                                   |
+| Building codes, addresses and photos           | [locations.ts](../app/data/locations.ts) and [photos.ts](../app/data/photos.ts)                                                                                                                           |
+| Search, filters and sort order                 | [directory.ts](../app/lib/directory.ts) and [PlaceDirectory.vue](../app/components/explore/PlaceDirectory.vue)                                                                                            |
+| Drawer swipes and scroll restoration           | [useExploreDrawer.ts](../app/composables/useExploreDrawer.ts) and [ExploreView.vue](../app/components/explore/ExploreView.vue)                                                                            |
+| Timeline, forecasts and room demand            | [time.ts](../app/lib/time.ts) and [occupancy.ts](../app/lib/occupancy.ts)                                                                                                                                 |
+| Trends and comparisons                         | [trends.ts](../app/lib/trends.ts), [TrendChart.vue](../app/components/trends/TrendChart.vue) and [ComparisonControls.vue](../app/components/trends/ComparisonControls.vue)                                |
+| Access windows, noise and crowd changes        | [access.ts](../app/lib/access.ts), [insights.ts](../app/lib/insights.ts)                                                                                                                                  |
+| Weekly heatmap and keyboard controls           | [heatmap.ts](../app/lib/heatmap.ts), [WeeklyHeatmap.vue](../app/components/dialogs/WeeklyHeatmap.vue) and [HeatmapRow.vue](../app/components/dialogs/HeatmapRow.vue)                                      |
+| Walking routes and recommendations             | [walking.ts](../app/lib/walking.ts), [walkways.json](../app/data/walkways.json) and [alternatives.ts](../app/lib/alternatives.ts)                                                                         |
+| Map layers and simulated facilities            | [layers.ts](../app/data/layers.ts) and [MapLayers.vue](../app/components/dialogs/MapLayers.vue)                                                                                                           |
+| Map gestures and controls                      | [useMapCamera.ts](../app/composables/useMapCamera.ts), [fit.ts](../app/lib/map/fit.ts) and [CampusMap.vue](../app/components/map/CampusMap.vue)                                                           |
+| Map loading, rendering and recovery            | [useMapRenderer.ts](../app/composables/useMapRenderer.ts), [scene.ts](../app/lib/map/scene.ts) and [renderer.ts](../app/lib/map/renderer.ts)                                                              |
+| Map labels and controls                        | [measurements.ts](../app/lib/map/measurements.ts), [useMapMarkers.ts](../app/composables/useMapMarkers.ts), [markerLayout.ts](../app/lib/map/markerLayout.ts) and [map components](../app/components/map) |
+| Quiet spots, breaks and visit conflicts        | [planning.ts](../app/lib/planning.ts), [schedule.ts](../app/lib/schedule.ts) and [dialog forms](../app/components/dialogs)                                                                                |
+| Navigation, bookmarks and browser storage      | [useCampus.ts](../app/composables/useCampus.ts), [useCampusStorage.ts](../app/composables/useCampusStorage.ts) and [storage.ts](../app/lib/storage.ts)                                                    |
+| Themes and responsive layouts                  | [useAppearance.ts](../app/composables/useAppearance.ts), [colors.css](../app/assets/colors.css), [breakpoints.css](../app/assets/breakpoints.css) and [main.css](../app/assets/main.css)                  |
+| Home screen icons, metadata and sharing        | [site.webmanifest](../public/site.webmanifest) and [nuxt.config.ts](../nuxt.config.ts)                                                                                                                    |
+
+## Working conventions
+
+Use PascalCase for Vue components, camelCase for TypeScript modules and a `use` prefix for composables. Use lowercase names with hyphens for styles and tests. A unit test ends in `.test.ts` and a browser test ends in `.spec.ts`. TypeScript checks for unused declarations and parameters in app and test code.
+
+Keep responsive rules beside the styles they change. [Shared viewport queries](../app/assets/breakpoints.css) are expanded at build time by PostCSS. The phone layout uses a drawer. A window at least 480 pixels wide and at most 480 pixels high can instead show a short directory beside the map. The [map styles](../app/assets/map) use container queries for the actual space left after the directory, header and navigation.
+
+## Map coordinates and labels
+
+[Projection](../app/lib/map/projection.ts) rotates the campus grid around the camera, tilts it and converts metres to CSS pixels. The canvas uses device pixels only for drawing. A marker uses the same projection with the roof height included. Mixing device and CSS pixels here would shift labels on high-density screens.
+
+[Measurements](../app/lib/map/measurements.ts) supplies the rendered name sizes and control rectangles relative to the map. [Marker layout](../app/lib/map/markerLayout.ts) reserves controls and tap targets first, expands icons into readings where space allows, then places names clear of other badges and roofs. Walking routes use the [remaining viewport](../app/lib/map/fit.ts) to fit both endpoints. Check changes in both map modes, including a 320 × 320 window and a short walk between adjacent buildings.
 
 ## Add a place
 
-1. Copy a similar entry in `places`. Give it a stable, unique `id`, a short map label and common search aliases. Set `extras` using the indices in `amenities`. Saved visits refer to the place by ID.
+1. Copy a similar entry in `places`. Give it a stable, unique `id`, a short map label and common search aliases. Use names from the `Amenity` type, such as `amenities: ["Outlets", "Wi-Fi"]`. Saved visits refer to the place by ID.
 2. Set `x` and `y` in metres east and south of the origin in [attribution.txt](../public/attribution.txt). Use the matching footprint ID from [campus.json](../public/campus.json) for `building`. Use zero for a point without a footprint.
 3. Add hours and a 12-value profile. The times in `knots` run from 6 AM to midnight. The app interpolates between values, applies the weekday factor and adds any active events. The closing time is exclusive.
 4. Add the address, any student information system code and the numeric CWRU map marker to `locations`. Open the marker link and verify the building. Check that the destination matches the place students would walk to.
@@ -89,6 +104,12 @@ The browser stores saved places and visits in `cwruded-v1` and the theme overrid
 Run `npm run generate:brand` after installing Playwright Chromium. The [generator](../scripts/generate-brand.mjs) uses the [app mark](../public/mark.svg) for tab, home screen and shortcut icons. It keeps Apple icons opaque and leaves space for Android masks. The [Safari silhouette](../public/safari-pinned-tab.svg) is also the monochrome icon in the [manifest](../public/site.webmanifest).
 
 The generator renders the [wide X card](../public/social-wide.png) and [square image for social posts](../public/social-square.png) from [one template](../scripts/study-card.html) and the demo’s Wednesday 11 AM readings at KSL. If you change the data, review the image descriptions in [nuxt.config.ts](../nuxt.config.ts). The [Open Graph map preview](../public/social-preview.png) and [desktop](../public/preview-desktop.webp) and [phone](../public/preview-phone.webp) install screenshots come from the app. Refresh those separately when the interface changes.
+
+## Repository maintenance
+
+[Dependabot](../.github/dependabot.yml) proposes weekly updates for npm packages and GitHub Actions. Review major changes separately. A Playwright upgrade should also update the pinned test image in [CI](../.github/workflows/ci.yml) to the same version and the corresponding image digest.
+
+Record user-visible changes under Unreleased in the [changelog](../CHANGELOG.md). When assigning a version, update both npm manifests with `npm version --no-git-tag-version` followed by the version and move those notes under a dated heading. The static deployment workflow runs independently of tags.
 
 ## Publish a static build
 

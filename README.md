@@ -4,7 +4,7 @@
 
 **Find a quiet floor before you walk across campus.** CWRUded (pronounced “crowded”) simulates a week at Case Western Reserve University. Explore 70 places in 2D or 3D, compare crowd levels and fit a study session between classes.
 
-[Try a study session](#try-a-study-session) · [Explore campus](#explore-campus) · [Run locally](#run-locally) · [Development](docs/development.md) · [Deploy](#deploy)
+**[Open CWRUded](https://cwruded.jacob-alspaw.com/)** · [Try a study session](#try-a-study-session) · [Explore campus](#explore-campus) · [Run locally](#run-locally) · [Development](docs/development.md) · [Deploy](#deploy) · [Changelog](CHANGELOG.md)
 
 <picture>
   <source media="(max-width: 600px)" srcset="docs/images/campus-small.webp">
@@ -51,7 +51,7 @@ Open a place to compare the selected time with its typical crowd and see the cha
 
 ## Run locally
 
-Use [Node.js 24](.nvmrc) and npm.
+For authorized development, use [Node.js 24](.nvmrc) and npm. See [usage and credits](#usage-and-credits) for the source policy.
 
 ```sh
 git clone https://github.com/jaa134/CWRUded.git
@@ -77,4 +77,8 @@ The full check runs linting, formatting, type checks, unit tests, a static build
 
 GitHub Actions checks every push to `main` and publishes the tested static files to [`production`](https://github.com/jaa134/CWRUded/tree/production). Connect Hostinger’s Git integration to that branch. The [deployment guide](docs/development.md#publish-a-static-build) covers the branch settings, sharing links and local preview.
 
-[Campus data and imagery](docs/campus.md) · [Photo credits](public/photo-credits.txt) · [GitHub Actions builds](https://github.com/jaa134/CWRUded/actions/workflows/ci.yml) · [Report an issue](https://github.com/jaa134/CWRUded/issues/new)
+## Usage and credits
+
+Copyright © 2026 Jacob Alspaw ([@jaa134](https://github.com/jaa134)). **All rights reserved.** You can [explore the demo](https://cwruded.jacob-alspaw.com/) in a browser. Reuse of the original code requires [written permission](LICENSE). Third-party photos, map data, icons and fonts have separate terms.
+
+[Campus data and imagery](docs/campus.md) · [Photo credits](public/photo-credits.txt) · [GitHub Actions builds](https://github.com/jaa134/CWRUded/actions/workflows/ci.yml) · [Report an issue](https://github.com/jaa134/CWRUded/issues/new/choose)

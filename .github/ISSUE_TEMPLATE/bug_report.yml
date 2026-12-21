@@ -1,0 +1,24 @@
+name: Report a bug
+description: Report a problem with the map, places, charts, events or planner.
+body:
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How can we reproduce it?
+      description: Start from opening the demo. Include the place, floor, demo day and time if relevant.
+      placeholder: I opened KSL, chose the third floor, then switched to Thursday at 3 PM…
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What happened and what did you expect?
+      description: For layout issues, a screenshot helps. Remove personal information first.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Device and browser
+      description: Include the window size or orientation, theme and 2D or 3D mode if relevant.
+      placeholder: iPhone 15, Safari, landscape, dark mode, 3D

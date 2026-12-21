@@ -1,0 +1,23 @@
+name: Suggest a feature
+description: Propose an improvement to the campus demo.
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would you like to do?
+      description: Describe a situation on campus where the current demo falls short.
+      placeholder: I have 25 minutes between classes and want to…
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How would it work?
+      description: What would you expect to see or do? The demo uses simulated data and works without an account.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Examples or alternatives
+      description: For a new building or floor, a public campus reference helps.

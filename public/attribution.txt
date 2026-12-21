@@ -8,3 +8,7 @@ Coordinates are rounded metres east and south of 41.507, -81.608.
 Building heights in the rendering are approximate. Campus activity, events,
 amenities, access hours, noise and crowd data are fictional.
 Walking routes are estimates between approximate entrances.
+
+Original CWRUded code © 2026 Jacob Alspaw. All rights reserved.
+https://github.com/jaa134/CWRUded/blob/main/LICENSE
+Third-party assets and adapted map data retain their respective terms.

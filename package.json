@@ -1,8 +1,19 @@
 {
   "name": "cwruded",
+  "version": "0.1.0",
   "description": "An interactive demo of crowd levels and events at Case Western Reserve University.",
-  "type": "module",
   "private": true,
+  "license": "UNLICENSED",
+  "author": "jaa134",
+  "homepage": "https://cwruded.jacob-alspaw.com/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jaa134/CWRUded.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jaa134/CWRUded/issues"
+  },
+  "type": "module",
   "scripts": {
     "dev": "nuxt dev",
     "build": "nuxt generate",
