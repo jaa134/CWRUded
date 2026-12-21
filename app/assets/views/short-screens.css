@@ -3,54 +3,68 @@
   .content {
     padding: 12px 16px 24px;
   }
+
   .page-wrap {
     gap: 10px;
   }
+
   .page-title h1 {
     font-size: 22px;
   }
+
   .page-title p,
   .trends-page .page-title p,
   .saved-page .page-title p {
     display: none;
   }
+
   .page-title .segments,
   .page-title .spot-actions {
     width: auto;
   }
+
   .page-title .segments button {
     padding: 7px 10px;
   }
+
   .week-strip {
     padding: 3px;
     gap: 3px;
   }
+
   .week-strip button {
     flex-direction: row;
     gap: 6px;
     font-size: 12px;
     padding: 8px 2px;
   }
+
   .week-strip b {
     font-size: 15px;
   }
+
   .week-strip button i {
     bottom: 2px;
   }
+
   .events-page .page-title {
     flex-wrap: nowrap;
   }
+
   .chips.event-filters button {
     padding: 7px 10px;
     font-size: 12px;
   }
+
   .event-row {
     padding-block: 10px;
   }
+
   .event-row .event-img {
     width: 46px;
     height: 46px;
   }
+
   .trends-page .trend-card {
     display: grid;
     grid-template-columns: minmax(205px, 32%) minmax(0, 1fr);
@@ -59,46 +73,57 @@
     column-gap: 18px;
     padding: 12px;
   }
+
   .trend-card .compare-fields {
     grid-template-columns: minmax(0, 1fr);
     grid-row: 1/4;
     gap: 6px;
   }
+
   .trend-card .compare-field {
     padding: 2px 5px 2px 8px;
     gap: 3px;
   }
+
   .trend-card .compare-field select {
     font-size: 12px;
   }
+
   .trend-card .chart-title {
     grid-column: 1;
     margin: 7px 0 0;
   }
+
   .trend-card .chart-title h3 {
     font-size: 16px;
   }
+
   .trend-card .chart-title span {
     font-size: 11px;
   }
+
   .trend-card .plot {
     grid-column: 2;
     grid-row: 1;
     --guide-height: clamp(100px, 30dvh, 150px);
   }
+
   .trend-card .plot.has-now {
     margin-top: 18px;
   }
+
   .trend-card .trend-axis {
     grid-column: 2;
     grid-row: 2;
     margin-top: 7px;
   }
+
   .trend-card input.compare-range {
     grid-column: 2;
     grid-row: 3;
     margin-block: 2px;
   }
+
   .trend-card .quiet-forecast {
     grid-column: 2;
     grid-row: 4;
@@ -106,49 +131,62 @@
     padding: 6px 8px;
   }
 }
+
 @media (min-width: 480px) and (max-height: 480px) and (orientation: landscape) {
   .trends-page {
     grid-template-columns: minmax(170px, 32%) minmax(0, 1fr);
   }
+
   .trends-page .week-strip {
     grid-column: 2;
   }
+
   .trends-page .week-strip button {
     flex-direction: column;
     gap: 0;
     line-height: 1.12;
     padding: 5px;
   }
+
   .trends-page .trend-card,
   .trends-page .compare-cards {
     grid-column: 1/-1;
   }
+
   .trends-page .page-title h1 {
     font-size: 18px;
   }
+
   .trends-page .page-title button {
     padding: 6px;
   }
+
   .trends-page .page-title button span {
     display: none;
   }
+
   .trends-page .page-title {
     justify-content: flex-start;
   }
 }
+
 @media (max-height: 660px) and (orientation: portrait) {
   .trends-page {
     gap: 10px;
   }
+
   .trends-page .page-title p {
     display: none;
   }
+
   .trend-card .compare-field {
     padding-block: 0;
   }
+
   .trends-page .trend-card {
     padding: 9px 11px;
   }
+
   .trend-card .plot {
     --guide-height: clamp(100px, 18dvh, 133px);
   }
@@ -158,43 +196,55 @@
   .content {
     padding-inline: 10px;
   }
+
   .page-title .segments button {
     padding-inline: 6px;
   }
+
   .page-title .segments svg {
     display: none;
   }
+
   .trends-page .trend-card {
     grid-template-columns: 177px minmax(0, 1fr);
     column-gap: 9px;
   }
+
   .trend-card .chart-title {
     flex-wrap: wrap;
     gap: 3px;
   }
+
   .trend-card .trend-axis {
     font-size: 10px;
   }
 }
+
 @media (max-height: 595px) and (orientation: portrait) {
   .trends-page .week-strip button {
     padding-block: 3px;
   }
+
   .trends-page .week-strip {
     padding: 2px;
   }
+
   .trends-page .chart-title {
     margin-block: 6px;
   }
+
   .trends-page .compare-fields {
     gap: 3px;
   }
+
   .trends-page .compare-field select {
     height: 30px;
   }
+
   .trends-page .chart-title h3 {
     font-size: 19px;
   }
+
   .trends-page {
     gap: 6px;
   }
@@ -204,21 +254,27 @@
   .content {
     padding-top: 7px;
   }
+
   .events-page {
     gap: 9px;
   }
+
   .events-page .page-title {
     gap: 6px;
   }
+
   .events-page .page-title p {
     display: none;
   }
+
   .events-page .page-title h1 {
     font-size: 22px;
   }
+
   .events-page .week-strip button {
     padding-block: 4px;
   }
+
   .trends-page .page-title button {
     min-height: 34px;
   }

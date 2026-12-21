@@ -1,6 +1,7 @@
 * {
   box-sizing: border-box;
 }
+
 :root {
   font-family: "DM Sans Variable", sans-serif;
   font-size: 15px;
@@ -13,6 +14,7 @@
   --side: 400px;
   -webkit-font-smoothing: antialiased;
 }
+
 body,
 h1,
 h2,
@@ -20,19 +22,23 @@ h3,
 p {
   margin: 0;
 }
+
 body {
   overscroll-behavior: none;
 }
+
 button,
 input,
 select {
   font: inherit;
   color: inherit;
 }
+
 button,
 select {
   cursor: pointer;
 }
+
 button {
   background: none;
   border: 0;
@@ -41,10 +47,12 @@ button {
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
+
 button:disabled {
   opacity: 0.5;
   cursor: default;
 }
+
 button,
 a,
 input,
@@ -54,11 +62,13 @@ select,
   scroll-margin-block: 7px;
   outline-offset: 2px;
 }
+
 :focus-visible,
 .sort:focus-within,
 .search:has(input:focus-visible) {
   outline: 2px solid var(--focus);
 }
+
 .brand,
 .demo,
 .spaces-link,
@@ -71,9 +81,11 @@ select,
 .timeline button {
   border-radius: 6px;
 }
+
 :is(.row-scroll, .detail-scroll, .content, .drawer, dialog, .grab):focus-visible {
   outline-offset: -3px;
 }
+
 /* Full-height tabs and rows need room above and below the ring.
    Draw inside the vertical bounds without shrinking their hit areas. */
 nav button:focus-visible,
@@ -81,6 +93,7 @@ nav button:focus-visible,
 .event-row:focus-visible {
   outline: none;
 }
+
 nav button:focus-visible::before,
 .row-scroll .place-main:focus-visible::before,
 .event-row:focus-visible::before {
@@ -91,32 +104,39 @@ nav button:focus-visible::before,
   border: 2px solid var(--focus);
   border-radius: 12px;
 }
+
 nav button:focus-visible::before {
   inset: 9px -5px;
 }
+
 @media (max-width: 960px) {
   nav button:focus-visible::before {
     inset: 5px 3px;
   }
 }
+
 @media (max-height: 480px) {
   nav button:focus-visible::before {
     inset: 4px 1px;
     border-radius: 9px;
   }
+
   .masthead .mode-switch.icon-btn {
     width: 34px;
     height: 34px;
   }
 }
+
 svg {
   flex-shrink: 0;
   vertical-align: middle;
   stroke-width: 1.9;
 }
+
 input[type="search"]::-webkit-search-cancel-button {
   display: none;
 }
+
 h1,
 h2,
 h3,
@@ -124,29 +144,35 @@ h3,
 .time-value strong {
   font-family: "Outfit Variable", sans-serif;
 }
+
 h1 {
   font-size: 29px;
   line-height: 1.18;
   letter-spacing: -0.04em;
   font-weight: 690;
 }
+
 h2 {
   font-size: 23px;
   letter-spacing: -0.03em;
 }
+
 h3 {
   font-size: 18px;
   letter-spacing: -0.02em;
   font-weight: 610;
 }
+
 p,
 small {
   color: var(--dim);
   line-height: 1.5;
 }
+
 a {
   color: var(--blue);
 }
+
 .app-frame {
   height: 100vh;
   height: 100dvh;
@@ -155,6 +181,7 @@ a {
   padding-bottom: var(--nav);
   overflow: hidden;
 }
+
 .masthead {
   display: flex;
   align-items: center;
@@ -164,6 +191,7 @@ a {
   border-bottom: 1px solid var(--line);
   z-index: 10;
 }
+
 .brand,
 .header-actions,
 nav,
@@ -191,19 +219,23 @@ nav button,
   display: flex;
   align-items: center;
 }
+
 .brand {
   font-weight: 780;
   font-size: 28px;
   letter-spacing: -1.25px;
   gap: 7px;
 }
+
 .brand > span > span {
   color: var(--blue);
 }
+
 nav {
   height: 100%;
   gap: clamp(17px, 2.45vw, 46px);
 }
+
 nav button {
   gap: 8px;
   color: var(--dim);
@@ -213,11 +245,13 @@ nav button {
   font-weight: 615;
   padding: 0 4px;
 }
+
 nav button[aria-current],
 .accent,
 nav button:hover {
   color: var(--blue);
 }
+
 nav button[aria-current]:after {
   content: "";
   position: absolute;
@@ -228,9 +262,11 @@ nav button[aria-current]:after {
   border-radius: 5px 5px 0 0;
   background: var(--solid);
 }
+
 .header-actions {
   gap: 14px;
 }
+
 .date-button {
   font-size: 14px;
   border: 1px solid var(--edge-line);
@@ -238,12 +274,14 @@ nav button[aria-current]:after {
   padding: 11px 13px;
   gap: 9px;
 }
+
 .demo {
   font-size: 13px;
   gap: 6px;
   color: var(--dim);
   font-weight: 550;
 }
+
 .demo:hover {
   color: var(--blue);
 }

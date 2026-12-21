@@ -1,5 +1,6 @@
 export const activities = ["Study", "Dining", "Fitness", "Social", "Outdoors", "Housing"] as const;
 export type Activity = (typeof activities)[number];
+
 export const amenities = [
   "Outlets",
   "Wi-Fi",
@@ -9,6 +10,7 @@ export const amenities = [
   "Whiteboards",
   "Soft seating",
 ] as const;
+
 export interface Place {
   id: string;
   name: string;
@@ -25,6 +27,7 @@ export interface Place {
   profile: number[];
   access?: string;
 }
+
 function residence(
   hall: Pick<Place, "id" | "name" | "building" | "x" | "y" | "area" | "profile"> &
     Partial<Pick<Place, "short" | "aliases">>,
@@ -57,6 +60,7 @@ export const places: Place[] = [
     close: 24,
     profile: [8, 22, 43, 65, 82, 78, 62, 71, 85, 90, 72, 38],
   },
+
   {
     id: "tink",
     name: "Tinkham Veale University Center",
@@ -72,6 +76,7 @@ export const places: Place[] = [
     close: 23,
     profile: [0, 26, 40, 48, 58, 54, 46, 61, 72, 45, 22, 0],
   },
+
   {
     id: "veale",
     name: "Veale Center",
@@ -87,6 +92,7 @@ export const places: Place[] = [
     close: 23,
     profile: [20, 54, 36, 22, 32, 42, 71, 86, 90, 68, 46, 0],
   },
+
   {
     id: "thwing",
     name: "Thwing Center",
@@ -102,6 +108,7 @@ export const places: Place[] = [
     close: 23,
     profile: [0, 11, 20, 26, 24, 32, 42, 53, 64, 48, 33, 0],
   },
+
   {
     id: "leutner",
     name: "Leutner Commons",
@@ -117,6 +124,7 @@ export const places: Place[] = [
     close: 21,
     profile: [0, 60, 40, 69, 91, 44, 22, 71, 88, 46, 0, 0],
   },
+
   {
     id: "nord",
     name: "Nord Hall",
@@ -132,6 +140,7 @@ export const places: Place[] = [
     close: 22,
     profile: [0, 12, 44, 61, 53, 62, 51, 40, 35, 24, 0, 0],
   },
+
   {
     id: "pbl",
     name: "Peter B. Lewis Building",
@@ -147,6 +156,7 @@ export const places: Place[] = [
     close: 22,
     profile: [0, 32, 43, 31, 29, 52, 57, 43, 27, 13, 0, 0],
   },
+
   {
     id: "cafe",
     name: "Crawford Hall",
@@ -162,6 +172,7 @@ export const places: Place[] = [
     close: 17,
     profile: [0, 61, 74, 58, 76, 33, 19, 0, 0, 0, 0, 0],
   },
+
   {
     id: "wyant",
     name: "Wyant Athletic and Wellness Center",
@@ -177,6 +188,7 @@ export const places: Place[] = [
     close: 23,
     profile: [24, 61, 38, 25, 47, 34, 58, 87, 79, 55, 39, 0],
   },
+
   {
     id: "fribley",
     name: "Fribley Commons",
@@ -192,6 +204,7 @@ export const places: Place[] = [
     close: 22,
     profile: [0, 42, 25, 54, 65, 32, 18, 49, 82, 62, 0, 0],
   },
+
   {
     id: "think",
     name: "Sears think[box]",
@@ -207,6 +220,7 @@ export const places: Place[] = [
     close: 20,
     profile: [0, 0, 26, 50, 62, 56, 69, 78, 54, 0, 0, 0],
   },
+
   {
     id: "lagoon",
     name: "Wade Lagoon",
@@ -222,6 +236,7 @@ export const places: Place[] = [
     close: 21,
     profile: [4, 13, 17, 25, 18, 32, 39, 41, 38, 25, 0, 0],
   },
+
   {
     id: "field",
     name: "DiSanto Field",
@@ -237,6 +252,7 @@ export const places: Place[] = [
     close: 22,
     profile: [11, 23, 41, 33, 15, 25, 52, 61, 53, 30, 0, 0],
   },
+
   {
     id: "uptown",
     name: "Uptown",
@@ -252,6 +268,7 @@ export const places: Place[] = [
     close: 24,
     profile: [0, 22, 38, 56, 74, 61, 42, 65, 85, 73, 54, 20],
   },
+
   {
     id: "onetoone",
     name: "One to One Fitness",
@@ -267,6 +284,7 @@ export const places: Place[] = [
     close: 22,
     profile: [38, 72, 57, 41, 38, 22, 48, 78, 80, 55, 0, 0],
   },
+
   {
     id: "wade",
     name: "Wade Commons",
@@ -282,6 +300,7 @@ export const places: Place[] = [
     close: 23,
     profile: [0, 15, 23, 40, 34, 45, 54, 52, 38, 31, 19, 0],
   },
+
   {
     id: "adelbert",
     name: "Adelbert Hall",
@@ -297,6 +316,7 @@ export const places: Place[] = [
     close: 17,
     profile: [0, 4, 21, 41, 26, 28, 50, 0, 0, 0, 0, 0],
   },
+
   {
     id: "gund",
     name: "Gund Hall",
@@ -312,6 +332,7 @@ export const places: Place[] = [
     close: 22,
     profile: [0, 27, 35, 52, 45, 74, 42, 42, 39, 11, 0, 0],
   },
+
   {
     id: "mandel",
     name: "Mandel School",
@@ -327,6 +348,7 @@ export const places: Place[] = [
     close: 21,
     profile: [0, 12, 48, 66, 33, 63, 59, 33, 31, 31, 0, 0],
   },
+
   {
     id: "mather",
     name: "Mather House",
@@ -342,6 +364,7 @@ export const places: Place[] = [
     close: 19,
     profile: [0, 24, 61, 53, 48, 52, 49, 51, 0, 0, 0, 0],
   },
+
   {
     id: "haydn",
     name: "Haydn Hall",
@@ -357,6 +380,7 @@ export const places: Place[] = [
     close: 22,
     profile: [0, 9, 47, 67, 36, 68, 39, 42, 42, 17, 0, 0],
   },
+
   {
     id: "harkness",
     name: "Harkness Chapel",
@@ -372,6 +396,7 @@ export const places: Place[] = [
     close: 22,
     profile: [0, 0, 32, 30, 47, 27, 54, 27, 55, 30, 0, 0],
   },
+
   {
     id: "amasa",
     name: "Amasa Stone Chapel",
@@ -387,6 +412,7 @@ export const places: Place[] = [
     close: 19,
     profile: [0, 0, 18, 44, 35, 43, 44, 45, 0, 0, 0, 0],
   },
+
   {
     id: "sears",
     name: "Sears Building",
@@ -402,6 +428,7 @@ export const places: Place[] = [
     close: 20,
     profile: [0, 18, 59, 55, 54, 62, 63, 42, 18, 0, 0, 0],
   },
+
   {
     id: "awsmith",
     name: "A.W. Smith Building",
@@ -417,6 +444,7 @@ export const places: Place[] = [
     close: 22,
     profile: [4, 30, 45, 69, 42, 51, 53, 33, 37, 16, 0, 0],
   },
+
   {
     id: "strosacker",
     name: "Strosacker Auditorium",
@@ -432,6 +460,7 @@ export const places: Place[] = [
     close: 23,
     profile: [0, 4, 30, 32, 26, 37, 41, 45, 50, 29, 22, 0],
   },
+
   {
     id: "eldred",
     name: "Eldred Hall",
@@ -447,6 +476,7 @@ export const places: Place[] = [
     close: 22,
     profile: [0, 27, 44, 70, 45, 56, 60, 42, 21, 29, 0, 0],
   },
+
   {
     id: "alumni",
     name: "Linsalata Alumni Center",
@@ -462,6 +492,7 @@ export const places: Place[] = [
     close: 18,
     profile: [0, 4, 29, 33, 29, 42, 48, 27, 0, 0, 0, 0],
   },
+
   {
     id: "den",
     name: "The Den",
@@ -477,6 +508,7 @@ export const places: Place[] = [
     close: 24,
     profile: [0, 38, 24, 48, 85, 38, 12, 63, 75, 30, 36, 0],
   },
+
   {
     id: "tomlinson",
     name: "Tomlinson Hall",
@@ -492,6 +524,7 @@ export const places: Place[] = [
     close: 20,
     profile: [0, 23, 37, 62, 73, 27, 29, 54, 67, 0, 0, 0],
   },
+
   {
     id: "bingham",
     name: "Bingham Building",
@@ -507,6 +540,7 @@ export const places: Place[] = [
     close: 22,
     profile: [12, 21, 42, 45, 51, 66, 47, 33, 43, 28, 0, 0],
   },
+
   {
     id: "olin",
     name: "Olin Building",
@@ -522,6 +556,7 @@ export const places: Place[] = [
     close: 21,
     profile: [4, 33, 55, 59, 39, 55, 37, 51, 35, 21, 0, 0],
   },
+
   {
     id: "glennan",
     name: "Glennan Building",
@@ -537,6 +572,7 @@ export const places: Place[] = [
     close: 22,
     profile: [7, 18, 41, 46, 54, 71, 54, 42, 27, 14, 0, 0],
   },
+
   {
     id: "rockefeller",
     name: "Rockefeller Building",
@@ -552,6 +588,7 @@ export const places: Place[] = [
     close: 21,
     profile: [18, 30, 54, 60, 42, 60, 44, 33, 19, 34, 0, 0],
   },
+
   {
     id: "millis",
     name: "Millis Science Center",
@@ -567,6 +604,7 @@ export const places: Place[] = [
     close: 21,
     profile: [4, 15, 40, 47, 30, 76, 61, 51, 38, 27, 0, 0],
   },
+
   {
     id: "clark",
     name: "Clark Hall",
@@ -582,6 +620,7 @@ export const places: Place[] = [
     close: 19,
     profile: [0, 27, 53, 61, 45, 65, 51, 42, 0, 0, 0, 0],
   },
+
   {
     id: "kent",
     name: "Kent Hale Smith Building",
@@ -597,6 +636,7 @@ export const places: Place[] = [
     close: 21,
     profile: [4, 12, 39, 48, 33, 54, 41, 33, 22, 13, 0, 0],
   },
+
   {
     id: "severance",
     name: "Severance Music Center",
@@ -612,6 +652,7 @@ export const places: Place[] = [
     close: 22,
     profile: [0, 0, 24, 38, 44, 40, 56, 45, 62, 53, 0, 0],
   },
+
   {
     id: "garden",
     name: "Cleveland Botanical Garden",
@@ -627,6 +668,7 @@ export const places: Place[] = [
     close: 17,
     profile: [0, 0, 19, 29, 49, 64, 54, 0, 0, 0, 0, 0],
   },
+
   {
     id: "art",
     name: "Cleveland Museum of Art",
@@ -642,6 +684,7 @@ export const places: Place[] = [
     close: 17,
     profile: [0, 0, 23, 39, 47, 45, 36, 0, 0, 0, 0, 0],
   },
+
   {
     id: "allen",
     name: "Allen Memorial Medical Library",
@@ -657,6 +700,7 @@ export const places: Place[] = [
     close: 17,
     profile: [0, 8, 32, 44, 51, 57, 43, 15, 0, 0, 0, 0],
   },
+
   {
     id: "samson",
     name: "Samson Pavilion",
@@ -673,6 +717,7 @@ export const places: Place[] = [
     profile: [5, 41, 59, 68, 82, 66, 57, 39, 31, 25, 4, 0],
     access: "Upper floors have restricted access for health programs.",
   },
+
   {
     id: "maltz",
     name: "Maltz Performing Arts Center",
@@ -688,6 +733,7 @@ export const places: Place[] = [
     close: 23,
     profile: [0, 12, 29, 31, 44, 51, 41, 49, 82, 78, 31, 0],
   },
+
   {
     id: "memorial",
     name: "Mather Memorial Building",
@@ -703,6 +749,7 @@ export const places: Place[] = [
     close: 20,
     profile: [0, 21, 49, 64, 57, 52, 44, 31, 19, 5, 0, 0],
   },
+
   {
     id: "guilford",
     name: "Guilford House",
@@ -718,6 +765,7 @@ export const places: Place[] = [
     close: 18,
     profile: [0, 22, 36, 48, 45, 47, 36, 18, 0, 0, 0, 0],
   },
+
   {
     id: "dively",
     name: "George S. Dively Building",
@@ -733,6 +781,7 @@ export const places: Place[] = [
     close: 20,
     profile: [0, 26, 50, 56, 69, 53, 48, 32, 27, 0, 0, 0],
   },
+
   {
     id: "wickenden",
     name: "Wickenden Building",
@@ -748,6 +797,7 @@ export const places: Place[] = [
     close: 21,
     profile: [0, 25, 51, 63, 58, 66, 53, 35, 21, 8, 0, 0],
   },
+
   {
     id: "denison",
     name: "Denison Hall",
@@ -764,6 +814,7 @@ export const places: Place[] = [
     profile: [0, 18, 44, 49, 53, 57, 72, 65, 64, 58, 24, 0],
     access: "Practice spaces are for authorized musicians.",
   },
+
   {
     id: "research",
     name: "Wolstein Research Building",
@@ -780,6 +831,7 @@ export const places: Place[] = [
     profile: [0, 32, 60, 61, 56, 66, 55, 28, 0, 0, 0, 0],
     access: "Research facilities have restricted access.",
   },
+
   {
     id: "community",
     name: "Mandel Community Studies Center",
@@ -795,6 +847,7 @@ export const places: Place[] = [
     close: 18,
     profile: [0, 25, 39, 50, 61, 52, 46, 22, 0, 0, 0, 0],
   },
+
   {
     id: "hillel",
     name: "Geller Hillel Student Center",
@@ -810,6 +863,7 @@ export const places: Place[] = [
     close: 21,
     profile: [0, 10, 26, 42, 63, 44, 43, 56, 57, 29, 0, 0],
   },
+
   {
     id: "bellflower",
     name: "Bellflower Hall",
@@ -825,6 +879,7 @@ export const places: Place[] = [
     close: 18,
     profile: [0, 23, 42, 56, 46, 49, 34, 13, 0, 0, 0, 0],
   },
+
   {
     id: "moca",
     name: "moCa Cleveland",
@@ -840,6 +895,7 @@ export const places: Place[] = [
     close: 18,
     profile: [0, 0, 6, 26, 46, 55, 59, 26, 0, 0, 0, 0],
   },
+
   residence({
     id: "clarke",
     name: "Clarke Tower",
@@ -849,6 +905,7 @@ export const places: Place[] = [
     area: "North Campus",
     profile: [12, 31, 14, 26, 33, 17, 38, 52, 52, 60, 46, 12],
   }),
+
   residence({
     id: "jones",
     name: "Stephanie Tubbs Jones Residence Hall",
@@ -860,6 +917,7 @@ export const places: Place[] = [
     area: "North Campus",
     profile: [9, 26, 18, 25, 39, 25, 42, 50, 64, 67, 47, 16],
   }),
+
   residence({
     id: "cutler",
     name: "Cutler House",
@@ -869,6 +927,7 @@ export const places: Place[] = [
     area: "North Campus",
     profile: [14, 34, 23, 19, 34, 26, 41, 50, 60, 66, 44, 13],
   }),
+
   residence({
     id: "cutter",
     name: "Cutter House",
@@ -878,6 +937,7 @@ export const places: Place[] = [
     area: "North Campus",
     profile: [3, 24, 16, 29, 38, 17, 39, 46, 57, 65, 45, 14],
   }),
+
   residence({
     id: "hitchcock",
     name: "Hitchcock House",
@@ -887,6 +947,7 @@ export const places: Place[] = [
     area: "North Campus",
     profile: [7, 29, 24, 28, 27, 24, 35, 42, 59, 61, 47, 21],
   }),
+
   residence({
     id: "norton",
     name: "Norton House",
@@ -896,6 +957,7 @@ export const places: Place[] = [
     area: "North Campus",
     profile: [5, 27, 14, 18, 37, 22, 40, 47, 52, 61, 45, 19],
   }),
+
   residence({
     id: "pierce",
     name: "Pierce House",
@@ -905,6 +967,7 @@ export const places: Place[] = [
     area: "North Campus",
     profile: [11, 32, 17, 17, 27, 24, 39, 51, 59, 60, 44, 13],
   }),
+
   residence({
     id: "raymond",
     name: "Raymond House",
@@ -914,6 +977,7 @@ export const places: Place[] = [
     area: "North Campus",
     profile: [7, 34, 15, 17, 38, 26, 37, 49, 63, 65, 46, 13],
   }),
+
   residence({
     id: "sherman",
     name: "Sherman House",
@@ -923,6 +987,7 @@ export const places: Place[] = [
     area: "North Campus",
     profile: [5, 33, 15, 24, 38, 23, 31, 42, 53, 66, 42, 13],
   }),
+
   residence({
     id: "smith",
     name: "Smith House",
@@ -932,6 +997,7 @@ export const places: Place[] = [
     area: "North Campus",
     profile: [6, 23, 17, 23, 36, 27, 32, 46, 60, 71, 40, 17],
   }),
+
   residence({
     id: "storrs",
     name: "Storrs House",
@@ -941,6 +1007,7 @@ export const places: Place[] = [
     area: "North Campus",
     profile: [3, 26, 13, 18, 32, 21, 42, 53, 61, 71, 44, 16],
   }),
+
   residence({
     id: "taft",
     name: "Taft House",
@@ -951,6 +1018,7 @@ export const places: Place[] = [
     area: "North Campus",
     profile: [7, 22, 17, 21, 28, 21, 42, 48, 57, 63, 42, 15],
   }),
+
   residence({
     id: "taplin",
     name: "Taplin House",
@@ -960,6 +1028,7 @@ export const places: Place[] = [
     area: "North Campus",
     profile: [14, 33, 20, 29, 34, 24, 39, 51, 57, 61, 51, 12],
   }),
+
   residence({
     id: "tyler",
     name: "Tyler House",
@@ -969,6 +1038,7 @@ export const places: Place[] = [
     area: "North Campus",
     profile: [4, 32, 15, 28, 29, 18, 37, 44, 64, 66, 51, 13],
   }),
+
   residence({
     id: "howe",
     name: "Howe House",
@@ -978,6 +1048,7 @@ export const places: Place[] = [
     area: "South Campus",
     profile: [9, 29, 23, 20, 29, 26, 36, 54, 54, 61, 45, 23],
   }),
+
   residence({
     id: "staley",
     name: "Staley House",
@@ -987,6 +1058,7 @@ export const places: Place[] = [
     area: "South Campus",
     profile: [5, 27, 17, 17, 27, 17, 37, 42, 55, 60, 47, 12],
   }),
+
   residence({
     id: "tippit",
     name: "Tippit House",

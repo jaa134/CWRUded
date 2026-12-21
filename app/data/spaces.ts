@@ -7,6 +7,7 @@ interface Space {
 }
 
 type Breakdown = { type: "Floor" | "Area"; spaces: Space[]; guide?: string };
+
 const zone = (name: string, detail: string, demand: Space["demand"], study = false): Space => ({
   name,
   detail,
@@ -24,8 +25,10 @@ const sharedRooms: Breakdown = {
     zone("Laundry", "1st floor · Laundry room", [8, 3, -14]),
   ],
 };
+
 function sharedFloors(studyRooms = false): Breakdown {
   const lounge = studyRooms ? "Lounge & study rooms" : "Common lounge";
+
   return {
     type: "Floor",
     spaces: [
@@ -36,6 +39,7 @@ function sharedFloors(studyRooms = false): Breakdown {
     ],
   };
 }
+
 const lounges = sharedFloors();
 
 export const breakdowns: Record<string, Breakdown | undefined> = {
@@ -49,6 +53,7 @@ export const breakdowns: Record<string, Breakdown | undefined> = {
       zone("3rd floor", "Quiet study & carrels", [-14, -21, -10], true),
     ],
   },
+
   tink: {
     type: "Floor",
     guide: "https://case.edu/universitycenter/",
@@ -57,6 +62,7 @@ export const breakdowns: Record<string, Breakdown | undefined> = {
       zone("2nd floor", "Ballroom & meeting spaces", [-9, -19, 7]),
     ],
   },
+
   thwing: {
     type: "Floor",
     guide: "https://case.edu/studentlife/studentcenters/programming-spaces/thwing-student-center",
@@ -67,6 +73,7 @@ export const breakdowns: Record<string, Breakdown | undefined> = {
       zone("3rd floor", "Rooms 301 & 302", [4, -3, -8]),
     ],
   },
+
   nord: {
     type: "Floor",
     spaces: [
@@ -78,6 +85,7 @@ export const breakdowns: Record<string, Breakdown | undefined> = {
       zone("5th floor", "Study space", [-11, -16, -10], true),
     ],
   },
+
   think: {
     type: "Floor",
     guide: "https://case.edu/thinkbox/about",
@@ -91,6 +99,7 @@ export const breakdowns: Record<string, Breakdown | undefined> = {
       zone("7th floor", "Startup incubator", [-12, -26, -16]),
     ],
   },
+
   cafe: {
     type: "Floor",
     spaces: [
@@ -99,6 +108,7 @@ export const breakdowns: Record<string, Breakdown | undefined> = {
       zone("7th floor", "Study space", [-10, -19, 2], true),
     ],
   },
+
   wyant: {
     type: "Floor",
     spaces: [
@@ -106,6 +116,7 @@ export const breakdowns: Record<string, Breakdown | undefined> = {
       zone("2nd floor", "Gray Study Commons", [-18, 5, -19], true),
     ],
   },
+
   fribley: {
     type: "Floor",
     spaces: [
@@ -113,10 +124,12 @@ export const breakdowns: Record<string, Breakdown | undefined> = {
       zone("2nd floor", "Meeting rooms & lounges", [-18, -19, -12], true),
     ],
   },
+
   tomlinson: {
     type: "Floor",
     spaces: [zone("1st floor", "Café & dining", [15, 23, 2]), zone("2nd floor", "Study seating", [-15, -23, -2], true)],
   },
+
   veale: {
     type: "Area",
     spaces: [
@@ -125,6 +138,7 @@ export const breakdowns: Record<string, Breakdown | undefined> = {
       zone("Fitness room", "Strength & cardio", [4, 3, 6]),
     ],
   },
+
   pbl: {
     type: "Floor",
     guide: "https://case.edu/weatherhead/about/facilities/peter-b-lewis-building/study-rooms",
@@ -137,6 +151,7 @@ export const breakdowns: Record<string, Breakdown | undefined> = {
       zone("5th floor", "Study seating", [-4, -9, -5], true),
     ],
   },
+
   mandel: {
     type: "Floor",
     spaces: [
@@ -145,6 +160,7 @@ export const breakdowns: Record<string, Breakdown | undefined> = {
       zone("3rd floor", "Lounge seating", [-9, -15, 2], true),
     ],
   },
+
   gund: {
     type: "Floor",
     spaces: [
@@ -154,6 +170,7 @@ export const breakdowns: Record<string, Breakdown | undefined> = {
       zone("3rd floor", "Law library", [-8, -16, 6], true),
     ],
   },
+
   bingham: {
     type: "Floor",
     spaces: [
@@ -163,6 +180,7 @@ export const breakdowns: Record<string, Breakdown | undefined> = {
       zone("3rd floor", "Rooms 304 & 305", [-12, -10, -6]),
     ],
   },
+
   awsmith: {
     type: "Floor",
     spaces: [
@@ -172,6 +190,7 @@ export const breakdowns: Record<string, Breakdown | undefined> = {
       zone("3rd floor", "Room 349", [8, 4, -7]),
     ],
   },
+
   millis: {
     type: "Floor",
     spaces: [
@@ -180,6 +199,7 @@ export const breakdowns: Record<string, Breakdown | undefined> = {
       zone("5th floor", "Room 507 corridor", [-4, -7, 1]),
     ],
   },
+
   leutner: {
     type: "Area",
     spaces: [
@@ -187,26 +207,32 @@ export const breakdowns: Record<string, Breakdown | undefined> = {
       zone("Knight Bytes", "Late dining & seating", [-11, -16, 14]),
     ],
   },
+
   lagoon: {
     type: "Area",
     spaces: [zone("South steps", "Lakeside seating", [6, -2, 8]), zone("West lawn", "Open grass", [-6, 2, -8])],
   },
+
   field: {
     type: "Area",
     spaces: [zone("Field", "Playing surface", [13, 10, 4]), zone("Stands", "Spectator seating", [-13, -10, -4])],
   },
+
   uptown: {
     type: "Area",
     spaces: [zone("Euclid Avenue", "Dining strip", [12, 13, 6]), zone("Courtyard", "Outdoor seating", [-12, -13, -6])],
   },
+
   onetoone: {
     type: "Area",
     spaces: [zone("Weight room", "Strength equipment", [4, 10, 14]), zone("Studio", "Group classes", [-4, -10, -14])],
   },
+
   wade: {
     type: "Area",
     spaces: [zone("Lounge", "Common seating", [6, 15, 8]), zone("Study room", "Group work", [-6, -15, -8], true)],
   },
+
   sears: {
     type: "Floor",
     spaces: [
@@ -216,6 +242,7 @@ export const breakdowns: Record<string, Breakdown | undefined> = {
       zone("5th floor", "Classrooms 541–548", [-4, -10, 4]),
     ],
   },
+
   glennan: {
     type: "Floor",
     spaces: [
@@ -224,6 +251,7 @@ export const breakdowns: Record<string, Breakdown | undefined> = {
       zone("7th floor", "Room 716", [-9, -13, 4]),
     ],
   },
+
   rockefeller: {
     type: "Floor",
     spaces: [
@@ -232,6 +260,7 @@ export const breakdowns: Record<string, Breakdown | undefined> = {
       zone("4th floor", "Hallway", [-12, -14, 3]),
     ],
   },
+
   olin: {
     type: "Floor",
     spaces: [
@@ -240,6 +269,7 @@ export const breakdowns: Record<string, Breakdown | undefined> = {
       zone("7th floor", "Room 709", [-9, -13, 5]),
     ],
   },
+
   clark: {
     type: "Floor",
     spaces: [
@@ -249,6 +279,7 @@ export const breakdowns: Record<string, Breakdown | undefined> = {
       zone("3rd floor", "Rooms 302, 308 & 309", [-8, -8, -10]),
     ],
   },
+
   haydn: {
     type: "Floor",
     spaces: [
@@ -257,22 +288,27 @@ export const breakdowns: Record<string, Breakdown | undefined> = {
       zone("3rd floor", "Rooms 311 & 312", [-8, -9, -5]),
     ],
   },
+
   mather: {
     type: "Floor",
     spaces: [zone("Lower level", "Room 02", [-7, -11, 4]), zone("1st floor", "Room 107", [7, 11, -4])],
   },
+
   kent: {
     type: "Floor",
     spaces: [zone("Ground floor", "Entry hall", [-3, -9, 6]), zone("1st floor", "Rooms 119 & 123", [3, 9, -6])],
   },
+
   strosacker: {
     type: "Area",
     spaces: [zone("Main seating", "Lecture hall", [7, 11, 8]), zone("Balcony", "Upper seating", [-7, -11, -8])],
   },
+
   alumni: {
     type: "Floor",
     spaces: [zone("1st floor", "Welcome area", [8, 14, -6]), zone("2nd floor", "Meeting spaces", [-8, -14, 6])],
   },
+
   allen: {
     type: "Floor",
     guide: "https://case.edu/chslibrary/about-us/allen-memorial-medical-library",
@@ -282,6 +318,7 @@ export const breakdowns: Record<string, Breakdown | undefined> = {
       zone("3rd floor", "Dittrick collections", [-7, -1, -2]),
     ],
   },
+
   samson: {
     type: "Floor",
     guide: "https://hec.case.edu/campus-information/dining-and-study-spaces",
@@ -292,6 +329,7 @@ export const breakdowns: Record<string, Breakdown | undefined> = {
       zone("4th floor", "Student learning commons", [-7, -9, 7]),
     ],
   },
+
   maltz: {
     type: "Area",
     guide: "https://case.edu/maltzcenter/",
@@ -301,14 +339,17 @@ export const breakdowns: Record<string, Breakdown | undefined> = {
       zone("Roe Green Theatre", "Theater seating", [4, 6, -12]),
     ],
   },
+
   memorial: {
     type: "Floor",
     spaces: [zone("1st floor", "Room 125", [9, 13, -3]), zone("2nd floor", "Room 225", [-9, -13, 3])],
   },
+
   guilford: {
     type: "Floor",
     spaces: [zone("1st floor", "Parlor", [8, 11, 4]), zone("3rd floor", "Rooms 301, 317 & 323", [-8, -11, -4])],
   },
+
   dively: {
     type: "Floor",
     guide: "https://case.edu/weatherhead/about/facilities/george-s-dively-building",
@@ -317,10 +358,12 @@ export const breakdowns: Record<string, Breakdown | undefined> = {
       zone("2nd floor", "Lobby & seminar rooms", [-6, -16, 7]),
     ],
   },
+
   wickenden: {
     type: "Floor",
     spaces: [zone("Ground floor", "Entrance", [8, 11, -3]), zone("3rd floor", "Room 321 corridor", [-8, -11, 3])],
   },
+
   denison: {
     type: "Area",
     guide: "https://case.edu/artsci/music/about/facilities-policies/buildings-access/denison-hall",
@@ -329,10 +372,12 @@ export const breakdowns: Record<string, Breakdown | undefined> = {
       zone("Practice rooms", "Individual practice", [12, -7, -15]),
     ],
   },
+
   research: {
     type: "Area",
     spaces: [zone("Seminar rooms", "1223A & 1223B", [12, -6, 9]), zone("Auditorium", "Room 1413", [-12, 6, -9])],
   },
+
   community: {
     type: "Floor",
     spaces: [
@@ -340,6 +385,7 @@ export const breakdowns: Record<string, Breakdown | undefined> = {
       zone("2nd floor", "Poverty Center", [-7, -13, 5]),
     ],
   },
+
   hillel: {
     type: "Area",
     spaces: [
@@ -348,6 +394,7 @@ export const breakdowns: Record<string, Breakdown | undefined> = {
       zone("Dining", "Shared tables", [-7, 17, -12]),
     ],
   },
+
   clarke: {
     type: "Floor",
     spaces: [
@@ -365,6 +412,7 @@ export const breakdowns: Record<string, Breakdown | undefined> = {
       zone("11th floor", "Common lounge", [1, 1, -6]),
     ],
   },
+
   jones: {
     type: "Floor",
     spaces: [
@@ -375,6 +423,7 @@ export const breakdowns: Record<string, Breakdown | undefined> = {
       zone("5th floor", "Study rooms", [-4, -7, -8]),
     ],
   },
+
   taft: lounges,
   taplin: sharedFloors(true),
   cutter: lounges,
@@ -383,10 +432,12 @@ export const breakdowns: Record<string, Breakdown | undefined> = {
   hitchcock: lounges,
   storrs: lounges,
   cutler: lounges,
+
   norton: sharedRooms,
   raymond: sharedRooms,
   sherman: sharedRooms,
   tyler: sharedRooms,
+
   howe: sharedRooms,
   staley: sharedRooms,
   tippit: sharedRooms,

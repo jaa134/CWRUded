@@ -3,6 +3,7 @@
   gap: 8px;
   border-bottom: 1px solid var(--line);
 }
+
 .detail-name {
   text-align: left;
   flex: 1;
@@ -10,45 +11,56 @@
   letter-spacing: -0.5px;
   line-height: 1.2;
 }
+
 .detail-name .occupancy {
   margin-top: 6px;
   letter-spacing: 0;
 }
+
 .detail-meta {
   gap: 14px;
   margin: 20px 0;
 }
+
 .detail-meta div {
   display: grid;
   gap: 9px;
   font-size: 13px;
   color: var(--dim);
 }
+
 .detail-meta svg {
   margin-right: 7px;
 }
+
 .spot-actions {
   gap: 10px;
   flex-wrap: wrap;
 }
+
 .spot-actions button {
   flex: 1 0 auto;
   white-space: nowrap;
 }
+
 .page-title .spot-actions {
   flex-shrink: 0;
 }
+
 .page-title .spot-actions button {
   flex: 0 0 auto;
 }
+
 @media (max-width: 760px) {
   .page-title .spot-actions {
     width: 100%;
   }
+
   .page-title .spot-actions button {
     flex: 1 0 auto;
   }
 }
+
 .primary,
 .secondary,
 .text-btn {
@@ -57,6 +69,7 @@
   font-size: 14px;
   font-weight: 650;
 }
+
 .primary,
 .secondary {
   min-height: 44px;
@@ -64,42 +77,52 @@
   border-radius: 11px;
   padding: 8px 14px;
 }
+
 .primary {
   background: var(--solid);
   color: white;
 }
+
 .primary:hover {
   background: var(--solid-hover);
 }
+
 .secondary {
   border: 1px solid var(--edge-line);
   background: var(--panel);
 }
+
 .text-btn {
   color: var(--blue);
 }
+
 .detail-section {
   border-top: 1px solid var(--line);
   padding-top: 19px;
   margin-top: 21px;
 }
+
 .detail-section h3 {
   margin-bottom: 12px;
 }
+
 .detail-section p {
   font-size: 14px;
   margin: 12px 0;
 }
+
 .detail-section .text-btn {
   font-size: 13px;
   padding-block: 5px;
   margin-top: 9px;
 }
+
 .bars {
   display: flex;
   height: 94px;
   align-items: stretch;
 }
+
 .bars button {
   position: relative;
   flex: 1;
@@ -108,32 +131,39 @@
   align-items: end;
   padding: 0 1px;
 }
+
 .bars button:focus-visible {
   outline-offset: 0;
   z-index: 1;
 }
+
 .bars span {
   width: 100%;
   background: var(--color);
   border-radius: 3px;
   opacity: 0.78;
 }
+
 .bars .forecast span {
   opacity: 1;
   border: 1px dashed var(--label);
   background: color-mix(in srgb, var(--color) 26%, transparent);
 }
+
 .bars button:is(:hover, [aria-pressed="true"]) span {
   opacity: 1;
   outline: 2px solid var(--ink);
 }
+
 /* The Now marker stays put while the selection moves. */
 .bars.has-now {
   margin-top: 32px;
 }
+
 .plot.has-now {
   margin-top: 38px;
 }
+
 .now-marker {
   position: absolute;
   top: -22px;
@@ -150,6 +180,7 @@
   line-height: 19px;
   pointer-events: none;
 }
+
 .now-marker::after {
   content: "";
   position: absolute;
@@ -159,6 +190,7 @@
   border-left: 1px dashed var(--blue);
   opacity: 0.72;
 }
+
 .axis {
   display: flex;
   justify-content: space-between;
@@ -166,6 +198,7 @@
   font-size: 12px;
   margin: 7px 0;
 }
+
 .room,
 .mini-event {
   width: 100%;
@@ -173,17 +206,20 @@
   font-size: 14px;
   text-align: left;
 }
+
 .mini-event small {
   display: block;
   margin-top: 3px;
   font-weight: 500;
   font-size: 13px;
 }
+
 .tags {
   gap: 6px;
   flex-wrap: wrap;
   margin-top: 12px;
 }
+
 .tags span {
   font-size: 12px;
   background: var(--well);

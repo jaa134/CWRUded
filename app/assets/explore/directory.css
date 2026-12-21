@@ -3,6 +3,7 @@
   grid-template-columns: var(--side) minmax(0, 1fr);
   min-height: 0;
 }
+
 .drawer {
   min-height: 0;
   position: relative;
@@ -12,24 +13,29 @@
   background: var(--panel);
   box-shadow: 4px 0 16px #252c4310;
 }
+
 .drawer-top {
   padding: 25px var(--pad) 20px;
   border-bottom: 1px solid var(--line);
 }
+
 .sidebar-title p {
   margin-top: 4px;
   font-size: 14px;
 }
+
 .searchline {
   gap: 10px;
   margin: 20px 0 13px;
 }
+
 .search,
 .filter-btn {
   height: 46px;
   border: 1px solid var(--line);
   border-radius: 12px;
 }
+
 .search {
   background: var(--well);
   flex: 1;
@@ -37,6 +43,7 @@
   padding: 0 13px;
   color: var(--muted);
 }
+
 .search input {
   color: var(--ink);
   width: 100%;
@@ -47,14 +54,17 @@
   outline: none;
   font-size: 14px;
 }
+
 .search input::placeholder {
   color: var(--dim);
 }
+
 .filter-btn {
   width: 46px;
   background: var(--panel);
   position: relative;
 }
+
 .filter-btn small {
   display: grid;
   place-items: center;
@@ -67,9 +77,11 @@
   height: 18px;
   border-radius: 50%;
 }
+
 .quick-actions {
   gap: 10px;
 }
+
 .quick-actions button {
   display: flex;
   align-items: center;
@@ -84,20 +96,25 @@
   font-size: 14px;
   letter-spacing: -0.2px;
 }
+
 .quick-actions button:first-child {
   flex: 1.15;
 }
+
 .quick-actions button + button {
   background: var(--lilac);
   color: var(--purple);
 }
+
 .quick-actions button:hover {
   filter: saturate(1.4) brightness(0.97);
 }
+
 .chips {
   gap: 7px;
   flex-wrap: wrap;
 }
+
 .chips button {
   white-space: nowrap;
   padding: 8px 14px;
@@ -107,29 +124,34 @@
   font-weight: 600;
   color: var(--dim);
 }
+
 .chips button[aria-pressed="true"] {
   color: white;
   background: var(--solid);
   border-color: var(--solid);
 }
+
 .chips button:not([aria-pressed="true"]):hover,
 .secondary:hover,
 .date-button:hover,
 .filter-btn:hover {
   background: var(--pale);
 }
+
 .places-list {
   min-height: 0;
   display: flex;
   flex-direction: column;
   flex: 1;
 }
+
 /* Keep every activity reachable without a sideways swipe. */
 .categories {
   display: flex;
   gap: 2px;
   padding: 12px calc(var(--pad) - 10px) 10px;
 }
+
 .categories button {
   display: grid;
   flex: 1 0 auto;
@@ -142,18 +164,22 @@
   color: var(--dim);
   border-radius: 12px;
 }
+
 .categories button[aria-pressed="true"] {
   background: var(--pale);
   color: var(--blue);
   font-weight: 750;
 }
+
 .categories button[aria-pressed="true"] svg {
   stroke-width: 2.25;
 }
+
 @media (hover: hover) {
   .categories button[aria-pressed="false"]:hover {
     background: var(--well);
   }
+
   .place-row:has(.place-main:hover) {
     background: var(--well);
     box-shadow:
@@ -162,20 +188,24 @@
     border-radius: 10px;
   }
 }
+
 .list-header {
   justify-content: space-between;
   margin: 0 var(--pad);
   min-height: 32px;
 }
+
 .result-count {
   font-weight: 700;
   font-size: 16px;
   letter-spacing: -0.35px;
 }
+
 .grab,
 .show-details {
   display: none;
 }
+
 .sort {
   position: relative;
   gap: 6px;
@@ -183,12 +213,14 @@
   font-size: 13px;
   font-weight: 550;
 }
+
 .sort select {
   position: absolute;
   inset: 0;
   width: 100%;
   opacity: 0;
 }
+
 .row-scroll,
 .detail-scroll {
   overflow: auto;
@@ -197,11 +229,13 @@
   scrollbar-width: thin;
   scrollbar-color: var(--edge-line) transparent;
 }
+
 .place-row {
   display: flex;
   align-items: flex-start;
   position: relative;
 }
+
 .spaces-link {
   position: absolute;
   bottom: 7px;
@@ -214,28 +248,35 @@
   font-size: 12px;
   font-weight: 650;
 }
+
 .spaces-link:hover {
   text-decoration: underline;
 }
+
 .row-scroll .place-row {
   container-type: inline-size;
 }
+
 .row-scroll .place-main {
   position: relative;
 }
+
 @container (width < 336px) {
   .place-main .meter {
     width: 32px;
   }
 }
+
 .space-note {
   margin-bottom: 12px;
   font-size: 13px;
   color: var(--dim);
 }
+
 .place-row + .place-row {
   border-top: 1px solid var(--line);
 }
+
 .place-main {
   display: flex;
   align-items: center;
@@ -245,64 +286,76 @@
   padding: 16px 28px 16px 0;
   min-width: 0;
 }
+
 .place-main img,
 .detail-meta img,
 .event-img {
   border-radius: 12px;
   object-fit: cover;
 }
+
 .place-main:hover strong,
 .mini-event:hover strong,
 .text-btn:hover {
   color: var(--blue);
 }
+
 .row-body {
   display: grid;
   gap: 5px;
   min-width: 0;
 }
+
 .row-body strong {
   font-size: 15.5px;
   letter-spacing: -0.34px;
   font-weight: 700;
   line-height: 1.24;
 }
+
 .row-type {
   gap: 5px;
   font-weight: 480;
   color: var(--dim);
   font-size: 12.5px;
 }
+
 .Quiet {
   --color: #16ab77;
   --label: var(--quiet);
   --pin: #048156;
 }
+
 .Moderate {
   --color: #f3a21a;
   --label: var(--moderate);
   --pin: #ffb631;
 }
+
 .Busy {
   --color: #f06357;
   --label: var(--busy);
   --pin: #d23f34;
 }
+
 .Closed {
   --color: #92a0b7;
   --label: var(--closed);
   --pin: #63718a;
 }
+
 .occupancy {
   gap: 6px;
   color: var(--label);
   font-size: 13px;
   font-weight: 650;
 }
+
 .occupancy b + span:before {
   content: "·";
   margin-right: 6px;
 }
+
 .dot {
   height: 9px;
   width: 9px;
@@ -311,6 +364,7 @@
   display: inline-block;
   flex-shrink: 0;
 }
+
 .icon-btn {
   width: 38px;
   height: 38px;
@@ -318,16 +372,20 @@
   border-radius: 12px;
   flex-shrink: 0;
 }
+
 .icon-btn:hover {
   background: var(--surface);
 }
+
 .save-button {
   color: var(--muted);
 }
+
 .save-button[aria-pressed="true"],
 .save-button:hover {
   color: var(--blue);
 }
+
 .row-scroll .place-row .save-button {
   position: absolute;
   right: 0;

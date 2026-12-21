@@ -1,12 +1,14 @@
 .trend-card {
   padding: 23px 28px;
 }
+
 .compare-fields,
 .compare-cards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
 }
+
 .compare-field {
   min-width: 0;
   gap: 6px;
@@ -15,6 +17,7 @@
   padding: 5px 8px 5px 13px;
   border-radius: 12px;
 }
+
 .compare-field select {
   border: 0;
   min-width: 0;
@@ -25,9 +28,11 @@
   height: 34px;
   text-overflow: ellipsis;
 }
+
 .compare-field button {
   color: var(--dim);
 }
+
 .compare-field i,
 .cursor i {
   display: inline-block;
@@ -36,11 +41,13 @@
   border-radius: 50%;
   flex-shrink: 0;
 }
+
 .chart-title {
   margin: 20px 0 18px;
   font-size: 14px;
   color: var(--dim);
 }
+
 .plot {
   --guide-height: clamp(160px, 24vh, 290px);
   height: var(--guide-height);
@@ -49,6 +56,7 @@
   cursor: crosshair;
   touch-action: pan-y;
 }
+
 .plot > span {
   position: absolute;
   left: 0;
@@ -59,66 +67,80 @@
   line-height: 0;
   text-indent: -43px;
 }
+
 .plot svg {
   position: absolute;
   width: 100%;
   height: 100%;
   overflow: visible;
 }
+
 .cursor {
   position: absolute;
   width: 1px;
   background: var(--muted);
   height: 100%;
 }
+
 .cursor i {
   position: absolute;
   transform: translate(-50%, -50%);
   box-shadow: 0 0 0 2px var(--panel);
 }
+
 .trend-axis {
   padding-left: 30px;
   margin-top: 12px;
 }
+
 .trend-card input.compare-range {
   width: calc(100% - 36px);
   margin: 3px 0 12px 36px;
   accent-color: var(--solid);
 }
+
 .trend-card p {
   font-weight: 550;
   font-size: 14px;
   color: var(--dim);
 }
+
 .summary {
   text-align: left;
   display: flex;
   flex-direction: column;
 }
+
 .summary strong {
   width: 100%;
   gap: 7px;
 }
+
 .summary svg {
   margin-left: auto;
 }
+
 @media (max-width: 760px) {
   .compare-fields,
   .compare-cards {
     grid-template-columns: minmax(0, 1fr);
     gap: 7px;
   }
+
   .chart-title {
     margin: 16px 0 20px;
   }
+
   .plot {
     margin-left: 35px;
   }
+
   .plot > span {
     text-indent: -35px;
     font-size: 11px;
   }
 }
+
 /* Trends */
 .compare-field button {
   width: 30px;
@@ -126,23 +148,29 @@
   border-radius: 8px;
   flex: none;
 }
+
 .compare-field button:hover {
   background: var(--panel);
 }
+
 .compare-field strong {
   font-size: 13px;
   font-variant-numeric: tabular-nums;
 }
+
 .chart-title h3 {
   color: var(--ink);
   font-size: 22px;
 }
+
 .chart-title span {
   font-size: 13px;
 }
+
 .plot path {
   stroke-linecap: round;
 }
+
 .trend-card .quiet-forecast {
   background: var(--well);
   color: var(--dim);
@@ -153,14 +181,17 @@
   border-radius: 11px;
   font-size: 13px;
 }
+
 .quiet-forecast svg {
   color: var(--blue);
 }
+
 .summary {
   gap: 10px;
   padding: 18px;
   min-width: 0;
 }
+
 .summary img {
   width: 36px;
   height: 36px;
@@ -172,13 +203,16 @@
     0 0 0 4px var(--series);
   margin: 3px 6px 3px 3px;
 }
+
 .summary .occupancy {
   font-size: 17px;
 }
+
 .summary small {
   margin: 0;
   text-wrap: pretty;
 }
+
 .axis {
   font-variant-numeric: tabular-nums;
 }

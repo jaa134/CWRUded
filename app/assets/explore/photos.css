@@ -4,11 +4,13 @@
   border-radius: 12px;
   overflow: hidden;
 }
+
 .detail-photo img {
   display: block;
   width: 106px;
   height: 88px;
 }
+
 .detail-photo svg {
   position: absolute;
   bottom: 5px;
@@ -21,6 +23,7 @@
   width: 22px;
   height: 22px;
 }
+
 .full-photo {
   display: block;
   width: 100%;
@@ -29,10 +32,12 @@
   border-radius: 12px;
   background: var(--well);
 }
+
 .dialog-photo a,
 .location-link {
   color: var(--blue);
 }
+
 .location-link,
 .location-actions a,
 .location-actions,
@@ -40,22 +45,27 @@
   display: flex;
   align-items: center;
 }
+
 .location-link {
   font-weight: 630;
   text-decoration: none;
   line-height: 1.4;
 }
+
 .location-link svg:last-child {
   margin: 0 0 0 3px;
 }
+
 .location-link:hover,
 .location-actions a:hover {
   text-decoration: underline;
 }
+
 .location-actions {
   gap: 8px;
   flex-wrap: wrap;
 }
+
 .location-actions a {
   flex: 1 0 auto;
   background: var(--pale);
@@ -68,16 +78,19 @@
   border-radius: 12px;
   gap: 5px;
 }
+
 .address-card strong {
   font-size: 18px;
   line-height: 1.2;
 }
+
 .address-card span {
   display: block;
   font-size: 14px;
   margin-top: 4px;
   color: var(--dim);
 }
+
 .dialog-photo .photo-credit {
   color: var(--dim);
   border-top: 1px solid var(--line);

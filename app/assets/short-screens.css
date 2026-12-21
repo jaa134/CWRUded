@@ -4,6 +4,7 @@
     --nav: 0px;
     --header: 50px;
   }
+
   nav {
     position: static;
     height: 100%;
@@ -12,12 +13,14 @@
     flex: 1;
     margin-inline: 10px;
   }
+
   nav button {
     flex-direction: column;
     gap: 2px;
     font-size: 11px;
     white-space: nowrap;
   }
+
   nav button[aria-current]::after {
     display: block;
     width: 30px;
@@ -26,68 +29,85 @@
     top: auto;
     border-radius: 3px 3px 0 0;
   }
+
   .header-actions {
     gap: 6px;
   }
+
   .date-button {
     font-size: 12px;
   }
+
   .date-button svg:first-child,
   .demo span {
     display: none;
   }
+
   .demo {
     width: 28px;
     justify-content: center;
   }
+
   .demo svg {
     display: block;
   }
+
   .mode-switch.icon-btn {
     width: 34px;
     height: 34px;
   }
 }
+
 @media (orientation: landscape) {
   .app-frame {
     padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
     padding-bottom: max(var(--nav), env(safe-area-inset-bottom));
   }
 }
+
 @media (max-width: 760px) and (min-height: 481px) {
   .drawer.expanded.details .detail-head {
     border-bottom: 1px solid var(--line);
   }
+
   .drawer.expanded.details .detail-meta {
     margin-block: 15px;
   }
+
   .drawer.expanded .show-details {
     background: transparent;
     margin-top: 5px;
     padding-block: 4px 0;
     outline-offset: 2px;
   }
+
   .drawer:not(.expanded) .show-details svg {
     transform: rotate(180deg);
   }
+
   .drawer.expanded .show-details svg {
     transform: none;
   }
+
   .drawer.details .detail-section {
     padding-top: 16px;
     margin-top: 16px;
   }
 }
+
 @media (max-height: 720px) and (min-width: 761px) and (min-height: 481px) {
   .drawer-top {
     padding-block: 16px 14px;
   }
+
   .sidebar-title h1 {
     font-size: 24px;
   }
+
   .searchline {
     margin-block: 12px 9px;
   }
+
   .categories {
     padding-block: 7px;
   }
@@ -97,13 +117,16 @@
   .brand > span {
     display: none;
   }
+
   .brand img {
     width: 30px;
   }
+
   .masthead {
     padding-inline: 9px;
   }
 }
+
 @media (max-width: 760px) and (min-height: 481px) {
   .drawer:not(.details) .grab {
     cursor: ns-resize;
@@ -114,15 +137,19 @@
   nav {
     margin-inline: 6px;
   }
+
   nav button {
     font-size: 10.5px;
   }
+
   .date-button {
     font-size: 11px;
   }
+
   .header-actions {
     gap: 3px;
   }
+
   .date-button svg {
     display: none;
   }
@@ -133,9 +160,11 @@
     --header: 48px;
     --nav: calc(50px + env(safe-area-inset-bottom));
   }
+
   nav button {
     gap: 2px;
   }
+
   nav button svg {
     width: 18px;
     height: 18px;

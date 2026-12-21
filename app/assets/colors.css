@@ -33,6 +33,7 @@
   --closed: #586884;
   --focus: #4f72fa;
 }
+
 :root[data-theme="dark"] {
   color-scheme: dark;
   --ink: #eef3ff;
