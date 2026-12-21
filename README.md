@@ -50,8 +50,8 @@ This independent demo takes place **September 14–20, 2026** in Cleveland. Crow
 
 - Drag to pan, pinch or scroll to zoom, and use the rotation buttons in 3D. A right-button drag also rotates the scene. Zoom in to reveal more names.
 - With the map focused, use the arrow keys to pan, **+** and **−** to zoom and **Home** to reset.
-- Tap or swipe the handle above search to open the full directory on a phone.
-- On supported devices, the installed app offers shortcuts to quiet spots, events and trends.
+- Tap the place count above search or swipe up to browse on a phone. Choose **Show map** to return to the map.
+- On supported devices, the installed app offers shortcuts to quiet spots, events and trends. In **Find a quiet spot** or **Plan a break**, tap the match count to jump to the results. Tap **Edit** to return to your choices.
 - The sun or moon switches themes. CWRUded follows the device setting until you choose a theme. Your choice, bookmarks and schedule stay in this browser.
 
 </details>

@@ -46,20 +46,48 @@ test("the expanded campus directory, icons and sharing metadata ship in the stat
   expect(app.short_name).toBe("CWRUded");
   expect(app.display).toBe("standalone");
   expect(app.screenshots.map((shot: { form_factor: string }) => shot.form_factor).sort()).toEqual(["narrow", "wide"]);
-  for (const { src, sizes } of [...app.icons, ...app.screenshots]) {
+  expect(app.icons.map((icon: { purpose: string }) => icon.purpose)).toEqual(
+    expect.arrayContaining(["maskable", "any", "monochrome"]),
+  );
+  const shortcutIcons = app.shortcuts.flatMap(
+    (shortcut: { icons: { src: string; sizes: string }[] }) => shortcut.icons,
+  );
+  expect(shortcutIcons).toHaveLength(3);
+  const tabIcons = await page
+    .locator('link[rel="apple-touch-icon"], link[rel="icon"][type="image/png"]')
+    .evaluateAll((links: HTMLLinkElement[]) =>
+      links.map((el) => ({ src: el.getAttribute("href")!, sizes: el.sizes.value })),
+    );
+  expect(tabIcons.map((icon) => icon.sizes)).toEqual(
+    expect.arrayContaining(["16x16", "32x32", "48x48", "120x120", "152x152", "167x167", "180x180"]),
+  );
+  for (const { src, sizes } of [
+    ...app.icons,
+    ...app.screenshots,
+    ...shortcutIcons,
+    ...tabIcons,
+    { src: "/social-preview.png", sizes: "1200x630" },
+    { src: "/social-wide.png", sizes: "1200x600" },
+    { src: "/social-square.png", sizes: "1080x1080" },
+  ]) {
     const dimensions = await page.evaluate(async (path) => {
       const img = new Image();
       img.src = path;
       await img.decode();
       return img.naturalWidth + "x" + img.naturalHeight;
     }, src);
-    expect(dimensions, src).toBe(sizes);
+    if (sizes !== "any") expect(dimensions, src).toBe(sizes);
   }
   const icons = await page
     .locator('link[rel="icon"], link[rel="apple-touch-icon"], link[rel="mask-icon"]')
     .evaluateAll((nodes) => nodes.map((el) => el.getAttribute("href")!));
   expect(icons).toContain("/apple-touch-icon.png");
   expect(icons).toContain("/favicon.ico");
+  expect(icons).toContain("/favicon.svg");
+  await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute(
+    "content",
+    /^https:\/\/.+\/social-wide\.png$/,
+  );
   for (const src of icons) expect((await page.request.get(src)).ok()).toBe(true);
   expect(await page.locator('meta[property="og:image"]').getAttribute("content")).toMatch(
     /^https:\/\/.+social-preview.png$/,
@@ -83,14 +111,6 @@ test("the expanded campus directory, icons and sharing metadata ship in the stat
     places.map((p) => p.id),
   );
   expect(failed).toEqual([]);
-  expect(
-    await page.evaluate(async () => {
-      const share = new Image();
-      share.src = "/social-preview.png";
-      await share.decode();
-      return [share.naturalWidth, share.naturalHeight];
-    }),
-  ).toEqual([1200, 630]);
 });
 
 test("find a building by its class code or address and get walking directions", async ({ page, isMobile }) => {

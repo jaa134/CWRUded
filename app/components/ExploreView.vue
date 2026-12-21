@@ -1,6 +1,9 @@
 <script setup lang="ts">
   import {
     Search,
+    List,
+    Map as MapIcon,
+    ChevronUp,
     Expand,
     SlidersHorizontal,
     ChevronDown,
@@ -55,6 +58,7 @@
     compared,
   } = useCampus();
   const props = defineProps<{ current?: Place }>();
+  const drawer = ref<HTMLElement>();
   const scroll = ref<HTMLElement>();
 
   const count = computed(
@@ -64,7 +68,7 @@
       Number(filters.value.floors) +
       filters.value.extras.length,
   );
-  const categories = ["All", ...activities];
+  const categories = ["All", ...activities] as const;
   const list = computed(() => {
     const f = filters.value;
     const terms = f.search.trim().toLowerCase().split(/\s+/);
@@ -129,7 +133,23 @@
     compared.value = [p.id, ...compared.value.filter((id) => id !== p.id)].slice(0, 3);
     navigate("Trends");
   }
-  watch([selected, filters], () => scroll.value?.scrollTo(0, 0), { deep: true });
+  // The list scrolls on tall screens. On short landscape screens the whole drawer scrolls.
+  let listPosition = 0;
+  let drawerPosition = 0;
+  let listWasOpen = false;
+  watch([selected, expanded], async ([id], [previous, wasOpen]) => {
+    if (id === previous) return;
+    if (!previous) {
+      listWasOpen = wasOpen;
+      listPosition = scroll.value?.scrollTop ?? 0;
+      drawerPosition = drawer.value?.scrollTop ?? 0;
+    }
+    if (!id) expanded.value = listWasOpen;
+    await nextTick();
+    scroll.value?.scrollTo(0, id ? 0 : listPosition);
+    drawer.value?.scrollTo(0, id ? 0 : drawerPosition);
+  });
+  watch(filters, () => scroll.value?.scrollTo(0, 0), { deep: true });
   const touch = ref(0);
   function swipe(e: TouchEvent) {
     const y = e.changedTouches[0]!.clientY - touch.value;
@@ -138,6 +158,7 @@
 </script>
 <template>
   <aside
+    ref="drawer"
     class="drawer"
     :class="{ expanded, details: current }"
     aria-label="Places"
@@ -150,7 +171,14 @@
       @touchend="swipe"
       @click="expanded = !expanded"
     >
-      <span />
+      <span
+        v-if="current"
+        class="grip"
+      />
+      <template v-else-if="expanded"><MapIcon :size="15" />Show map<ChevronDown :size="15" /></template>
+      <template v-else
+        ><List :size="16" />{{ list.length }} {{ list.length === 1 ? "place" : "places" }}<ChevronUp :size="15"
+      /></template>
     </button>
     <template v-if="!current">
       <div class="drawer-top">
@@ -187,24 +215,30 @@
         </div>
       </div>
       <div class="places-list">
-        <div class="chips categories">
+        <div
+          class="categories"
+          role="group"
+          aria-label="Activity"
+        >
           <button
             v-for="c in categories"
             :key="c"
             :aria-pressed="filters.activity === c"
             @click="filters.activity = c"
           >
-            {{ c }}
+            <SpotIcon
+              :activity="c"
+              :size="18"
+            />{{ c }}
           </button>
         </div>
         <div class="list-header">
-          <button
-            class="expand-title"
-            :aria-expanded="expanded"
-            @click="expanded = !expanded"
+          <strong
+            class="result-count"
+            role="status"
           >
-            {{ list.length }} {{ list.length === 1 ? "place" : "places" }} <ChevronDown :size="16" />
-          </button>
+            {{ list.length }} {{ list.length === 1 ? "place" : "places" }}
+          </strong>
           <label class="sort"
             ><ArrowUpDown :size="14" />{{ filters.order }}<ChevronDown :size="14" /><select
               v-model="filters.order"

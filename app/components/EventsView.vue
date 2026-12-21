@@ -3,6 +3,7 @@
   import { days, dayLabel, clock, events, place, places, today, now } from "../data/campus";
   const { day, time, plan, showEvent } = useCampus();
   const atNow = computed(() => day.value === today && time.value === now);
+  const timeFilter = computed(() => (atNow.value ? "Happening now · " : "At ") + clock(time.value));
   const agenda = ref<HTMLElement>();
   async function moreEvents(index: number) {
     day.value = index;
@@ -49,7 +50,7 @@
   );
 </script>
 <template>
-  <div class="page-wrap">
+  <div class="page-wrap events-page">
     <div class="page-title">
       <div>
         <h1>Campus events</h1>
@@ -75,10 +76,16 @@
         <button
           v-for="w in ['All day', 'Happening now', 'Morning', 'Afternoon', 'Evening']"
           :key="w"
+          :aria-label="w === 'Happening now' ? timeFilter : undefined"
           :aria-pressed="when === w"
           @click="when = w"
         >
-          {{ w === "Happening now" ? (atNow ? "Happening now · " : "At ") + clock(time) : w }}
+          <template v-if="w === 'Happening now'">
+            <span>{{ timeFilter }}</span><span class="compact-copy"
+              >{{ atNow ? "Now · " : "At " }}{{ clock(time) }}</span
+            >
+          </template>
+          <template v-else>{{ w }}</template>
         </button>
       </div></template
     >

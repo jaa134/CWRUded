@@ -38,20 +38,50 @@
       "type": "image/png",
       "sizes": "512x512",
       "purpose": "maskable"
+    },
+    {
+      "src": "/safari-pinned-tab.svg",
+      "type": "image/svg+xml",
+      "sizes": "any",
+      "purpose": "monochrome"
     }
   ],
   "shortcuts": [
     {
       "name": "Find a quiet spot",
-      "url": "/?view=quiet"
+      "url": "/?view=quiet",
+      "short_name": "Quiet spots",
+      "icons": [
+        {
+          "src": "/shortcut-quiet.png",
+          "type": "image/png",
+          "sizes": "96x96"
+        }
+      ]
     },
     {
       "name": "Campus events",
-      "url": "/?view=events"
+      "url": "/?view=events",
+      "short_name": "Events",
+      "icons": [
+        {
+          "src": "/shortcut-events.png",
+          "type": "image/png",
+          "sizes": "96x96"
+        }
+      ]
     },
     {
       "name": "Compare crowd trends",
-      "url": "/?view=trends"
+      "url": "/?view=trends",
+      "short_name": "Trends",
+      "icons": [
+        {
+          "src": "/shortcut-trends.png",
+          "type": "image/png",
+          "sizes": "96x96"
+        }
+      ]
     }
   ],
   "screenshots": [

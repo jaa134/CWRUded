@@ -15,7 +15,8 @@
     "lint": "eslint . --max-warnings=0",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check": "npm run lint && npm run format:check && npm run typecheck && npm test && npm run build && npm run test:e2e"
+    "check": "npm run lint && npm run format:check && npm run typecheck && npm test && npm run build && npm run test:e2e",
+    "generate:brand": "tsx scripts/generate-brand.mjs"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.3.1",

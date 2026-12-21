@@ -141,6 +141,12 @@ test("names, markers and controls have separate tap targets on both maps", async
     [1024, 768],
     [390, 844],
     [320, 620],
+    [320, 480],
+    [480, 320],
+    [568, 320],
+    [844, 390],
+    [1024, 768],
+    [1920, 1080],
   ] as const) {
     await page.setViewportSize({ width, height });
     for (const mode of ["3D", "2D"]) {
@@ -187,4 +193,37 @@ test("markers remain selectable during map navigation, time changes and dense vi
   await checkMap(page);
   await button(page, "Zoom in").click();
   await checkMap(page);
+});
+
+test("on a small screen the directory remembers its position and makes every activity visible", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto("/");
+  await button(page, "Expand list").click();
+  const categories = page.locator(".categories");
+  await expect(categories.locator("button")).toHaveCount(7);
+  expect(await categories.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+  await button(page, "Housing").click();
+  const target = button(page, "View 4 floors at Taplin House");
+  await target.scrollIntoViewIfNeeded();
+  const list = page.locator(".row-scroll");
+  const offset = await list.evaluate((el) => el.scrollTop);
+  expect(offset).toBeGreaterThan(0);
+  await target.click();
+  await expect(page.locator(".detail-name")).toContainText("Taplin House");
+  await button(page, "Back to places").click();
+  await expect(target).toBeInViewport();
+  await expect.poll(() => list.evaluate((el) => el.scrollTop)).toBe(offset);
+  await expect(button(page, "Housing")).toHaveAttribute("aria-pressed", "true");
+});
+
+test("jump from preferences to quiet matches and back without losing filters", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 667 });
+  await page.goto("/");
+  await button(page, "Find a quiet spot").click();
+  await button(page, "Outlets").click();
+  await button(page, "View matching places").click();
+  await expect(page.locator(".match").first()).toBeInViewport();
+  await button(page, "Edit preferences").click();
+  await expect(button(page, "Outlets")).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("dialog .field").first()).toBeInViewport();
 });

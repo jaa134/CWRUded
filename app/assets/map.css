@@ -3,7 +3,7 @@
   overflow: hidden;
   background: var(--map-land);
   isolation: isolate;
-  container-type: inline-size;
+  container-type: size;
   --edge: 22px;
   user-select: none;
 }
@@ -485,4 +485,60 @@
 }
 :root[data-theme="dark"] .map-tools button:hover {
   background: var(--well);
+}
+
+/* Measure the actual map pane, including split views and short screens. */
+@container (max-height: 320px) {
+  .campus-map .map-tools {
+    top: 62px;
+    transform: none;
+    flex-direction: row;
+    gap: 6px;
+  }
+  .map-tools > div:not(.rotate-tools) {
+    display: flex;
+  }
+  .map-tools button + button {
+    border-top: 0;
+    border-left: 1px solid var(--line);
+    border-radius: 0 10px 10px 0;
+  }
+  .map-tools .north,
+  .map-tools .rotate-tools {
+    display: none;
+  }
+}
+@container (max-width: 285px) {
+  .campus-map .legend {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 5px 8px;
+    gap: 2px;
+    font-size: 10px;
+  }
+  .campus-map .map-tools {
+    top: 84px;
+    flex-direction: column;
+  }
+  .map-tools > div:not(.rotate-tools) {
+    display: block;
+  }
+  .map-tools button + button {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    border-radius: 0 0 10px 10px;
+  }
+  .campus-map .time-bar {
+    gap: 5px;
+  }
+  .campus-map .time-value {
+    width: 62px;
+  }
+  .campus-map .time-value strong {
+    font-size: 12px;
+  }
+  .timeline button:first-child,
+  .timeline button:last-child {
+    display: none;
+  }
 }

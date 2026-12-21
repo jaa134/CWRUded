@@ -67,7 +67,7 @@
   }
 </script>
 <template>
-  <div class="page-wrap">
+  <div class="page-wrap trends-page">
     <div class="page-title">
       <div>
         <h1>Crowd trends</h1>
@@ -76,9 +76,10 @@
       <button
         v-if="saved.length"
         class="secondary"
+        aria-label="Use saved places"
         @click="compared = saved.slice(0, 3)"
       >
-        <Bookmark :size="17" />Use saved places
+        <Bookmark :size="17" /><span>Use saved places</span><span class="compact-copy">Use saved</span>
       </button>
     </div>
     <WeekStrip />

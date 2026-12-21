@@ -1,5 +1,16 @@
 <script setup lang="ts">
-  import { X, Check, CalendarPlus, MapPin, Clock3, ChevronRight, CalendarDays, Plus } from "@lucide/vue";
+  import {
+    X,
+    ArrowDown,
+    ArrowUp,
+    Check,
+    CalendarPlus,
+    MapPin,
+    Clock3,
+    ChevronRight,
+    CalendarDays,
+    Plus,
+  } from "@lucide/vue";
   import {
     events,
     days,
@@ -39,6 +50,18 @@
     expanded,
   } = useCampus();
   const dialog = ref<HTMLDialogElement>();
+  const matches = ref<HTMLElement>();
+  const viewingResults = ref(false);
+  function trackScroll() {
+    const el = dialog.value;
+    if (!el || !matches.value) return;
+    const offset = matches.value.getBoundingClientRect().top - el.getBoundingClientRect().top;
+    viewingResults.value = el.scrollTop > 0 && (offset <= 110 || el.scrollTop + el.clientHeight >= el.scrollHeight - 1);
+  }
+  function jump() {
+    if (viewingResults.value) dialog.value?.scrollTo({ top: 0 });
+    else matches.value?.scrollIntoView({ block: "start" });
+  }
   const titles = {
     quiet: "Find a quiet spot",
     break: "Plan a break",
@@ -146,6 +169,7 @@
   <dialog
     ref="dialog"
     aria-labelledby="dialog-label"
+    @scroll="trackScroll"
     @cancel.prevent="close"
     @click.self="close"
   >
@@ -155,6 +179,17 @@
     >
       <div class="modal-head">
         <h2 id="dialog-label">{{ titles[panel!] }}</h2>
+        <button
+          v-if="panel === 'quiet' || panel === 'break'"
+          class="jump"
+          :aria-label="viewingResults ? 'Edit preferences' : 'View matching places'"
+          @click="jump"
+        >
+          <template v-if="viewingResults">Edit <ArrowUp :size="14" /></template>
+          <template v-else
+            >{{ results.length }} {{ results.length === 1 ? "match" : "matches" }} <ArrowDown :size="14"
+          /></template>
+        </button>
         <button
           class="icon-btn"
           aria-label="Close"
@@ -329,12 +364,8 @@
         </div>
       </template>
       <template v-else>
-        <p v-if="panel === 'quiet'">
-          The listed space stays below 40% throughout your visit. Amenities apply to the building.
-        </p>
-        <p v-else-if="panel === 'break'">
-          See where you can spend at least 10 minutes after allowing time for both walks.
-        </p>
+        <p v-if="panel === 'quiet'">Find spaces below 40% for your whole visit. Amenities are listed by building.</p>
+        <p v-else-if="panel === 'break'">Allow at least 10 minutes at your stop plus time for both walks.</p>
         <template v-else>
           <label class="field"
             >Activity<input
@@ -488,6 +519,7 @@
             </button>
           </div>
           <div
+            ref="matches"
             class="match-list"
             aria-live="polite"
           >

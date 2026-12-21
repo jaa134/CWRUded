@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>CWRUded study preview</title>
+    <style>
+      @font-face {
+        font-family: Outfit;
+        src: url("data:font/woff2;base64,{{font}}");
+        font-weight: 100 900;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        height: 100vh;
+        display: grid;
+        grid-template-columns: 1fr 524px;
+        align-items: center;
+        padding: 0 68px;
+        color: #fff;
+        font-family: Outfit;
+        background:
+          radial-gradient(ellipse at 102% 100%, #146e88, transparent 46%),
+          radial-gradient(ellipse at 74% 0, #2a50c2, transparent 62%), #0d1c38;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        font-size: 46px;
+        letter-spacing: -0.05em;
+        font-weight: 760;
+      }
+      header span {
+        color: #99bbff;
+      }
+      svg {
+        width: 58px;
+      }
+      h1 {
+        font-size: 90px;
+        line-height: 1;
+        letter-spacing: -0.043em;
+        word-spacing: 0.04em;
+        margin: 56px 0 29px;
+        font-weight: 710;
+      }
+      h1 span {
+        color: #75f1d1;
+      }
+      p {
+        font-size: 26px;
+        font-weight: 460;
+        color: #d7e6ff;
+        margin: 0;
+      }
+      section {
+        background: #fff;
+        border-radius: 36px;
+        color: #162340;
+        padding: 40px;
+        box-shadow: 0 24px 80px #00153645;
+      }
+      h2 {
+        font-size: 36px;
+        letter-spacing: -0.035em;
+        margin: 0 0 10px;
+      }
+      small {
+        font-size: 22px;
+        color: #53637e;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 26px;
+      }
+      small b {
+        font-size: 0.82em;
+        font-weight: 550;
+        background: #e8efff;
+        color: #3056cf;
+        border-radius: 40px;
+        padding: 6px 15px;
+      }
+      .row {
+        font-size: 25px;
+        display: grid;
+        grid-template-columns: 30% 1fr 18%;
+        align-items: center;
+        gap: 9px;
+        font-weight: 550;
+        height: 62px;
+        border-top: 1px solid #e4e9f1;
+      }
+      .Quiet {
+        --bar: #12b886;
+        --ink: #087755;
+      }
+      .Moderate {
+        --bar: #f6a719;
+        --ink: #975200;
+      }
+      .Busy {
+        --bar: #fb625b;
+        --ink: #bd302e;
+      }
+      i,
+      b {
+        display: block;
+      }
+      i,
+      i b {
+        height: 11px;
+        border-radius: 16px;
+        background: #e9eef6;
+      }
+      i b {
+        background: var(--bar);
+      }
+      strong {
+        color: var(--ink);
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      @media (orientation: portrait), (aspect-ratio: 1/1) {
+        body {
+          grid-template-columns: 1fr;
+          align-content: center;
+          padding: 0 90px;
+          gap: 58px;
+        }
+        header {
+          font-size: 53px;
+          gap: 15px;
+        }
+        svg {
+          width: 66px;
+        }
+        h1 {
+          font-size: 98px;
+          margin: 42px 0 24px;
+        }
+        br {
+          display: none;
+        }
+        p {
+          font-size: 34px;
+        }
+        section {
+          padding: 48px 56px;
+        }
+        h2 {
+          font-size: 50px;
+        }
+        small {
+          font-size: 31px;
+          margin-bottom: 38px;
+        }
+        .row {
+          height: 81px;
+          font-size: 34px;
+        }
+        i,
+        i b {
+          height: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        {{mark}}
+        <div>CWRU<span>ded</span></div>
+      </header>
+      <h1>Find a <br /><span>quiet floor.</span></h1>
+      <p>Case Western Reserve University</p>
+    </main>
+    <section>
+      <h2>{{library}}</h2>
+      <small>{{time}} <b>Demo data</b></small>
+      {{floors}}
+    </section>
+  </body>
+</html>

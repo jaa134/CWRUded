@@ -33,14 +33,16 @@
     <div class="page-title">
       <div>
         <h1>Saved places</h1>
-        <p>{{ dayLabel(day) }} · {{ clock(time) }} · Saved in this browser</p>
+        <p>{{ dayLabel(day) }} · {{ clock(time) }}<span class="storage-hint"> · Saved in this browser</span></p>
       </div>
       <button
         v-if="saved.length"
         class="primary"
+        :aria-label="saved.length > 3 ? 'Compare first three' : 'Compare places'"
         @click="compare"
       >
-        <ChartNoAxesColumn :size="18" />Compare {{ saved.length > 3 ? "first three" : "places" }}
+        <ChartNoAxesColumn :size="18" /><span>Compare {{ saved.length > 3 ? "first three" : "places" }}</span
+        ><span class="compact-copy">{{ saved.length > 3 ? "Compare 3" : "Compare" }}</span>
       </button>
     </div>
     <div

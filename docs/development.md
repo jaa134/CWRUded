@@ -58,10 +58,14 @@ Install the two test browsers once with `npx playwright install chromium webkit`
 
 The browser stores saved places and visits in `cwruded-v1` and the theme override in `cwruded-appearance`. Use a fresh browser profile to test first use. The site keeps operating in memory if browser storage is unavailable.
 
+## Refresh the icons and previews
+
+Run `npm run generate:brand` after installing Playwright Chromium. The [generator](../scripts/generate-brand.mjs) uses the [app mark](../public/mark.svg) for tab, home screen and shortcut icons. It keeps Apple icons opaque and leaves space for Android masks. The [Safari silhouette](../public/safari-pinned-tab.svg) is also the monochrome icon in the [manifest](../public/site.webmanifest).
+
+The generator renders the [wide X card](../public/social-wide.png) and [square image for social posts](../public/social-square.png) from [one template](../scripts/study-card.html) and the demo’s Wednesday 11 AM readings at KSL. If you change the data, review the image descriptions in [nuxt.config.ts](../nuxt.config.ts). The [Open Graph map preview](../public/social-preview.png) and [desktop](../public/preview-desktop.webp) and [phone](../public/preview-phone.webp) install screenshots come from the app. Refresh those separately when the interface changes.
+
 ## Publish a static build
 
-The [app mark](../public/mark.svg) is the source artwork for the browser and home screen icons. Keep Apple touch icons opaque with square corners. Leave room for circular masks on the two maskable icons. Update both install previews in the [manifest](../public/site.webmanifest) and the [sharing image](../public/social-preview.png) after a visual redesign.
-
-Set `NUXT_PUBLIC_SITE_URL` to the site's absolute HTTPS origin before building. Without that value, the page omits its canonical URL and social cards use the repository's copy of [social-preview.png](../public/social-preview.png). A GitHub Actions build can read the same value from a repository variable.
+Set `NUXT_PUBLIC_SITE_URL` to the site's absolute HTTPS origin before building. Without that value, the page omits its canonical URL and sharing links use the public images from the repository. A GitHub Actions build can read the same value from a repository variable.
 
 Publish the contents of `.output/public` at the root of the host. The asset paths start at `/`. Keep the credits and licenses alongside the generated site. The [workflow](../.github/workflows/ci.yml) checks pull requests and pushes to `main`. A successful push saves a downloadable static site for seven days. Hosting is separate.
