@@ -111,6 +111,8 @@ export function useMapCamera(
   function move(dx: number, dy: number) {
     const { angle, scale, tilt } = camera;
 
+    // Invert the ground projection. Undo foreshortening before rotating the
+    // drag vector back into metres east and south of the campus origin.
     const u = dx / scale;
     const v = dy / (Math.cos(tilt) * scale);
 
@@ -172,5 +174,5 @@ export function useMapCamera(
     action();
   }
 
-  return { camera, routeFrame, is3d, zoom, reset, keys, startPointer, movePointer, endPointer, cancelPointer };
+  return { camera, routeFrame, zoom, reset, keys, startPointer, movePointer, endPointer, cancelPointer };
 }
