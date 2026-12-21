@@ -6,6 +6,7 @@
   import { draw } from "~/lib/map/renderer";
   import { projection } from "~/lib/map/projection";
   import { layoutMarkers, type MapBounds, type Size, type Marker } from "~/lib/map/markerLayout";
+
   const landmarks = new Set([
     "ksl",
     "tink",
@@ -24,20 +25,26 @@
     "onetoone",
     "wade",
   ]);
+
   const props = defineProps<{ list: Place[]; selected?: Place }>();
   const emit = defineEmits<{ select: [p: Place] }>();
+
   const { day, time, forecast } = useCampus();
   const dark = useState<boolean>("dark");
+
   const timeline = useTemplateRef("timeline");
   defineExpose({ chooseTime: (hour: number) => timeline.value?.chooseTime(hour) });
 
   const canvas = ref<HTMLCanvasElement>();
   const frame = ref<HTMLElement>();
+
   let scene: Scene | undefined;
   let atPoint: ReturnType<typeof draw> | undefined;
   let observer: ResizeObserver;
+
   let controls: MapBounds[] = [];
   const metrics = new Map<string, Size>();
+
   const pins = shallowRef<(Marker & { occupancy: number | null })[]>([]);
   const failed = ref(false);
 
@@ -57,18 +64,23 @@
     if (selected) visible.unshift(selected);
     return visible;
   });
+
   const readings = computed(
     () => new Map(ordered.value.map((place) => [place.id, crowd(place, day.value, time.value)])),
   );
 
   let animation = 0;
+
   function render() {
     cancelAnimationFrame(animation);
     animation = requestAnimationFrame(paint);
   }
+
   function paint() {
     if (!canvas.value || !metrics.size || !scene || failed.value) return;
+
     const { project } = projection(camera);
+
     const anchors = ordered.value.map((p) => ({
       p,
       name: metrics.get(p.id)!,
@@ -76,7 +88,9 @@
         ordered.value.length > 12 && camera.scale < 1.08 && p.id !== props.selected?.id && !landmarks.has(p.id),
       ...project(p.x, p.y, scene?.roofs.get(p.id)),
     }));
+
     const { markers, reserved } = layoutMarkers(anchors, camera, controls);
+
     try {
       atPoint = draw(canvas.value, {
         scene,
@@ -86,6 +100,7 @@
         dark: dark.value,
         reserved,
       });
+
       pins.value = markers.map((marker) => ({ ...marker, occupancy: readings.value.get(marker.p.id) ?? null }));
     } catch (error) {
       showError(error);
@@ -100,11 +115,14 @@
   }
 
   let request: AbortController | undefined;
+
   async function loadMap() {
     failed.value = false;
     const controller = new AbortController();
     request = controller;
+
     const timeout = setTimeout(() => controller.abort(), 12000);
+
     try {
       const drawing = await loadScene(controller.signal);
       if (request !== controller) return;
@@ -118,6 +136,13 @@
     }
   }
 
+  function pinLabel(name: string, occupancy: number | null) {
+    if (occupancy === null) return `${name} · Closed`;
+
+    const prefix = forecast.value ? "Forecast · " : "";
+    return `${name} · ${prefix}${level(occupancy)} ${capacity(occupancy)}`;
+  }
+
   function position(rect: MapBounds, origin?: MapBounds) {
     return {
       left: rect.left - (origin?.left ?? 0) + "px",
@@ -126,21 +151,27 @@
       height: rect.bottom - rect.top + "px",
     };
   }
+
   onMounted(() => {
     const container = frame.value!;
     const overlays = Array.from(container.querySelectorAll(".map-toolbar,.legend,.map-tools,.time-bar,.source"));
     const drawer = container.parentElement?.querySelector(".drawer");
     if (drawer) overlays.push(drawer);
+
     const samples = Array.from(container.querySelectorAll<HTMLElement>("[data-measure]"));
+
     observer = new ResizeObserver(() => {
       // Measure the real font once per size change, never on each pan frame.
       for (const sample of samples) {
         const { width, height } = sample.getBoundingClientRect();
         metrics.set(sample.dataset.measure!, { width: Math.ceil(width), height: Math.ceil(height) });
       }
+
       const rect = container.getBoundingClientRect();
+
       controls = overlays.map((el) => {
         const b = el.getBoundingClientRect();
+
         return {
           left: b.left - rect.left,
           top: b.top - rect.top,
@@ -148,23 +179,31 @@
           bottom: b.bottom - rect.top,
         };
       });
-      const width = Math.round(rect.width),
-        height = Math.round(rect.height);
+
+      const width = Math.round(rect.width);
+      const height = Math.round(rect.height);
+
       if (camera.width !== width || camera.height !== height) {
         camera.width = width;
         camera.height = height;
         reset();
       }
+
       // ResizeObserver runs after animation callbacks and before the screen is
       // painted. Apply the new bounds now so the new toolbar and labels agree.
       cancelAnimationFrame(animation);
       paint();
     });
+
     observer.observe(container);
+
     for (const el of [...overlays, ...samples]) observer.observe(el);
+
     void loadMap();
   });
+
   watch([camera, dark, readings], render);
+
   onBeforeUnmount(() => {
     observer?.disconnect();
     cancelAnimationFrame(animation);
@@ -192,6 +231,7 @@
       @lostpointercapture="cancelPointer"
       @wheel.prevent="zoom(Math.exp(-$event.deltaY * 0.0018))"
     />
+
     <p
       v-if="failed"
       class="map-error"
@@ -205,6 +245,7 @@
         Retry map
       </button>
     </p>
+
     <div
       class="pin-measurements"
       aria-hidden="true"
@@ -218,6 +259,7 @@
         :data-name="p.short"
       />
     </div>
+
     <button
       v-for="pin in pins"
       :key="pin.p.id"
@@ -229,13 +271,7 @@
         { focused: selected?.id === pin.p.id, forecast: forecast && pin.occupancy !== null },
       ]"
       :style="position(pin.badge)"
-      :aria-label="
-        pin.p.name +
-        ' · ' +
-        (pin.occupancy === null
-          ? 'Closed'
-          : (forecast ? 'Forecast · ' : '') + level(pin.occupancy) + ' ' + capacity(pin.occupancy))
-      "
+      :aria-label="pinLabel(pin.p.name, pin.occupancy)"
       @click="emit('select', pin.p)"
     >
       <span class="pin-badge">
@@ -246,35 +282,45 @@
         />
         <span v-if="pin.variant !== 'icon'">{{ capacity(pin.occupancy, forecast) }}</span>
       </span>
+
       <span
         v-if="pin.label"
         class="pin-name pin-type"
         :style="position(pin.label, pin.badge)"
-        >{{ pin.p.short }}</span
       >
+        {{ pin.p.short }}
+      </span>
     </button>
+
     <div class="map-toolbar raised">
       <button
         :aria-pressed="!is3d"
         @click="is3d = false"
       >
-        <MapIcon />2D
+        <MapIcon />
+        2D
       </button>
+
       <button
         :aria-pressed="is3d"
         @click="is3d = true"
       >
-        <Box />3D
+        <Box />
+        3D
       </button>
     </div>
+
     <div class="legend raised">
       <span
         v-for="label in ['Quiet', 'Moderate', 'Busy']"
         :key="label"
         :class="label"
-        ><i class="dot" />{{ label }}</span
       >
+        <i class="dot" />
+        {{ label }}
+      </span>
     </div>
+
     <div class="map-tools">
       <button
         class="north raised"
@@ -282,8 +328,12 @@
         title="Point north"
         @click="camera.angle = 0"
       >
-        <span :style="{ transform: 'rotate(' + camera.angle + 'rad)' }"><b>N</b><ArrowUp /></span>
+        <span :style="{ transform: 'rotate(' + camera.angle + 'rad)' }">
+          <b>N</b>
+          <ArrowUp />
+        </span>
       </button>
+
       <div
         v-if="is3d"
         class="raised rotate-tools"
@@ -295,6 +345,7 @@
         >
           <RotateCcw />
         </button>
+
         <button
           aria-label="Rotate right"
           title="Rotate right"
@@ -303,6 +354,7 @@
           <RotateCw />
         </button>
       </div>
+
       <div class="raised">
         <button
           aria-label="Zoom in"
@@ -311,6 +363,7 @@
         >
           <Plus />
         </button>
+
         <button
           aria-label="Zoom out"
           title="Zoom out"
@@ -319,6 +372,7 @@
           <Minus />
         </button>
       </div>
+
       <button
         class="raised"
         aria-label="Reset map view"
@@ -334,7 +388,8 @@
       href="https://www.openstreetmap.org/copyright"
       target="_blank"
       rel="noopener"
-      >© OpenStreetMap contributors</a
     >
+      © OpenStreetMap contributors
+    </a>
   </section>
 </template>

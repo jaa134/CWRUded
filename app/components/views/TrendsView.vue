@@ -17,30 +17,47 @@
   } from "~/lib/time";
   import { activeEvents } from "~/data/events";
   import { nextQuietTime } from "~/lib/planning";
+
   const { time, day, forecast, compared, saved, showPlace } = useCampus();
+
   const colors = ["var(--plot-1)", "var(--plot-2)", "var(--plot-3)"];
   const nowPosition = timePosition(now);
+
+  const chartLabel = computed(() => {
+    const description = "Simulated occupancy by half hour.";
+
+    if (day.value === today) return `${description} Dashed forecasts after ${clock(now)}.`;
+    if (day.value > today) return `${description} Forecast for the entire day.`;
+    return `${description} Earlier readings.`;
+  });
+
   function chartPath(samples: (number | null)[], day: number, future: boolean) {
     const points: string[] = [];
     let drawing = false;
+
     hours.forEach((hour, index) => {
       const value = samples[index];
       // Include Now on both segments so the forecast starts where the solid line ends.
       const boundary = day === today && hour === now;
+
       if (value == null || (!boundary && isForecast(day, hour) !== future)) {
         drawing = false;
         return;
       }
+
       points.push((drawing ? "L" : "M") + index * 20 + "," + (100 - value) * 2);
       drawing = true;
     });
+
     return points.join(" ");
   }
 
   const series = computed(() =>
     compared.value.map((id, i) => {
       const destination = place(id);
+
       const samples = hours.map((h) => crowd(destination, day.value, h));
+
       return {
         destination,
         samples,
@@ -50,6 +67,7 @@
       };
     }),
   );
+
   const data = computed(() =>
     series.value.map((line) => ({
       ...line,
@@ -62,20 +80,24 @@
   function change(index: number, e: Event) {
     compared.value[index] = (e.target as HTMLSelectElement).value;
   }
+
   function add() {
     const p = places.find((p) => !compared.value.includes(p.id));
     if (p) compared.value.push(p.id);
   }
+
   const common = computed(() =>
     hours.find(
       (h, index) => h >= time.value && series.value.every((line) => level(line.samples[index] ?? null) === "Quiet"),
     ),
   );
+
   function scrub(e: PointerEvent) {
     const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
     time.value = timeAt((e.clientX - rect.left) / rect.width);
   }
 </script>
+
 <template>
   <div class="page-wrap trends-page">
     <div class="page-title">
@@ -83,16 +105,21 @@
         <h1>Crowd trends</h1>
         <p>Compare up to three places across the day.</p>
       </div>
+
       <button
         v-if="saved.length"
         class="secondary"
         aria-label="Use saved places"
         @click="compared = saved.slice(0, 3)"
       >
-        <Bookmark :size="17" /><span>Use saved places</span><span class="compact-copy">Use saved</span>
+        <Bookmark :size="17" />
+        <span>Use saved places</span>
+        <span class="compact-copy">Use saved</span>
       </button>
     </div>
+
     <WeekStrip />
+
     <section class="card trend-card">
       <div class="compare-fields">
         <div
@@ -100,7 +127,8 @@
           :key="item.destination.id"
           class="compare-field"
         >
-          <i :style="{ background: item.color }" /><select
+          <i :style="{ background: item.color }" />
+          <select
             :value="item.destination.id"
             :aria-label="'Place ' + (i + 1)"
             @change="change(i, $event)"
@@ -114,6 +142,7 @@
               {{ p.short }}
             </option>
           </select>
+
           <strong>{{ capacity(item.occupancy, forecast) }}</strong>
           <button
             v-if="data.length > 1"
@@ -123,18 +152,22 @@
             <X :size="16" />
           </button>
         </div>
+
         <button
           v-if="data.length < 3"
           class="text-btn"
           @click="add"
         >
-          <Plus :size="17" />Add place
+          <Plus :size="17" />
+          Add place
         </button>
       </div>
+
       <div class="chart-title">
         <h3>{{ clock(time) }}</h3>
         <span>{{ forecast ? "Forecast" : "Occupancy" }} · {{ dayLabel(day) }}</span>
       </div>
+
       <div
         class="plot"
         :class="{ 'has-now': day === today }"
@@ -145,8 +178,10 @@
           v-for="n in [100, 75, 50, 25, 0]"
           :key="n"
           :style="{ top: 100 - n + '%' }"
-          >{{ n }}%</span
         >
+          {{ n }}%
+        </span>
+
         <div
           v-if="day === today"
           class="now-marker"
@@ -155,18 +190,12 @@
         >
           Now
         </div>
+
         <svg
           viewBox="0 0 700 200"
           preserveAspectRatio="none"
           role="img"
-          :aria-label="
-            'Simulated occupancy by half hour. ' +
-            (day === today
-              ? 'Dashed forecasts after ' + clock(now) + '.'
-              : day > today
-                ? 'Forecast for the entire day.'
-                : 'Earlier readings.')
-          "
+          :aria-label="chartLabel"
         >
           <g
             v-for="item in data"
@@ -182,6 +211,7 @@
               :d="item.past"
               vector-effect="non-scaling-stroke"
             />
+
             <path
               v-if="item.future"
               class="forecast"
@@ -191,6 +221,7 @@
             />
           </g>
         </svg>
+
         <div
           class="cursor"
           :style="{ left: timePosition(time) }"
@@ -198,13 +229,22 @@
           <template
             v-for="item in data"
             :key="item.destination.id"
-            ><i
+          >
+            <i
               v-if="item.occupancy !== null"
               :style="{ background: item.color, top: 100 - item.occupancy + '%' }"
-          /></template>
+            />
+          </template>
         </div>
       </div>
-      <div class="axis trend-axis"><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>11:30 PM</span></div>
+
+      <div class="axis trend-axis">
+        <span>6 AM</span>
+        <span>12 PM</span>
+        <span>6 PM</span>
+        <span>11:30 PM</span>
+      </div>
+
       <input
         v-model.number="time"
         type="range"
@@ -216,11 +256,13 @@
         aria-label="Compare at time"
         :aria-valuetext="clock(time) + (forecast ? ' forecast' : '')"
       />
+
       <p class="quiet-forecast">
         <Clock3 :size="16" />
         {{ common ? "Quiet at all selected places at " + clock(common) + "." : "No shared quiet time left today." }}
       </p>
     </section>
+
     <div class="compare-cards">
       <button
         v-for="item in data"
@@ -228,18 +270,23 @@
         class="card summary"
         @click="showPlace(item.destination)"
       >
-        <strong
-          ><img
+        <strong>
+          <img
             :src="'/spots/thumbs/' + item.destination.id + '.webp'"
             alt=""
-            :style="{ '--series': item.color }" />{{ item.destination.short }}<ChevronRight :size="17"
-        /></strong>
+            :style="{ '--series': item.color }"
+          />
+          {{ item.destination.short }}
+          <ChevronRight :size="17" />
+        </strong>
+
         <span
           :class="level(item.occupancy)"
           class="occupancy"
-          ><i class="dot" />{{ capacity(item.occupancy, forecast) }}
-          {{ item.occupancy === null ? "" : level(item.occupancy) }}</span
         >
+          <i class="dot" />
+          {{ capacity(item.occupancy, forecast) }} {{ item.occupancy === null ? "" : level(item.occupancy) }}
+        </span>
         <small v-if="item.event">{{ item.event.title }} ends at {{ clock(item.event.end) }}.</small>
         <small v-else>{{ item.next ? "Next quiet time · " + clock(item.next) : "No later quiet time today" }}</small>
       </button>
