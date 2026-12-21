@@ -83,13 +83,21 @@ export function layoutMarkers(anchors: Anchor[], viewport: Size, controls: reado
       marker.variant = variant;
     }
   }
+  // Unmarked roofs are still tap targets. Keep names clear of their centers
+  // even in browsers that round fractional pointer coordinates.
+  const marked = new Set(placed.map(({ anchor }) => anchor));
+  const roofs = anchors
+    .filter((a) => a.p.building && !marked.has(a))
+    .map(({ x, y }) => centered(x, y, { width: 10, height: 10 }));
   for (const { anchor, marker } of placed) {
     const { primary, aligned } = options(anchor, marker.badge, width);
+    const fitsLabel = (box: MapBounds, gap: number) =>
+      fits(box, marker.badge, gap) && !roofs.some((roof) => overlaps(box, roof));
     // Prefer open space to a name sandwiched between two nearby badges.
     const label =
-      primary.find((box) => fits(box, marker.badge, 14)) ??
-      primary.find((box) => fits(box, marker.badge, 8)) ??
-      aligned.find((box) => fits(box, marker.badge, 8));
+      primary.find((box) => fitsLabel(box, 14)) ??
+      primary.find((box) => fitsLabel(box, 8)) ??
+      aligned.find((box) => fitsLabel(box, 8));
     if (label) {
       marker.label = label;
       reserved.push(label);

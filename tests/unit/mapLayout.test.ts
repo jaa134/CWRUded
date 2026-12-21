@@ -27,6 +27,16 @@ test("a long name can align with its badge edge to clear a neighboring marker", 
   assert.ok(!overlaps(label, markers[2]!.badge, 8));
 });
 
+test("a label leaves the center of an unmarked roof available for taps", () => {
+  const library = point("ksl", 102, 160);
+  const roof = { ...point("severance", 145, 195), secondary: true };
+  const { markers } = layoutMarkers([library, roof], phone, []);
+  assert.equal(markers.length, 1);
+  const { label } = markers[0]!;
+  assert.ok(label);
+  assert.ok(!overlaps(label, { left: roof.x - 5, right: roof.x + 5, top: roof.y - 5, bottom: roof.y + 5 }));
+});
+
 test("tight groups shrink in place and give the first point priority when even icons would collide", () => {
   const group = [point("thwing", 150, 180), point("tink", 180, 180), point("ksl", 151, 181)];
   const { markers } = layoutMarkers(group, phone, []);
