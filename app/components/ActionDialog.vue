@@ -33,7 +33,7 @@
   import { breakdowns } from "../data/spaces";
   import { locations, walkingDirections, campusMap } from "../data/locations";
   import { photos } from "../data/photos";
-  import { matchSpot, possibleEvents, conflict, type Preferences, type Slot } from "../lib/planning";
+  import { matchSpot, possibleEvents, conflict, visitId, type Preferences, type Slot } from "../lib/planning";
   const {
     time,
     day,
@@ -92,14 +92,11 @@
     blockSpace.value = undefined;
   });
   const blockTitle = ref("Study session");
-  const visit = computed<Slot>(() => ({
+  const visit = computed(() => ({
     day: prefs.day,
     location: blockPlace.value,
     space: blockSpace.value,
     title: blockTitle.value.trim() || "Campus visit",
-    id: ["slot", prefs.day, prefs.start, blockPlace.value, prefs.duration, blockSpace.value]
-      .filter((x) => x !== undefined)
-      .join("-"),
     start: prefs.start,
     end: prefs.start + prefs.duration / 60,
   }));
@@ -107,7 +104,9 @@
     () => visit.value.start >= place(blockPlace.value).open && visit.value.end <= place(blockPlace.value).close,
   );
   const event = computed(() => events.find((e) => e.id === currentEvent.value)!);
-  const slot = computed<Slot>(() => (panel.value === "event" ? { ...event.value, event: true } : visit.value));
+  const slot = computed<Slot>(() =>
+    panel.value === "event" ? { ...event.value, event: true } : { ...visit.value, id: visitId(visit.value) },
+  );
   const collision = computed(() => plan.value.find((v) => conflict(v, slot.value)));
   const results = computed(() =>
     places
@@ -143,11 +142,8 @@
   function saved(id: string) {
     return plan.value.some((s) => s.id === id);
   }
-  function visitId(r: (typeof results.value)[number]) {
-    return ["visit", prefs.day, r.start, r.end, r.p.id, r.space].filter((x) => x !== undefined).join("-");
-  }
   function planSpot(r: (typeof results.value)[number]) {
-    if (saved(visitId(r))) {
+    if (saved(r.id)) {
       day.value = prefs.day;
       navigate("My day");
       return;
@@ -159,7 +155,7 @@
       start: r.start,
       end: r.end,
       title: prefs.activity === "Study" ? "Study session" : prefs.quiet ? "Quiet time" : "Campus break",
-      id: visitId(r),
+      id: r.id,
     });
   }
   onMounted(() => dialog.value?.showModal());
@@ -552,10 +548,10 @@
               </button>
               <button
                 class="secondary"
-                :aria-label="(saved(visitId(r)) ? 'View visit to ' : 'Plan visit to ') + r.p.name"
+                :aria-label="(saved(r.id) ? 'View visit to ' : 'Plan visit to ') + r.p.name"
                 @click="planSpot(r)"
               >
-                <template v-if="saved(visitId(r))"><Check :size="16" />Planned</template
+                <template v-if="saved(r.id)"><Check :size="16" />Planned</template
                 ><template v-else><Plus :size="16" />Plan</template>
               </button>
             </div>

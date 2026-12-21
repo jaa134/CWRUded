@@ -35,11 +35,9 @@
   ]);
   const props = defineProps<{ list: Place[]; selected?: Place }>();
   const emit = defineEmits<{ select: [p: Place] }>();
-  const day = defineModel<number>("day", { required: true });
-  const time = defineModel<number>("time", { required: true });
+  const { day, time, three: is3d, panel, forecast, expanded } = useCampus();
   const ticks = computed(() => [6, 9, day.value === today ? now : 12, 15, 18, 21, 23.5]);
   const isNow = (hour: number) => day.value === today && hour === now;
-  const is3d = defineModel<boolean>("three", { required: true });
   const canvas = ref<HTMLCanvasElement>();
   const frame = ref<HTMLElement>();
   const camera = reactive<Camera>({ width: 0, height: 0, scale: 1, angle: 0, tilt: 0, x: 0, y: 0 });
@@ -52,9 +50,7 @@
   const failed = ref(false);
   const playing = ref(false);
   const dark = useState<boolean>("dark");
-  const { panel, forecast } = useCampus();
-  watch(panel, stop);
-  watch(() => props.selected, stop);
+  watch([panel, expanded], stop);
   let timer: ReturnType<typeof setInterval> | undefined;
   const mobile = computed(() => camera.width < 620);
   function stop() {
@@ -73,9 +69,13 @@
       if (time.value >= 23.5) stop();
     }, 700);
   }
-  function resetTime() {
+  function chooseTime(hour: number) {
     stop();
-    time.value = now;
+    time.value = hour;
+  }
+  defineExpose({ chooseTime });
+  function resetTime() {
+    chooseTime(now);
     day.value = today;
   }
   let animation = 0;
@@ -148,6 +148,7 @@
   watch(
     () => props.selected,
     (p) => {
+      stop();
       if (p) focus(p);
       else reset();
     },
@@ -270,7 +271,7 @@
       failed.value = true;
     }
   });
-  watch([camera, dark, day, time, () => props.list, () => props.selected], render, { deep: true });
+  watch([camera, dark, day, time, () => props.list, () => props.selected], render);
   onBeforeUnmount(() => {
     observer?.disconnect();
     cancelAnimationFrame(animation);
@@ -465,10 +466,7 @@
             :class="{ 'now-tick': isNow(n) }"
             :style="{ left: ((n - 6) / 17.5) * 100 + '%' }"
             :title="isNow(n) ? 'Now · ' + clock(n) : undefined"
-            @click="
-              stop();
-              time = n;
-            "
+            @click="chooseTime(n)"
           >
             {{ isNow(n) ? "Now" : clock(n, true) }}
           </button>

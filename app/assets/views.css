@@ -41,11 +41,11 @@
 .card,
 dialog {
   background: var(--panel);
-  border: 1px solid var(--line);
   border-radius: var(--radius);
-  box-shadow: var(--lift);
 }
 .card {
+  border: 1px solid var(--line);
+  box-shadow: var(--lift);
   padding: 20px 24px;
 }
 .empty {
@@ -123,15 +123,12 @@ dialog {
   padding-bottom: 8px;
   border-radius: 11px;
 }
-.calendar .chosen {
-  background: var(--pale);
-}
-.calendar-day,
-.cal-event {
+.calendar-day {
   display: block;
   width: 100%;
 }
 .cal-event {
+  display: block;
   margin: 9px auto 0;
   width: 92%;
   text-align: left;
@@ -215,12 +212,6 @@ dialog {
   flex: 1;
   text-align: left;
 }
-.overlap {
-  font-size: 13px;
-  color: var(--warning);
-  margin-top: 5px;
-  display: block;
-}
 .trend-card {
   padding: 23px 28px;
 }
@@ -231,18 +222,22 @@ dialog {
   gap: 12px;
 }
 .compare-field {
-  border: 1px solid var(--edge-line);
+  min-width: 0;
+  gap: 6px;
+  background: var(--well);
+  border: 1px solid var(--line);
   padding: 5px 8px 5px 13px;
   border-radius: 12px;
-  gap: 7px;
 }
 .compare-field select {
   border: 0;
   min-width: 0;
   flex: 1;
   background: transparent;
-  font-weight: 600;
+  font-weight: 610;
   font-size: 14px;
+  height: 34px;
+  text-overflow: ellipsis;
 }
 .compare-field button {
   color: var(--dim);
@@ -259,10 +254,6 @@ dialog {
   margin: 20px 0 18px;
   font-size: 14px;
   color: var(--dim);
-}
-.chart-title h3 {
-  font-size: 21px;
-  color: var(--ink);
 }
 .plot {
   --guide-height: clamp(160px, 24vh, 290px);
@@ -317,7 +308,6 @@ dialog {
   text-align: left;
   display: flex;
   flex-direction: column;
-  gap: 7px;
 }
 .summary strong {
   width: 100%;
@@ -325,12 +315,6 @@ dialog {
 }
 .summary svg {
   margin-left: auto;
-}
-.summary .occupancy {
-  font-size: 19px;
-}
-.summary:hover {
-  border-color: var(--solid);
 }
 dialog {
   width: min(515px, calc(100% - 26px));
@@ -412,8 +396,8 @@ dialog::backdrop {
   border-radius: 10px;
   border: 1px solid var(--edge-line);
   height: 44px;
-  background: var(--panel);
-  padding: 0 9px;
+  background: var(--well);
+  padding: 0 11px;
   font-weight: 500;
   font-size: 14px;
 }
@@ -465,9 +449,6 @@ dialog::backdrop {
   .page-title h1 {
     font-size: 26px;
   }
-  .page-title p {
-    font-size: 14px;
-  }
   .segments {
     width: 100%;
     gap: 0;
@@ -481,7 +462,6 @@ dialog::backdrop {
   .card {
     padding: 16px;
   }
-  .week-strip,
   .calendar {
     gap: 4px;
   }
@@ -542,9 +522,6 @@ dialog::backdrop {
     grid-template-columns: minmax(0, 1fr);
     gap: 7px;
   }
-  .compare-field select {
-    font-size: 15px;
-  }
   .chart-title {
     margin: 16px 0 20px;
   }
@@ -556,7 +533,6 @@ dialog::backdrop {
     font-size: 11px;
   }
   .modal-body {
-    padding: 0 16px 20px;
     gap: 15px;
   }
   .form-grid {
@@ -565,7 +541,6 @@ dialog::backdrop {
   .field input,
   .field select {
     font-size: 16px;
-    padding: 0 4px;
   }
   .time-fields {
     grid-template-columns: 1fr 1.2fr 1fr;
@@ -615,7 +590,6 @@ dialog::backdrop {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  position: relative;
   padding: 13px 7px;
 }
 .week-strip b {
@@ -784,6 +758,7 @@ dialog::backdrop {
   white-space: nowrap;
 }
 .overlap {
+  color: var(--warning);
   background: var(--warn-bg);
   display: inline-flex;
   align-items: center;
@@ -798,19 +773,6 @@ dialog::backdrop {
   white-space: nowrap;
 }
 /* Trends */
-.compare-field {
-  min-width: 0;
-  gap: 6px;
-  background: var(--well);
-  border-color: var(--line);
-}
-.compare-field select {
-  background-color: transparent;
-  font-weight: 610;
-  height: 34px;
-  min-width: 0;
-  text-overflow: ellipsis;
-}
 .compare-field button {
   width: 30px;
   height: 30px;
@@ -830,9 +792,6 @@ dialog::backdrop {
 }
 .chart-title span {
   font-size: 13px;
-}
-.cursor {
-  background: var(--muted);
 }
 .plot path {
   stroke-linecap: round;
@@ -873,12 +832,8 @@ dialog::backdrop {
   margin: 0;
   text-wrap: pretty;
 }
-.trend-axis,
 .axis {
   font-variant-numeric: tabular-nums;
-}
-.trend-card .plot > span {
-  color: var(--dim);
 }
 /* Event calendar and list */
 .agenda {
@@ -935,12 +890,6 @@ dialog::backdrop {
   box-shadow: 0 0 0 2px var(--pale);
 }
 /* Forms */
-.field select,
-.field input {
-  background: var(--well);
-  border-color: var(--edge-line);
-  padding-inline: 11px;
-}
 .field select:focus,
 .field input:focus {
   background-color: var(--panel);
@@ -1013,7 +962,6 @@ dialog .match {
   }
   .week-strip button {
     flex-direction: column;
-    gap: 3px;
     padding: 8px 0 12px;
   }
   .week-strip button i {
@@ -1079,9 +1027,6 @@ dialog .match {
   .compare-field {
     padding: 4px 5px 4px 11px;
     gap: 7px;
-  }
-  .compare-field select {
-    font-size: 14px;
   }
   .compare-field strong {
     min-width: 37px;

@@ -1,7 +1,7 @@
-import { today, now, isForecast, place, events, type CampusEvent, type Place } from "../data/campus";
-import type { Slot } from "../lib/planning";
+import { today, now, isForecast, place, type CampusEvent, type Place } from "../data/campus";
+import { byTime, restorePlan, type Slot } from "../lib/planning";
 export type Page = "Explore" | "Trends" | "Events" | "Saved" | "My day";
-export type Panel = "quiet" | "break" | "about" | "date" | "event" | "block" | "filters" | "photo";
+type Panel = "quiet" | "break" | "about" | "date" | "event" | "block" | "filters" | "photo";
 export function initialFilters() {
   return {
     search: "",
@@ -51,35 +51,24 @@ export function useCampus() {
   }
   function toggleSlot(slot: Slot) {
     if (plan.value.some((s) => s.id === slot.id)) plan.value = plan.value.filter((s) => s.id !== slot.id);
-    else plan.value = [...plan.value, slot].sort((a, b) => a.day - b.day || a.start - b.start);
+    else plan.value = [...plan.value, slot].sort(byTime);
   }
   function init() {
     try {
       const data = JSON.parse(localStorage.getItem("cwruded-v1") || "{}");
-      if (Array.isArray(data.saved)) saved.value = data.saved.filter((id: string) => place(id));
-      if (Array.isArray(data.plan))
-        plan.value = data.plan.filter(
-          (s: Slot) =>
-            s &&
-            place(s.location) &&
-            Number.isFinite(s.start) &&
-            Number.isFinite(s.end) &&
-            (!s.event || events.some((e) => e.id === s.id)),
-        );
-    } catch {
-      localOnly.value = true;
+      if (Array.isArray(data?.saved)) saved.value = [...new Set<string>(data.saved.filter((id: string) => place(id)))];
+      plan.value = restorePlan(data?.plan);
+    } catch (error) {
+      localOnly.value = !(error instanceof SyntaxError);
     }
-    watch(
-      [saved, plan],
-      () => {
-        try {
-          localStorage.setItem("cwruded-v1", JSON.stringify({ saved: saved.value, plan: plan.value }));
-        } catch {
-          localOnly.value = true;
-        }
-      },
-      { deep: true },
-    );
+    watch([saved, plan], () => {
+      try {
+        localStorage.setItem("cwruded-v1", JSON.stringify({ saved: saved.value, plan: plan.value }));
+        localOnly.value = false;
+      } catch {
+        localOnly.value = true;
+      }
+    });
   }
   return {
     day,

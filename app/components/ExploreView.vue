@@ -51,7 +51,7 @@
     settings: filters,
     expanded,
     panel,
-    three,
+    showPlace,
     toggleSaved,
     showEvent,
     navigate,
@@ -106,11 +106,7 @@
   function clearFilters() {
     filters.value = initialFilters();
   }
-  function selectPin(p: Place) {
-    space.value = undefined;
-    selected.value = p.id;
-    expanded.value = false;
-  }
+  const map = useTemplateRef("map");
   const n = computed(() => (props.current ? crowd(props.current, day.value, time.value) : null));
   const chart = computed(() => {
     const p = props.current;
@@ -387,7 +383,7 @@
               :title="label"
               :aria-label="label"
               :aria-pressed="time === h"
-              @click="time = h"
+              @click="map?.chooseTime(h)"
             >
               <span :style="{ height: (value ?? 3) + '%' }" />
               <i
@@ -413,7 +409,7 @@
           <button
             v-if="next && level(currentReading) !== 'Quiet'"
             class="text-btn"
-            @click="time = next"
+            @click="map?.chooseTime(next)"
           >
             Next quiet time · {{ clock(next) }} <ChevronRight :size="16" />
           </button>
@@ -453,11 +449,9 @@
     </template>
   </aside>
   <CampusMap
-    v-model:time="time"
-    v-model:day="day"
-    v-model:three="three"
+    ref="map"
     :selected="current"
     :list="list"
-    @select="selectPin"
+    @select="showPlace"
   />
 </template>

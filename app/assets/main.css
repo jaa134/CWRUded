@@ -135,8 +135,7 @@ nav button,
 .mini-event,
 .room,
 .tags,
-.chips,
-.show-details {
+.chips {
   display: flex;
   align-items: center;
 }
@@ -225,11 +224,11 @@ nav button[aria-current]:after {
 .search,
 .filter-btn {
   height: 46px;
-  background: var(--well);
   border: 1px solid var(--line);
   border-radius: 12px;
 }
 .search {
+  background: var(--well);
   flex: 1;
   gap: 10px;
   padding: 0 13px;
@@ -704,7 +703,6 @@ nav button[aria-current]:after {
   justify-content: space-between;
   font-size: 14px;
   text-align: left;
-  padding: 7px 0;
 }
 .mini-event small {
   display: block;
@@ -803,9 +801,6 @@ nav button[aria-current]:after {
     --header: 57px;
     --dock: 149px;
   }
-  .masthead {
-    padding: 0 14px;
-  }
   .brand {
     font-size: 22px;
     gap: 4px;
@@ -818,9 +813,7 @@ nav button[aria-current]:after {
   .date-button {
     font-size: 12px;
     gap: 5px;
-    padding: 8px 9px;
     border: 0;
-    background: var(--well);
   }
   .date-button svg:first-child {
     display: none;
@@ -916,6 +909,7 @@ nav button[aria-current]:after {
   }
   .show-details {
     display: flex;
+    align-items: center;
     justify-content: center;
     color: var(--blue);
     padding: 10px 0;
@@ -1238,9 +1232,6 @@ nav button[aria-current]:after {
   .demo {
     min-height: 36px;
   }
-  .header-actions {
-    gap: 7px;
-  }
   .demo svg {
     display: none;
   }
@@ -1348,14 +1339,8 @@ nav button[aria-current]:after {
 .occupancy b {
   font-weight: 650;
 }
-.room .meter {
-  width: 72px;
-}
 .room .occupancy {
   font-variant-numeric: tabular-nums;
-}
-.room {
-  gap: 12px;
 }
 .detail-section .in-session {
   background: var(--pale);
@@ -1531,8 +1516,7 @@ nav button[aria-current]:after {
 }
 .space-heading,
 .chart-heading,
-.space-copy strong,
-.space-guide {
+.space-copy strong {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -1544,10 +1528,12 @@ nav button[aria-current]:after {
 .space-heading {
   margin-bottom: 10px;
 }
+.space-heading span {
+  color: var(--dim);
+}
 .space-heading span,
 .space-guide {
   font-size: 13px;
-  color: var(--dim);
   font-weight: 600;
 }
 .space-selector .space-heading h3 {
@@ -1605,8 +1591,10 @@ nav button[aria-current]:after {
   text-align: right;
 }
 .space-guide {
-  margin-top: 9px;
   display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 9px;
   color: var(--blue);
   text-decoration: none;
   padding-block: 3px;

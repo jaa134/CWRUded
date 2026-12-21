@@ -1,5 +1,5 @@
 import { breakdowns, reading } from "../data/spaces";
-import { type Place, type CampusEvent, type Activity, events, place, crowd, hours } from "../data/campus";
+import { type Place, type CampusEvent, type Activity, days, events, place, crowd, hours } from "../data/campus";
 export type Slot = {
   id: string;
   title: string;
@@ -10,8 +10,54 @@ export type Slot = {
   event?: boolean;
   space?: string;
 };
+// A visit is the same whether it came from the planner or a suggested spot.
+export function visitId({
+  day,
+  start,
+  end,
+  location,
+  space,
+}: Pick<Slot, "day" | "start" | "end" | "location" | "space">) {
+  return ["visit", day, Math.round(start * 60), Math.round(end * 60), location, space]
+    .filter((x) => x !== undefined)
+    .join("-");
+}
+
+export function restorePlan(entries: unknown): Slot[] {
+  if (!Array.isArray(entries)) return [];
+  const slots = new Map<string, Slot>();
+  for (const entry of entries) {
+    if (!entry) continue;
+    if (entry.event) {
+      const event = events.find((e) => e.id === entry.id);
+      if (event) slots.set(event.id, { ...event, event: true });
+      continue;
+    }
+    const { day, start, end, location, space, title } = entry;
+    const p = place(location);
+    if (
+      !p ||
+      !Number.isInteger(day) ||
+      !days[day] ||
+      typeof title !== "string" ||
+      !Number.isFinite(start) ||
+      !Number.isFinite(end) ||
+      start < p.open ||
+      end > p.close ||
+      start >= end ||
+      (space !== undefined && !breakdowns[location]?.spaces.some((s) => s.name === space))
+    )
+      continue;
+    // Older builds used separate IDs for manual visits and recommendations.
+    const id = visitId(entry);
+    if (!slots.has(id)) slots.set(id, { id, day, start, end, location, space, title });
+  }
+  return [...slots.values()].sort(byTime);
+}
+
+export const byTime = (a: Slot, b: Slot) => a.day - b.day || a.start - b.start;
 export const conflict = (a: Slot, b: Slot) => a.id !== b.id && a.day === b.day && a.start < b.end && a.end > b.start;
-export function walk(a: Place, b: Place) {
+function walk(a: Place, b: Place) {
   return a === b ? 0 : Math.ceil((Math.hypot(a.x - b.x, a.y - b.y) * 1.25) / 76);
 }
 export type Preferences = {
@@ -49,7 +95,8 @@ export function matchSpot(p: Place, f: Preferences) {
     }
   }
   if (f.quiet && peak >= 40) return;
-  return { p, space, start, end, peak, before, after, minutes: f.duration - before - after };
+  const id = visitId({ day: f.day, start, end, location: p.id, space });
+  return { id, p, space, start, end, peak, before, after, minutes: f.duration - before - after };
 }
 export function possibleEvents(f: Preferences): CampusEvent[] {
   return events.filter((e) => {

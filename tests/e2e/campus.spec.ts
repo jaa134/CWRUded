@@ -91,6 +91,44 @@ test("change the demo date and return to Wednesday", async ({ page }) => {
   await expect(button(page, "Wed, Sep 16")).toBeVisible();
 });
 
+test("a suggested floor and a manual visit share one schedule entry", async ({ page, isMobile }) => {
+  await button(page, "Find a quiet spot").click();
+  await page.getByRole("combobox", { name: "Start" }).selectOption({ label: "10:00 AM" });
+  await button(page, "Plan visit to Kelvin Smith Library").click();
+  await expect(page.locator(".plan-main")).toContainText("3rd floor");
+  await page.locator(".plan-main").click();
+  if (isMobile) await button(page, "View details and activity").click();
+  await button(page, "Plan a visit").click();
+  await expect(button(page, "Remove from My day")).toBeVisible();
+  await expect(page.locator(".notice")).toHaveCount(0);
+  await page.getByRole("combobox", { name: "Floor" }).selectOption({ label: "Overall" });
+  await expect(button(page, "Add to My day")).toBeVisible();
+  await expect(page.locator(".notice")).toContainText("Overlaps");
+});
+
+test("choosing a chart time stops playback", async ({ page, isMobile }) => {
+  await page.locator('.map-pin[data-place="ksl"]').click();
+  await button(page, "Play timeline").click();
+  if (isMobile) await button(page, "View details and activity").click();
+  await page.locator(".bars button").first().click();
+  await expect(page.locator(".chart-heading")).toContainText("6:00 AM");
+  if (isMobile) await button(page, "Show map").click();
+  await expect(button(page, "Play timeline")).toBeVisible();
+  await expect(page.locator(".time-value")).toContainText("6:00 AM");
+});
+
+test("a fresh bookmark survives a malformed browser record", async ({ page }) => {
+  await page.evaluate(() => localStorage.setItem("cwruded-v1", "{broken"));
+  await page.reload();
+  await page.locator('.map-pin[data-place="ksl"]').click();
+  await button(page, "Save Kelvin Smith Library").click();
+  await expect(button(page, "Unsave Kelvin Smith Library")).toBeVisible();
+  await expect(page.locator(".storage-note")).toHaveCount(0);
+  await page.reload();
+  await button(page, "Saved").click();
+  await expect(page.locator(".place-row")).toContainText("Kelvin Smith Library");
+});
+
 test("small screens keep planning and map controls reachable", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 620 });
   for (const label of ["Find a quiet spot", "Plan a break", "2D", "3D"])

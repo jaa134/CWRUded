@@ -15,7 +15,7 @@ import {
   places,
   place,
 } from "../../app/data/campus";
-import { conflict, matchSpot, possibleEvents, type Preferences } from "../../app/lib/planning";
+import { conflict, matchSpot, possibleEvents, restorePlan, visitId, type Preferences } from "../../app/lib/planning";
 import { locations, walkingDirections } from "../../app/data/locations";
 import { photos } from "../../app/data/photos";
 import { breakdowns, rooms, reading } from "../../app/data/spaces";
@@ -88,6 +88,35 @@ test("conflict check separates adjacent plans and different days", () => {
   assert.ok(!conflict(a, a));
   assert.ok(!conflict(a, { ...b, start: a.end }));
   assert.ok(!conflict(a, { ...b, day: b.day + 1 }));
+});
+
+test("restore old visits once, retain distinct floors and ignore invalid entries", () => {
+  const visit = {
+    id: "slot-2-10-ksl-30-3rd floor",
+    day: 2,
+    start: 10,
+    end: 10.5,
+    location: "ksl",
+    title: "Read",
+    space: "3rd floor",
+  };
+  const plan = restorePlan([
+    { ...visit, start: 11, end: 12, space: "Basement" },
+    visit,
+    { ...visit, id: "visit-2-10-10.5-ksl-3rd floor" },
+    { ...visit, end: 9 },
+    { ...visit, space: "Unknown" },
+    { ...visit, day: 7 },
+    { ...visit, location: "gone" },
+    { ...visit, event: true },
+    null,
+  ]);
+  assert.deepEqual(
+    plan.map((s) => s.space),
+    ["3rd floor", "Basement"],
+  );
+  assert.equal(plan[0]!.id, visitId(visit));
+  assert.deepEqual(restorePlan(plan), plan);
 });
 
 test("floors track time, closure and the overall reading", () => {
