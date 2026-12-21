@@ -1,0 +1,22 @@
+# Dependencies, build output and caches
+node_modules/
+.nuxt/
+.output/
+.nitro/
+.cache/
+dist
+.next/
+out/
+
+# Local configuration
+.env
+.env.*
+!.env.example
+*.local
+.DS_Store
+*.log
+
+# Test output
+coverage/
+playwright-report/
+test-results/

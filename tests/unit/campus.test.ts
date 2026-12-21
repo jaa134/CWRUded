@@ -1,0 +1,112 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { activeEvents, clock, crowd, events, hours, level, places, place } from "../../app/data/campus";
+import { conflict, matchSpot, possibleEvents, type Preferences } from "../../app/lib/planning";
+import { locations, walkingDirections } from "../../app/data/locations";
+import { photos } from "../../app/data/photos";
+import { breakdowns, rooms, reading } from "../../app/data/spaces";
+const preferences: Preferences = {
+  activity: "Study",
+  extras: [0],
+  start: 12.5,
+  duration: 30,
+  from: "ksl",
+  to: "nord",
+  quiet: true,
+  day: 2,
+};
+test("chart, venues and map data cover every spot", () => {
+  const data = JSON.parse(readFileSync("public/campus.json", "utf-8"));
+  for (const p of places) {
+    if (p.building)
+      assert.ok(
+        data.buildings.some(([id]: [number]) => id === p.building),
+        p.name,
+      );
+    assert.equal(rooms(p, 2, 12.5).length, breakdowns[p.id]?.spaces.length ?? 0);
+    for (let day = 0; day < 7; day++)
+      for (const h of hours) {
+        const n = crowd(p, day, h);
+        if (h >= p.open && h < p.close) assert.ok(n !== null && n > 0 && n < 100);
+        else assert.equal(n, null);
+      }
+  }
+  assert.deepEqual([null, 39, 40, 69, 70].map(level), ["Closed", "Quiet", "Moderate", "Moderate", "Busy"]);
+  assert.equal(clock(12.5), "12:30 PM");
+  assert.equal(clock(24), "12:00 AM");
+});
+test("event windows end exclusively and fit the opening hours", () => {
+  assert.equal(new Set(events.map((e) => e.id)).size, events.length);
+  for (const e of events) {
+    const p = place(e.location);
+    assert.ok(e.start >= p.open && e.end <= p.close && e.start < e.end);
+    assert.ok(activeEvents(p, e.day, e.start).includes(e));
+    assert.ok(!activeEvents(p, e.day, e.end).includes(e));
+  }
+});
+test("check quiet threshold, whole interval, amenities and walk allowance", () => {
+  assert.ok(matchSpot(place("thwing"), preferences));
+  assert.equal(matchSpot(place("ksl"), preferences), undefined);
+  assert.equal(matchSpot(place("lagoon"), preferences), undefined);
+  assert.equal(matchSpot(place("pbl"), { ...preferences, duration: 120 }), undefined);
+  assert.equal(matchSpot(place("nord"), { ...preferences, quiet: false, duration: 15 }), undefined);
+  const meeting = matchSpot(place("thwing"), { ...preferences, quiet: false, duration: 45 })!;
+  assert.equal(meeting.minutes + meeting.before + meeting.after, 45);
+  assert.ok(meeting.before > 0 && meeting.after > 0);
+  assert.equal(possibleEvents({ ...preferences, quiet: false, duration: 45 }).length, 0);
+  assert.ok(possibleEvents({ ...preferences, quiet: false, duration: 120 }).length);
+});
+test("conflict check separates adjacent plans and different days", () => {
+  const a = events[0]!;
+  const b = { ...a, id: "other" };
+  assert.ok(conflict(a, b));
+  assert.ok(!conflict(a, a));
+  assert.ok(!conflict(a, { ...b, start: a.end }));
+  assert.ok(!conflict(a, { ...b, day: b.day + 1 }));
+});
+
+test("floors track time, closure and the overall reading", () => {
+  const ksl = place("ksl");
+  assert.deepEqual(
+    rooms(ksl, 2, 12).map((r) => r.name),
+    ["Basement", "1st floor", "2nd floor", "3rd floor"],
+  );
+  assert.equal(rooms(place("think"), 1, 10).length, 7);
+  assert.notEqual(reading(ksl, 2, 10, "3rd floor"), reading(ksl, 2, 10, "1st floor"));
+  assert.notEqual(reading(ksl, 2, 10, "3rd floor"), reading(ksl, 2, 12, "3rd floor"));
+  for (const p of places)
+    for (let d = 0; d < 7; d++)
+      for (const h of hours) {
+        const overall = crowd(p, d, h);
+        const rows = rooms(p, d, h);
+        if (!rows.length) continue;
+        if (overall === null) assert.ok(rows.every((r) => r.level === null));
+        else {
+          assert.ok(rows.every((r) => r.level !== null && r.level >= 1 && r.level <= 99));
+          assert.ok(Math.abs(rows.reduce((sum, row) => sum + row.level!, 0) / rows.length - overall) <= 0.501, p.id);
+        }
+      }
+});
+test("a quiet study floor can qualify even when the building is moderate", () => {
+  const r = matchSpot(place("ksl"), { ...preferences, duration: 30, start: 10 });
+  assert.equal(r?.space, "3rd floor");
+  assert.ok(r.peak < 40);
+  assert.equal(level(crowd(place("ksl"), 2, 10)), "Moderate");
+});
+
+test("each place has directions and a credited photo or a campus address card", () => {
+  assert.deepEqual(Object.keys(locations).sort(), places.map((p) => p.id).sort());
+  for (const p of places) {
+    const location = locations[p.id]!;
+    assert.ok(location.address);
+    assert.ok(new URL(walkingDirections(p.id)).searchParams.get("destination")?.startsWith(location.address));
+    const photo = photos[p.id];
+    if (photo) {
+      assert.match(photo.source, /^https:\/\//);
+      assert.ok(photo.credit && photo.link);
+    } else {
+      assert.ok(location.code && location.hint && location.marker);
+    }
+  }
+});

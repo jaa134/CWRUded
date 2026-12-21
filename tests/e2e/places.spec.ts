@@ -1,0 +1,126 @@
+import { expect, test, type Page } from "@playwright/test";
+import { places, place } from "../../app/data/campus";
+import { photos } from "../../app/data/photos";
+import { projection } from "../../app/lib/scene";
+
+const click = (page: Page, name: string) => page.getByRole("button", { name, exact: true }).click();
+
+test("a selected floor has its own chart and survives planning a visit", async ({ page, isMobile }) => {
+  await page.goto("/");
+  await page.locator('.map-pin[data-place="ksl"]').click();
+  if (isMobile) await click(page, "View details and activity");
+  const rooms = page.locator(".room");
+  await expect(rooms.locator("strong")).toHaveText(["Overall", "Basement", "1st floor", "2nd floor", "3rd floor"]);
+  await page.locator(".bars button").nth(8).click();
+  await expect(rooms.first()).toContainText("43%");
+  await rooms.last().click();
+  await expect(page.locator(".chart-heading")).toContainText("3rd floor");
+  await expect(page.locator(".chart-heading")).toContainText("26%");
+  await click(page, "View photo of Kelvin Smith Library");
+  const image = page.locator(".full-photo");
+  await expect(image).toHaveAttribute("src", "/spots/ksl.webp");
+  await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(650);
+  await click(page, "Close");
+  await click(page, "Plan a visit");
+  await expect(page.getByRole("combobox", { name: "Floor", exact: true })).toHaveValue("3rd floor");
+  await click(page, "Add to My day");
+  await page.reload();
+  await click(page, "My day");
+  await expect(page.locator(".plan-row")).toContainText("Kelvin Smith Library · 3rd floor");
+  await page.locator(".plan-main").click();
+  if (isMobile) await click(page, "View details and activity");
+  await expect(rooms.last()).toHaveAttribute("aria-pressed", "true");
+  await click(page, "Back to places");
+  await page.getByRole("searchbox").fill("thinkbox");
+  await page.locator(".place-main").click();
+  if (isMobile) await click(page, "View details and activity");
+  await expect(rooms).toHaveCount(8);
+  await expect(rooms.first()).toHaveAttribute("aria-pressed", "true");
+  await expect(rooms.last()).toContainText("Startup incubator");
+});
+
+test("the expanded campus directory, icons and sharing metadata ship in the static build", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(".place-row")).toHaveCount(places.length);
+  const manifest = await page.locator('link[rel="manifest"]').getAttribute("href");
+  const app = await (await page.request.get(manifest!)).json();
+  expect(app.short_name).toBe("CWRUded");
+  expect(app.display).toBe("standalone");
+  const icons = await page
+    .locator('link[rel="icon"], link[rel="apple-touch-icon"], link[rel="mask-icon"]')
+    .evaluateAll((nodes) => nodes.map((el) => el.getAttribute("href")!));
+  expect(icons).toContain("/apple-touch-icon.png");
+  expect(icons).toContain("/favicon.ico");
+  for (const src of [...icons, ...app.icons.map((icon: { src: string }) => icon.src)])
+    expect((await page.request.get(src)).ok()).toBe(true);
+  expect(await page.locator('meta[property="og:image"]').getAttribute("content")).toMatch(
+    /^https:\/\/.+social-preview.png$/,
+  );
+  await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute("content", "summary_large_image");
+  const failed = await page.evaluate(
+    async (items) => {
+      const failures: string[] = [];
+      for (const { id, hasPhoto } of items)
+        for (const folder of hasPhoto ? ["/spots/", "/spots/thumbs/"] : ["/spots/thumbs/"]) {
+          const im = new Image();
+          im.src = folder + id + ".webp";
+          try {
+            await im.decode();
+          } catch {
+            failures.push(im.src);
+          }
+        }
+      return failures;
+    },
+    places.map((p) => ({ id: p.id, hasPhoto: !!photos[p.id] })),
+  );
+  expect(failed).toEqual([]);
+  expect(
+    await page.evaluate(async () => {
+      const share = new Image();
+      share.src = "/social-preview.png";
+      await share.decode();
+      return [share.naturalWidth, share.naturalHeight];
+    }),
+  ).toEqual([1200, 630]);
+});
+
+test("find a building by its class code or address and get walking directions", async ({ page, isMobile }) => {
+  await page.goto("/");
+  await expect(page.locator(".place-row")).toHaveCount(places.length);
+  const search = page.getByRole("searchbox");
+  await search.fill("SMTH");
+  await expect(page.locator(".place-main")).toContainText("A.W. Smith Building");
+  await search.fill("2104 Adelbert");
+  await page.locator(".place-main").click();
+  if (isMobile) await click(page, "View details and activity");
+  await click(page, "Find Bingham Building");
+  await expect(page.locator(".address-card")).toContainText("BING");
+  await expect(page.locator(".address-card")).toContainText("2104 Adelbert Road");
+  await expect(page.getByRole("link", { name: "CWRU map" })).toHaveAttribute(
+    "href",
+    "https://map.case.edu/?id=2244#!m/1046175",
+  );
+  const url = new URL(
+    (await page.getByRole("link", { name: "Walking directions", exact: true }).getAttribute("href"))!,
+  );
+  expect(url.searchParams.get("destination")).toBe("2104 Adelbert Road, Cleveland, OH 44106");
+  expect(url.searchParams.get("travelmode")).toBe("walking");
+  await expect(page.locator(".full-photo")).toHaveCount(0);
+});
+
+test("tap a colored building when its label is hidden", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await expect(page.locator('.map-pin[data-place="ksl"]')).toBeVisible();
+  const target = place("severance");
+  const map = page.locator(".campus-map canvas");
+  const { width, height } = (await map.boundingBox())!;
+  const data = await (await page.request.get("/campus.json")).json();
+  const roof = data.buildings.find(([id]: [number]) => id === target.building)[1];
+  const camera = { width, height, x: -20, y: 50, angle: -0.48, tilt: 0.89, scale: width / 590 };
+  const point = projection(camera).project(target.x, target.y, roof * 1.32);
+  await expect(page.locator('.map-pin[data-place="severance"]')).toHaveCount(0);
+  await map.click({ position: point });
+  await expect(page.locator(".detail-name")).toContainText(target.name);
+});

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="74" height="22" viewBox="0 0 74 22" role="img" aria-label="Nuxt 4">
+  <title>Nuxt 4</title>
+  <rect width="74" height="22" rx="4" fill="#27223e"/>
+  <path d="M5 15.5 11 5l6 10.5H5Zm8-3.5 3-5 5 8.5h-4" fill="none" stroke="#00dc82" stroke-width="1.8" stroke-linejoin="round"/>
+  <text x="26" y="15" fill="#faf9ff" font-family="Verdana, Arial, sans-serif" font-size="11" font-weight="bold">Nuxt 4</text>
+</svg>

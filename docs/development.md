@@ -1,0 +1,61 @@
+# Developing CWRUded
+
+[Back to the README](../README.md) · [Campus sources](campus.md) · [Image credits](../public/photo-credits.txt)
+
+Use Node.js 24 and npm. Run `npm ci` from the project root, then `npm run dev`. The app opens on a fixed Wednesday in Cleveland so a scenario can be reproduced on any day or device.
+
+## Where to make a change
+
+| Change                                                   | Start here                                                                                                                    |
+| -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Places, amenities, hours, daily profiles and events      | [campus.ts](../app/data/campus.ts)                                                                                            |
+| Floor names, study areas and estimated demand            | [spaces.ts](../app/data/spaces.ts) and [SpaceSelector.vue](../app/components/SpaceSelector.vue)                               |
+| Building codes, addresses, walking directions and photos | [locations.ts](../app/data/locations.ts) and [photos.ts](../app/data/photos.ts)                                               |
+| 2D and 3D rendering, markers and label placement         | [scene.ts](../app/lib/scene.ts), [CampusMap.vue](../app/components/CampusMap.vue) and [mapLayout.ts](../app/lib/mapLayout.ts) |
+| Quiet spots, break planning and schedule conflicts       | [planning.ts](../app/lib/planning.ts)                                                                                         |
+| Navigation, bookmarks and visits                         | [useCampus.ts](../app/composables/useCampus.ts)                                                                               |
+| Appearance and shared styles                             | [useAppearance.ts](../app/composables/useAppearance.ts) and [colors.css](../app/assets/colors.css)                            |
+| Home screen icons, page metadata and sharing             | [site.webmanifest](../public/site.webmanifest) and [nuxt.config.ts](../nuxt.config.ts)                                        |
+
+## Add a place
+
+1. Copy a similar entry in `places`. Give it a stable, unique `id`, a short map label and common search aliases. Set `extras` using the indices in `amenities`. Saved visits refer to the place by ID.
+2. Set `x` and `y` in metres east and south of the origin in [attribution.txt](../public/attribution.txt). Use the matching footprint ID from [campus.json](../public/campus.json) for `building`. Use zero for a point without a footprint.
+3. Add hours and a 12-value profile. The times in `knots` run from 6 AM to midnight. The app interpolates between values, applies the weekday factor and adds any active events. The closing time is exclusive.
+4. Add the address, any student information system code and the numeric CWRU map marker to `locations`. Open the marker link and verify the building. Check that the destination matches the place students would walk to.
+5. Add a WebP thumbnail in `public/spots/thumbs/<id>.webp`. For a photo, also add `public/spots/<id>.webp`, an entry in `photos` and a source and license in the credits. Check the crop at 74 × 66 pixels. Favor entrances and readable signs. If no suitable photo is available, use a building code thumbnail and add a landmark hint.
+6. Search for the new place on a phone, switch maps and check the timeline at opening and closing. Update the counts and screenshots in the README when coverage changes.
+
+## Model a floor or an event
+
+A breakdown groups spaces by floor or area. Each `zone` has a name, a short description and three relative demand offsets for 8 AM, noon and 8 PM. The optional fourth argument lets the quiet study finder consider that space.
+
+```ts
+zone("3rd floor", "Quiet study & carrels", [-14, -21, -10], true);
+```
+
+The space readings are adjusted together so their mean tracks the overall percentage. The **Overall** row is generated automatically. Selecting a floor changes the chart and the visit editor. The campus map keeps the overall reading.
+
+The event schedule uses Monday as day 0 and decimal hours in Cleveland time. The fields are day, start, end, place ID, title, room, description and occupancy increase in percentage points. Start a room label with the exact floor or area name to associate its increase with that space. Use a unique combination of day, place and start time for each event.
+
+The quiet finder samples each minute of a proposed stay. Break planning estimates both walks from straight-line distance with a detour allowance and leaves at least ten minutes at the destination. These estimates are local calculations. Opening walking directions is a separate action.
+
+## Run checks
+
+Install the two test browsers once with `npx playwright install chromium webkit`.
+
+| Command                            | Scope                                                                            |
+| ---------------------------------- | -------------------------------------------------------------------------------- |
+| `npm test`                         | Data consistency, crowd calculations, planning, map layout and directory entries |
+| `npm run format`                   | Apply Prettier to the source and documentation                                   |
+| `npm run check`                    | Lint, formatting check, TypeScript, unit tests, static build and Playwright      |
+| `npm run build && npm run preview` | Generate the site and serve it at [127.0.0.1:4398](http://127.0.0.1:4398)        |
+| `npm run test:e2e`                 | Run Chromium and mobile WebKit against an existing build on port 4399            |
+
+The browser stores saved places and visits in `cwruded-v1` and the theme override in `cwruded-appearance`. Use a fresh browser profile to test first use. The site keeps operating in memory if browser storage is unavailable.
+
+## Publish a static build
+
+Set `NUXT_PUBLIC_SITE_URL` to the site's absolute HTTPS origin before building. Without that value, the page omits its canonical URL and social cards use the repository's copy of [social-preview.png](../public/social-preview.png). A GitHub Actions build can read the same value from a repository variable.
+
+Publish the contents of `.output/public` at the root of the host. The asset paths start at `/`. Keep the credits and licenses alongside the generated site. The [workflow](../.github/workflows/ci.yml) checks pull requests and pushes to `main`. A successful push saves a downloadable static site for seven days. Hosting is separate.

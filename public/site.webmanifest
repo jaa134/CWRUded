@@ -1,0 +1,18 @@
+{
+  "id": "/",
+  "name": "CWRUded · Explore campus",
+  "short_name": "CWRUded",
+  "description": "Find a quiet floor, explore campus crowds and plan a day at Case Western Reserve University with simulated data.",
+  "lang": "en-US",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#3159e9",
+  "categories": ["education", "navigation", "productivity"],
+  "icons": [
+    {"src":"/icon-192.png","type":"image/png","sizes":"192x192","purpose":"any"},
+    {"src":"/icon-512.png","type":"image/png","sizes":"512x512","purpose":"any"},
+    {"src":"/icon-maskable-512.png","type":"image/png","sizes":"512x512","purpose":"maskable"}
+  ]
+}

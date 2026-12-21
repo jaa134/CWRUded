@@ -1,0 +1,41 @@
+{
+  "name": "cwruded",
+  "description": "An interactive demo of crowd levels and events at Case Western Reserve University.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt generate",
+    "generate": "nuxt generate",
+    "preview": "serve .output/public --listen tcp://127.0.0.1:4398 --no-clipboard",
+    "postinstall": "nuxt prepare",
+    "typecheck": "nuxt typecheck",
+    "test": "tsx --test tests/unit/*.test.ts",
+    "test:e2e": "playwright test",
+    "lint": "eslint . --max-warnings=0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run lint && npm run format:check && npm run typecheck && npm test && npm run build && npm run test:e2e"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource-variable/outfit": "^5.3.1",
+    "@lucide/vue": "^1.94.0",
+    "nuxt": "^4.4.5",
+    "vue": "^3.5.48",
+    "vue-router": "^5.7.6"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@nuxt/eslint-config": "1.17.0",
+    "@playwright/test": "1.66.1",
+    "@types/node": "^26.6.12",
+    "eslint": "10.17.0",
+    "eslint-config-prettier": "10.2.0",
+    "prettier": "3.10.3",
+    "serve": "^14.2.8",
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3",
+    "vue-tsc": "^3.4.3"
+  }
+}

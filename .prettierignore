@@ -1,0 +1,15 @@
+# Dependencies and generated files
+node_modules/
+.nuxt/
+.output/
+.nitro/
+dist
+coverage/
+package-lock.json
+
+# Static artwork and third-party notices
+public/
+
+# Playwright local output
+playwright-report/
+test-results/

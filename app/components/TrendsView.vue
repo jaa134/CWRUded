@@ -1,0 +1,181 @@
+<script setup lang="ts">
+  import { ChevronRight, Plus, X, Bookmark, Clock3 } from "@lucide/vue";
+  import { places, place, crowd, clock, capacity, level, hours, dayLabel, activeEvents } from "../data/campus";
+  import { quieter } from "../lib/planning";
+  const { time, day, compared, saved, showPlace } = useCampus();
+  const colors = ["var(--plot-1)", "var(--plot-2)", "var(--plot-3)"];
+  const data = computed(() =>
+    compared.value.map((id, i) => {
+      const p = place(id);
+      const n = crowd(p, day.value, time.value);
+      const samples = hours.map((h) => crowd(p, day.value, h));
+      const path = samples
+        .map((value, index) =>
+          value === null ? "" : (samples[index - 1] == null ? "M" : "L") + index * 20 + "," + (100 - value) * 2,
+        )
+        .join(" ");
+      return {
+        p,
+        n,
+        path,
+        color: colors[i],
+        next: quieter(p, day.value, time.value),
+        event: activeEvents(p, day.value, time.value)[0],
+      };
+    }),
+  );
+  function change(index: number, e: Event) {
+    compared.value[index] = (e.target as HTMLSelectElement).value;
+  }
+  function add() {
+    const p = places.find((p) => !compared.value.includes(p.id));
+    if (p) compared.value.push(p.id);
+  }
+  const common = computed(() =>
+    hours.find((h) => h >= time.value && data.value.every((r) => (crowd(r.p, day.value, h) ?? 100) < 40)),
+  );
+  function scrub(e: PointerEvent) {
+    const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
+    time.value = 6 + Math.max(0, Math.min(35, Math.round(((e.clientX - rect.left) / rect.width) * 35))) / 2;
+  }
+</script>
+<template>
+  <div class="page-wrap">
+    <div class="page-title">
+      <div>
+        <h1>Crowd trends</h1>
+        <p>Compare up to three places across the day.</p>
+      </div>
+      <button
+        v-if="saved.length"
+        class="secondary"
+        @click="compared = saved.slice(0, 3)"
+      >
+        <Bookmark :size="17" />Use saved places
+      </button>
+    </div>
+    <WeekStrip />
+    <section class="card trend-card">
+      <div class="compare-fields">
+        <div
+          v-for="(item, i) in data"
+          :key="item.p.id"
+          class="compare-field"
+        >
+          <i :style="{ background: item.color }" /><select
+            :value="item.p.id"
+            :aria-label="'Place ' + (i + 1)"
+            @change="change(i, $event)"
+          >
+            <option
+              v-for="p in places"
+              :key="p.id"
+              :value="p.id"
+              :disabled="p !== item.p && compared.includes(p.id)"
+            >
+              {{ p.short }}
+            </option>
+          </select>
+          <strong>{{ capacity(item.n) }}</strong>
+          <button
+            v-if="data.length > 1"
+            :aria-label="'Remove ' + item.p.name"
+            @click="compared.splice(i, 1)"
+          >
+            <X :size="16" />
+          </button>
+        </div>
+        <button
+          v-if="data.length < 3"
+          class="text-btn"
+          @click="add"
+        >
+          <Plus :size="17" />Add place
+        </button>
+      </div>
+      <div class="chart-title">
+        <h3>{{ clock(time) }}</h3>
+        <span>Occupancy · {{ dayLabel(day) }}</span>
+      </div>
+      <div
+        class="plot"
+        @pointerdown="scrub"
+        @pointermove="$event.buttons === 1 && scrub($event)"
+      >
+        <span
+          v-for="n in [100, 75, 50, 25, 0]"
+          :key="n"
+          :style="{ top: 100 - n + '%' }"
+          >{{ n }}%</span
+        >
+        <svg
+          viewBox="0 0 700 200"
+          preserveAspectRatio="none"
+          role="img"
+          aria-label="Simulated occupancy by half hour"
+        >
+          <path
+            v-for="r in data"
+            :key="r.p.id"
+            :d="r.path"
+            :stroke="r.color"
+            stroke-width="3"
+            fill="none"
+            stroke-linejoin="round"
+            vector-effect="non-scaling-stroke"
+          />
+        </svg>
+        <div
+          class="cursor"
+          :style="{ left: ((time - 6) / 17.5) * 100 + '%' }"
+        >
+          <template
+            v-for="r in data"
+            :key="r.p.id"
+            ><i
+              v-if="r.n !== null"
+              :style="{ background: r.color, top: 100 - r.n + '%' }"
+          /></template>
+        </div>
+      </div>
+      <div class="axis trend-axis"><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>11:30 PM</span></div>
+      <input
+        v-model.number="time"
+        type="range"
+        min="6"
+        max="23.5"
+        step=".5"
+        class="compare-range"
+        :style="{ '--progress': ((time - 6) / 17.5) * 100 + '%' }"
+        aria-label="Compare at time"
+        :aria-valuetext="clock(time)"
+      />
+      <p class="quiet-forecast">
+        <Clock3 :size="16" />
+        {{ common ? "Quiet at all selected places at " + clock(common) + "." : "No shared quiet time left today." }}
+      </p>
+    </section>
+    <div class="compare-cards">
+      <button
+        v-for="r in data"
+        :key="r.p.id"
+        class="card summary"
+        @click="showPlace(r.p)"
+      >
+        <strong
+          ><img
+            :src="'/spots/thumbs/' + r.p.id + '.webp'"
+            alt=""
+            :style="{ '--series': r.color }" />{{ r.p.short }}<ChevronRight :size="17"
+        /></strong>
+        <span
+          :class="level(r.n)"
+          class="occupancy"
+          ><i class="dot" />{{ capacity(r.n) }} {{ r.n === null ? "" : level(r.n) }}</span
+        >
+        <small v-if="r.event">{{ r.event.title }} ends at {{ clock(r.event.end) }}.</small>
+        <small v-else>{{ r.next ? "Next quiet time · " + clock(r.next) : "No later quiet time today" }}</small>
+      </button>
+    </div>
+  </div>
+</template>
