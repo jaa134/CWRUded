@@ -59,7 +59,7 @@ fi
 # A root commit bootstraps production. Subsequent releases are fast-forwards.
 args=("$tree")
 if [[ -n $previous ]]; then args+=(-p "$previous"); fi
-commit=$(git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+commit=$(git -c user.name='jaa134' -c user.email='dev@jacob-alspaw.com' \
   commit-tree "${args[@]}" -m "Publish CWRUded ${source_commit:0:7}" -m "Source: $source_commit")
 git push origin "$commit:refs/heads/production"
 echo "Published $commit to production."
