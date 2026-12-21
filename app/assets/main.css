@@ -51,11 +51,66 @@ button:disabled {
 button,
 a,
 input,
-select {
-  outline-offset: 3px;
+select,
+.search,
+.sort {
+  scroll-margin-block: 7px;
+  outline-offset: 2px;
 }
-:focus-visible {
-  outline: 3px solid var(--focus);
+:focus-visible,
+.sort:focus-within,
+.search:has(input:focus-visible) {
+  outline: 2px solid var(--focus);
+}
+.brand,
+.demo,
+.spaces-link,
+.detail-name,
+.text-btn,
+.location-link,
+.match-name,
+.sort,
+.plan-main,
+.timeline button {
+  border-radius: 6px;
+}
+:is(.row-scroll, .detail-scroll, .content, .drawer, dialog, .grab):focus-visible {
+  outline-offset: -3px;
+}
+/* Full-height tabs and rows need room above and below the ring.
+   Draw inside the vertical bounds without shrinking their hit areas. */
+nav button:focus-visible,
+.row-scroll .place-main:focus-visible,
+.event-row:focus-visible {
+  outline: none;
+}
+nav button:focus-visible::before,
+.row-scroll .place-main:focus-visible::before,
+.event-row:focus-visible::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: 4px -7px;
+  border: 2px solid var(--focus);
+  border-radius: 12px;
+}
+nav button:focus-visible::before {
+  inset: 9px -5px;
+}
+@media (max-width: 960px) {
+  nav button:focus-visible::before {
+    inset: 5px 3px;
+  }
+}
+@media (max-height: 480px) {
+  nav button:focus-visible::before {
+    inset: 4px 1px;
+    border-radius: 9px;
+  }
+  .masthead .mode-switch.icon-btn {
+    width: 34px;
+    height: 34px;
+  }
 }
 svg {
   flex-shrink: 0;
@@ -247,9 +302,6 @@ nav button[aria-current]:after {
 .search input::placeholder {
   color: var(--dim);
 }
-.search:focus-within {
-  box-shadow: 0 0 0 2px #355fff80;
-}
 .filter-btn {
   width: 46px;
   background: var(--panel);
@@ -389,9 +441,6 @@ nav button[aria-current]:after {
   width: 100%;
   opacity: 0;
 }
-.sort:focus-within {
-  outline: 2px solid var(--blue);
-}
 .row-scroll,
 .detail-scroll {
   overflow: auto;
@@ -422,6 +471,9 @@ nav button[aria-current]:after {
 }
 .row-scroll .place-row {
   container-type: inline-size;
+}
+.row-scroll .place-main {
+  position: relative;
 }
 @container (width < 336px) {
   .place-main .meter {
@@ -643,6 +695,10 @@ nav button[aria-current]:after {
   align-items: end;
   padding: 0 1px;
 }
+.bars button:focus-visible {
+  outline-offset: 0;
+  z-index: 1;
+}
 .bars span {
   width: 100%;
   background: var(--color);
@@ -858,6 +914,7 @@ nav button[aria-current]:after {
   }
   .grab {
     display: flex;
+    border-radius: 18px;
     justify-content: center;
     align-items: center;
     height: 23px;
@@ -922,6 +979,9 @@ nav button[aria-current]:after {
   .drawer:not(.expanded) .detail-scroll {
     overflow: hidden;
     padding-bottom: 0;
+  }
+  .show-details:focus-visible {
+    outline-offset: -3px;
   }
   .expanded .show-details svg {
     transform: rotate(180deg);
@@ -1388,9 +1448,6 @@ nav button[aria-current]:after {
 .play:active {
   transform: scale(0.98);
 }
-.place-row:focus-within {
-  border-radius: 8px;
-}
 @media (max-width: 360px) {
   .place-main {
     gap: 10px;
@@ -1677,7 +1734,9 @@ nav button[aria-current]:after {
   }
   .drawer.expanded .show-details {
     background: transparent;
-    padding-block: 9px 0;
+    margin-top: 5px;
+    padding-block: 4px 0;
+    outline-offset: 2px;
   }
   .drawer:not(.expanded) .show-details svg {
     transform: rotate(180deg);

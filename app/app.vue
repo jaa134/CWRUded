@@ -31,6 +31,13 @@
       else if (expanded.value) expanded.value = false;
     }
   }
+  // Firefox can leave a tabbed-to row partly outside its scroll pane.
+  function revealFocus({ target }: FocusEvent) {
+    if (!(target instanceof HTMLElement) || !target.matches(":focus-visible")) return;
+    if (!target.closest(".drawer, .content, dialog")) return;
+    const control = target.closest(".search, .sort") ?? target;
+    control.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }
   onMounted(() => {
     init();
     const shortcut = new URLSearchParams(window.location.search).get("view");
@@ -42,7 +49,10 @@
   onBeforeUnmount(() => window.removeEventListener("keydown", keydown));
 </script>
 <template>
-  <div class="app-frame">
+  <div
+    class="app-frame"
+    @focusin="revealFocus"
+  >
     <header class="masthead">
       <button
         class="brand"

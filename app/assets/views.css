@@ -349,6 +349,11 @@ dialog::backdrop {
   background: var(--surface);
   margin-right: 0;
 }
+/* Leave room for the sticky header only when scrolling the content below it. */
+.match-list,
+dialog :is(button, a, select, input):not(.modal-head *) {
+  scroll-margin-top: 76px;
+}
 .modal-body h3 {
   margin: 1px 0 9px;
   font-size: 16px;
@@ -1188,9 +1193,6 @@ dialog .match {
   background: var(--pale);
   color: var(--blue);
   border-radius: 10px;
-}
-.match-list {
-  scroll-margin-top: 74px;
 }
 .compact-copy {
   display: none;
