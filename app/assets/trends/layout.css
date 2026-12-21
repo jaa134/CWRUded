@@ -1,0 +1,137 @@
+.trend-week {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+}
+
+.trend-week .secondary {
+  color: var(--blue);
+}
+
+.trend-card {
+  padding: 23px 28px;
+}
+
+@media (min-width: 761px) and (max-width: 940px) {
+  .trend-card {
+    padding: 18px;
+  }
+}
+
+@media (--phone) {
+  .trend-card.card {
+    padding: 12px;
+  }
+}
+
+@media (--landscape-tabs) {
+  /* Keep the graph alongside the selectors when height is scarce. */
+  .trends-page .trend-card {
+    display: grid;
+    grid-template-columns: minmax(205px, 32%) minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto;
+    align-items: center;
+    column-gap: 18px;
+    padding: 12px;
+  }
+}
+
+@media (--short-split) {
+  .trends-page {
+    grid-template-columns: minmax(170px, 32%) minmax(0, 1fr);
+  }
+
+  .trends-page .week-strip button {
+    flex-direction: column;
+    gap: 0;
+    line-height: 1.12;
+    padding-block: 5px;
+  }
+
+  .trends-page .trend-card,
+  .trends-page .compare-cards {
+    grid-column: 1/-1;
+  }
+
+  .trends-page .page-title h1 {
+    font-size: 18px;
+  }
+
+  .trends-page .page-title button {
+    padding: 6px;
+  }
+
+  .trends-page .page-title button span {
+    display: none;
+  }
+
+  .trends-page .page-title {
+    justify-content: flex-start;
+  }
+}
+
+@media (--short-stacked) {
+  .trends-page {
+    gap: 10px;
+  }
+
+  .trends-page .page-title p {
+    display: none;
+  }
+
+  .trends-page .trend-card {
+    padding: 9px 11px;
+  }
+}
+
+@media (--short-split) and (max-width: 564px) {
+  .trends-page .trend-card {
+    grid-template-columns: 177px minmax(0, 1fr);
+    column-gap: 9px;
+  }
+}
+
+@media (--compact-stacked) {
+  .trends-page .week-strip button {
+    padding-block: 3px;
+  }
+
+  .trends-page .week-strip {
+    padding: 2px;
+  }
+
+  .trends-page {
+    gap: 6px;
+  }
+}
+
+@media (--shallow-stacked) {
+  .trends-page .page-title button {
+    min-height: 34px;
+  }
+}
+
+@media (max-width: 760px), (max-height: 540px) {
+  .trend-week {
+    gap: 6px;
+  }
+
+  .trend-week .secondary {
+    width: 38px;
+    min-height: 40px;
+    padding: 0;
+  }
+
+  .trend-week .secondary span {
+    display: none;
+  }
+
+  .trend-week .week-strip {
+    gap: 2px;
+  }
+
+  .trend-week .week-strip button {
+    padding-inline: 0;
+  }
+}

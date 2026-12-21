@@ -162,9 +162,12 @@
   font-size: 12px;
   font-weight: 640;
   border-radius: 8px;
+  white-space: nowrap;
+}
+
+.duration {
   background: var(--well);
   color: var(--dim);
-  white-space: nowrap;
 }
 
 .overlap {
@@ -182,4 +185,99 @@
 .event-time {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
+
+@media (--phone) {
+  .card.saved-list {
+    gap: 10px;
+  }
+
+  .saved-list .place-row {
+    padding: 0 13px;
+  }
+
+  .saved-list .place-main {
+    padding-block: 15px;
+    gap: 12px;
+  }
+
+  .saved-list .place-main img {
+    width: 68px;
+    height: 68px;
+  }
+
+  .saved-list .place-row .save-button {
+    right: 5px;
+    top: 9px;
+  }
+
+  .empty.card {
+    padding: 31px 18px;
+  }
+
+  .empty.card p {
+    font-size: 14px;
+  }
+
+  .empty.card .campus-art {
+    max-width: 270px;
+  }
+
+  .plan-row {
+    gap: 3px;
+  }
+
+  .plan-main {
+    gap: 10px;
+  }
+
+  .plan-image,
+  .duration,
+  .plan-main > .lucide-chevron-right,
+  .event-status {
+    display: none;
+  }
+
+  .plan-row .icon-btn {
+    width: 34px;
+  }
+
+  .plan-row .event-name small svg {
+    display: none;
+  }
+
+  .plan-row .event-time {
+    min-width: 65px;
+  }
+
+  .schedule.card {
+    padding-inline: 14px;
+  }
+}
+
+@media (max-width: 390px) {
+  .saved-list .place-main img {
+    width: 56px;
+    height: 57px;
+  }
+
+  .card.schedule {
+    padding-inline: 10px;
+  }
+
+  .plan-main {
+    gap: 7px;
+  }
+}
+
+@media (--small-phone) {
+  .saved-list .row-type svg {
+    display: none;
+  }
+}
+
+@media (max-width: 450px) {
+  .saved-page .storage-hint {
+    display: none;
+  }
 }

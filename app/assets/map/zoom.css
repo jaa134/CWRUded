@@ -1,0 +1,150 @@
+.map-tools {
+  right: var(--edge);
+  top: 48%;
+  transform: translateY(-50%);
+  flex-direction: column;
+  gap: 11px;
+}
+
+.map-tools button {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+}
+
+.map-tools button + button {
+  border-top: 1px solid var(--line);
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+.map-tools button:hover {
+  background: var(--well);
+}
+
+.north span {
+  display: grid;
+  place-items: center;
+  height: 36px;
+}
+
+.north b {
+  font-size: 11px;
+  line-height: 1;
+}
+
+.north svg {
+  stroke: #ee5658;
+  stroke-width: 3;
+}
+
+@container (width < 620px) {
+  .map-tools {
+    gap: 7px;
+    top: 45%;
+  }
+
+  .map-tools button {
+    height: 36px;
+    width: 36px;
+  }
+
+  .map-tools .north span {
+    height: 30px;
+  }
+}
+
+@media (--phone) and (max-height: 735px) {
+  .map-tools .north {
+    display: none;
+  }
+
+  .map-tools {
+    top: 44%;
+  }
+}
+
+@media (max-height: 585px) {
+  .rotate-tools,
+  .map-tools .north {
+    display: none;
+  }
+}
+
+@container (max-height: 320px) {
+  /* Measure the actual map pane, including split views and short screens. */
+  .campus-map .map-tools {
+    top: 62px;
+    transform: none;
+    flex-direction: row;
+    gap: 6px;
+  }
+
+  .map-tools > div:not(.rotate-tools) {
+    display: flex;
+  }
+
+  .map-tools button + button {
+    border-top: 0;
+    border-left: 1px solid var(--line);
+    border-radius: 0 10px 10px 0;
+  }
+
+  .map-tools .north,
+  .map-tools .rotate-tools {
+    display: none;
+  }
+}
+
+@container (max-width: 285px) {
+  .campus-map .map-tools {
+    top: 84px;
+    flex-direction: column;
+  }
+
+  .map-tools > div:not(.rotate-tools) {
+    display: block;
+  }
+
+  .map-tools button + button {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    border-radius: 0 0 10px 10px;
+  }
+}
+
+@media (--short-split) {
+  .campus-map .map-tools button {
+    height: 30px;
+    width: 33px;
+  }
+}
+
+@container (min-width: 310px) and (max-height: 238px) {
+  .campus-map .map-tools {
+    top: 6px;
+  }
+}
+
+@container (238px < height <= 320px) {
+  .walking .map-tools {
+    top: var(--edge);
+    flex-direction: row;
+  }
+
+  .walking .map-tools > div:not(.rotate-tools) {
+    display: flex;
+  }
+}
+
+@container (max-height: 320px) and (max-width: 250px) {
+  .walking .map-tools {
+    flex-direction: column;
+  }
+
+  .walking .map-tools > div:not(.rotate-tools) {
+    display: block;
+  }
+}

@@ -1,38 +1,3 @@
-.trend-card {
-  padding: 23px 28px;
-}
-
-.compare-fields,
-.compare-cards {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.compare-field {
-  min-width: 0;
-  gap: 6px;
-  background: var(--well);
-  border: 1px solid var(--line);
-  padding: 5px 8px 5px 13px;
-  border-radius: 12px;
-}
-
-.compare-field select {
-  border: 0;
-  min-width: 0;
-  flex: 1;
-  background: transparent;
-  font-weight: 610;
-  font-size: 14px;
-  height: 34px;
-  text-overflow: ellipsis;
-}
-
-.compare-field button {
-  color: var(--dim);
-}
-
 .compare-field i,
 .cursor i {
   display: inline-block;
@@ -90,7 +55,6 @@
 
 .trend-axis {
   padding-left: 30px;
-  margin-top: 12px;
 }
 
 .trend-card input.compare-range {
@@ -105,31 +69,7 @@
   color: var(--dim);
 }
 
-.summary {
-  text-align: left;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 18px;
-  min-width: 0;
-}
-
-.summary strong {
-  width: 100%;
-  gap: 7px;
-}
-
-.summary svg {
-  margin-left: auto;
-}
-
-@media (max-width: 760px) {
-  .compare-fields,
-  .compare-cards {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 7px;
-  }
-
+@media (--phone) {
   .chart-title {
     margin: 16px 0 20px;
   }
@@ -142,23 +82,6 @@
     text-indent: -35px;
     font-size: 11px;
   }
-}
-
-/* Trends */
-.compare-field button {
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
-  flex: none;
-}
-
-.compare-field button:hover {
-  background: var(--panel);
-}
-
-.compare-field strong {
-  font-size: 13px;
-  font-variant-numeric: tabular-nums;
 }
 
 .chart-title h3 {
@@ -189,27 +112,102 @@
   color: var(--blue);
 }
 
-.summary img {
-  width: 36px;
-  height: 36px;
-  object-fit: cover;
-  filter: var(--art);
-  border-radius: 10px;
-  box-shadow:
-    0 0 0 2px var(--panel),
-    0 0 0 4px var(--series);
-  margin: 3px 6px 3px 3px;
+@media (--phone) {
+  .trend-card .quiet-forecast {
+    padding: 8px 10px;
+  }
+
+  .trend-card .compare-range {
+    touch-action: pan-y;
+  }
+
+  .trend-card .chart-title {
+    margin: 12px 0;
+  }
+
+  .trend-card .plot.has-now {
+    margin-top: 27px;
+  }
+
+  .trend-card .plot {
+    --guide-height: clamp(135px, 21dvh, 220px);
+  }
+
+  .trend-card input.compare-range {
+    margin-block: 4px 8px;
+  }
+
+  .trend-card .quiet-forecast {
+    font-size: 12px;
+  }
 }
 
-.summary .occupancy {
-  font-size: 17px;
+@media (--landscape-tabs) {
+  .trend-card .chart-title {
+    grid-column: 1;
+    margin: 7px 0 0;
+  }
+
+  .trend-card .chart-title h3 {
+    font-size: 16px;
+  }
+
+  .trend-card .chart-title span {
+    font-size: 11px;
+  }
+
+  .trend-card .plot {
+    grid-column: 2;
+    grid-row: 1;
+    --guide-height: clamp(100px, 30dvh, 150px);
+  }
+
+  .trend-card .plot.has-now {
+    margin-top: 18px;
+  }
+
+  .trend-card .trend-axis {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .trend-card input.compare-range {
+    grid-column: 2;
+    grid-row: 3;
+    margin-block: 2px;
+  }
+
+  .trend-card .quiet-forecast {
+    grid-column: 2;
+    grid-row: 4;
+    font-size: 12px;
+    padding: 6px 8px;
+  }
 }
 
-.summary small {
-  margin: 0;
-  text-wrap: pretty;
+@media (--short-stacked) {
+  .trend-card .plot {
+    --guide-height: clamp(100px, 18dvh, 133px);
+  }
 }
 
-.axis {
-  font-variant-numeric: tabular-nums;
+@media (--short-split) and (max-width: 564px) {
+  .trend-card .chart-title {
+    flex-wrap: wrap;
+    gap: 3px;
+  }
+
+  .trend-card .trend-axis {
+    font-size: 10px;
+  }
+}
+
+@media (--compact-stacked) {
+  .trends-page .chart-title {
+    margin-block: 6px;
+  }
+
+  .trends-page .chart-title h3 {
+    font-size: 19px;
+  }
 }

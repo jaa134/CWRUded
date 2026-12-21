@@ -1,0 +1,184 @@
+.week-strip,
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.week-strip button,
+.calendar-day {
+  padding: 10px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  position: relative;
+  font-size: 13px;
+  color: var(--dim);
+}
+
+.week-strip b,
+.calendar-day b {
+  display: block;
+  color: var(--ink);
+  font-size: 18px;
+  margin-top: 3px;
+}
+
+.week-strip button[aria-pressed="true"],
+.calendar-day[aria-pressed="true"] {
+  background: var(--solid);
+  color: white;
+  border-color: var(--solid);
+}
+
+.week-strip button[aria-pressed="true"] b,
+.calendar-day[aria-pressed="true"] b {
+  color: white;
+}
+
+@media (--phone) {
+  .calendar {
+    gap: 4px;
+    padding: 6px;
+  }
+
+  .week-strip button,
+  .calendar-day {
+    font-size: 12px;
+    border-radius: 10px;
+    padding: 9px 0;
+  }
+
+  .week-strip button b,
+  .calendar-day b {
+    font-size: 16px;
+  }
+
+  .calendar .cal-count {
+    display: block;
+    text-align: center;
+    background: var(--pale);
+    color: var(--blue);
+    border-radius: 6px;
+    font-size: 12px;
+    padding: 5px 0;
+    margin-top: 6px;
+    font-weight: 700;
+  }
+
+  .cal-event {
+    display: none;
+  }
+}
+
+.week-strip {
+  gap: 5px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  padding: 6px;
+  border-radius: var(--radius);
+  box-shadow: var(--lift);
+}
+
+.week-strip button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 7px;
+}
+
+.week-strip b {
+  font-variant-numeric: tabular-nums;
+  margin: 0;
+}
+
+.week-strip i {
+  height: 5px;
+  width: 5px;
+  background: var(--blue);
+  position: absolute;
+  bottom: 5px;
+  border-radius: 50%;
+}
+
+.week-strip button[aria-pressed="true"] i {
+  background: white;
+}
+
+.week-strip button[aria-pressed="true"] {
+  box-shadow: 0 2px 6px #173a941d;
+}
+
+.week-strip button[aria-pressed="false"]:hover,
+.calendar-day[aria-pressed="false"]:hover {
+  background: var(--well);
+}
+
+.week-strip button[aria-pressed="false"] span {
+  color: var(--dim);
+}
+
+@media (min-width: 761px) and (max-width: 940px) {
+  .cal-event {
+    font-size: 11px;
+    padding: 7px;
+  }
+}
+
+@media (--phone) {
+  .week-strip {
+    padding: 4px;
+    gap: 2px;
+    border-radius: 14px;
+  }
+
+  .week-strip button {
+    flex-direction: column;
+    padding: 6px 0 9px;
+    gap: 1px;
+  }
+
+  .week-strip button i {
+    bottom: 4px;
+    width: 4px;
+    height: 4px;
+  }
+
+  .calendar .cal-more {
+    display: none;
+  }
+
+  .calendar .cal-count {
+    width: 100%;
+  }
+
+  .calendar .chosen .cal-count {
+    background: var(--pale);
+  }
+
+  .calendar > div {
+    padding-bottom: 0;
+  }
+}
+
+@media (--landscape-tabs) {
+  .week-strip {
+    padding: 3px;
+    gap: 3px;
+  }
+
+  .week-strip button {
+    flex-direction: row;
+    gap: 6px;
+    font-size: 12px;
+    padding: 8px 2px;
+  }
+
+  .week-strip b {
+    font-size: 15px;
+  }
+
+  .week-strip button i {
+    bottom: 2px;
+  }
+}

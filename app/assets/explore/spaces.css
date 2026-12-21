@@ -107,7 +107,7 @@
   text-decoration: underline;
 }
 
-@media (max-width: 360px) {
+@media (--small-phone) {
   .space-list .room {
     padding-inline: 9px;
   }

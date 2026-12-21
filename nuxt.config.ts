@@ -15,6 +15,7 @@ export default defineNuxtConfig({
   telemetry: false,
   components: [{ path: "~/components", pathPrefix: false }],
   devtools: { enabled: false },
+  postcss: { plugins: { "postcss-custom-media": {} } },
   css: ["@fontsource-variable/dm-sans", "@fontsource-variable/outfit", "~/assets/main.css"],
   hooks: {
     // Let students who only use the map skip the other tabs' JavaScript.

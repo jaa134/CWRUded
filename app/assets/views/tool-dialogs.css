@@ -69,7 +69,7 @@
   overflow: hidden;
 }
 
-@media (max-width: 760px) {
+@media (--phone) {
   .tool-dialog {
     --tool-pad: 16px;
   }

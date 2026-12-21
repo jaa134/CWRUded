@@ -1,0 +1,80 @@
+.Quiet {
+  --color: #16ab77;
+  --label: var(--quiet);
+  --pin: #048156;
+}
+
+.Moderate {
+  --color: #f3a21a;
+  --label: var(--moderate);
+  --pin: #ffb631;
+}
+
+.Busy {
+  --color: #f06357;
+  --label: var(--busy);
+  --pin: #d23f34;
+}
+
+.Closed {
+  --color: #92a0b7;
+  --label: var(--closed);
+  --pin: #63718a;
+}
+
+.occupancy {
+  gap: 6px;
+  color: var(--label);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.occupancy b + span:before {
+  content: "·";
+  margin-right: 6px;
+}
+
+.dot {
+  height: 9px;
+  width: 9px;
+  border-radius: 50%;
+  background: var(--color);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* Place listings and the selected venue */
+.meter {
+  display: block;
+  width: 55px;
+  height: 6px;
+  background: var(--track);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-right: 2px;
+}
+
+.meter i {
+  display: block;
+  height: 100%;
+  background: var(--color);
+  border-radius: inherit;
+}
+
+.occupancy b {
+  font-weight: 650;
+}
+
+.room .occupancy {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (--small-phone) {
+  .meter {
+    width: 40px;
+  }
+
+  .occupancy {
+    font-size: 12px;
+  }
+}

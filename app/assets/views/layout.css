@@ -73,43 +73,6 @@ dialog {
   margin-top: 10px;
 }
 
-.week-strip,
-.calendar {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 7px;
-}
-
-.week-strip button,
-.calendar-day {
-  padding: 10px;
-  border: 1px solid transparent;
-  border-radius: 12px;
-  position: relative;
-  font-size: 13px;
-  color: var(--dim);
-}
-
-.week-strip b,
-.calendar-day b {
-  display: block;
-  color: var(--ink);
-  font-size: 18px;
-  margin-top: 3px;
-}
-
-.week-strip button[aria-pressed="true"],
-.calendar-day[aria-pressed="true"] {
-  background: var(--solid);
-  color: white;
-  border-color: var(--solid);
-}
-
-.week-strip button[aria-pressed="true"] b,
-.calendar-day[aria-pressed="true"] b {
-  color: white;
-}
-
 .segments {
   background: var(--line);
   border-radius: 13px;
@@ -131,66 +94,6 @@ dialog {
   background: var(--panel);
   color: var(--blue);
   box-shadow: 0 1px 5px #111d4611;
-}
-
-.calendar {
-  padding: 12px;
-  align-items: stretch;
-}
-
-.calendar > div {
-  padding-bottom: 8px;
-  border-radius: 11px;
-}
-
-.calendar-day {
-  display: block;
-  width: 100%;
-}
-
-.cal-event {
-  display: block;
-  margin: 9px auto 0;
-  width: 92%;
-  text-align: left;
-  border-radius: 7px;
-  font-size: 12px;
-  background: var(--pale);
-  padding: 9px;
-  color: var(--dim);
-}
-
-.cal-event:nth-child(2n) {
-  background: var(--lilac);
-  color: var(--purple);
-}
-
-.cal-event b {
-  display: block;
-  margin-bottom: 4px;
-}
-
-.cal-event:hover {
-  outline: 1px solid var(--blue);
-}
-
-.calendar .cal-count {
-  display: none;
-}
-
-.event-group h3 {
-  margin-bottom: 10px;
-}
-
-.event-group h3 small {
-  font-family: "DM Sans Variable", sans-serif;
-  margin-left: 6px;
-  font-size: 13px;
-  font-weight: 500;
-}
-
-.event-group .card {
-  padding-block: 2px;
 }
 
 .event-row,
@@ -249,7 +152,7 @@ dialog {
   text-align: left;
 }
 
-@media (max-width: 760px) {
+@media (--phone) {
   .content {
     padding: 21px 15px 36px;
   }
@@ -281,42 +184,6 @@ dialog {
 
   .card {
     padding: 16px;
-  }
-
-  .calendar {
-    gap: 4px;
-  }
-
-  .week-strip button,
-  .calendar-day {
-    font-size: 12px;
-    border-radius: 10px;
-    padding: 9px 0;
-  }
-
-  .week-strip button b,
-  .calendar-day b {
-    font-size: 16px;
-  }
-
-  .calendar {
-    padding: 6px;
-  }
-
-  .calendar .cal-count {
-    display: block;
-    text-align: center;
-    background: var(--pale);
-    color: var(--blue);
-    border-radius: 6px;
-    font-size: 12px;
-    padding: 5px 0;
-    margin-top: 6px;
-    font-weight: 700;
-  }
-
-  .cal-event {
-    display: none;
   }
 
   .event-row,
@@ -377,50 +244,131 @@ dialog {
   font-size: 14px;
 }
 
-.week-strip {
-  gap: 5px;
-  border: 1px solid var(--line);
-  background: var(--panel);
-  padding: 6px;
-  border-radius: var(--radius);
-  box-shadow: var(--lift);
+@media (--phone) {
+  .page-title > button {
+    min-height: 41px;
+  }
 }
 
-.week-strip button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 13px 7px;
+@media (--small-phone) {
+  .segments button {
+    font-size: 12px;
+  }
 }
 
-.week-strip b {
-  font-variant-numeric: tabular-nums;
-  margin: 0;
+.compact-copy {
+  display: none;
 }
 
-.week-strip i {
-  height: 5px;
-  width: 5px;
-  background: var(--blue);
-  position: absolute;
-  bottom: 5px;
-  border-radius: 50%;
+@media (--phone) {
+  .trends-page .page-title,
+  .saved-page .page-title {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 6px;
+  }
+
+  .trends-page .page-title div,
+  .saved-page .page-title div {
+    display: contents;
+  }
+
+  .trends-page .page-title p,
+  .saved-page .page-title p {
+    grid-column: 1/-1;
+    margin: 0;
+    font-size: 13px;
+  }
+
+  .trends-page .page-title button,
+  .saved-page .page-title button {
+    grid-column: 2;
+    grid-row: 1;
+    padding-inline: 10px;
+    min-height: 38px;
+    font-size: 13px;
+  }
+
+  .trends-page .page-title h1,
+  .saved-page .page-title h1 {
+    font-size: 25px;
+  }
 }
 
-.week-strip button[aria-pressed="true"] i {
-  background: white;
+@media (max-width: 450px) {
+  .event-filters button .compact-copy,
+  .page-title button .compact-copy {
+    display: block;
+  }
+
+  .event-filters button span:has(+ .compact-copy),
+  .page-title button span:has(+ .compact-copy) {
+    display: none;
+  }
 }
 
-.week-strip button[aria-pressed="true"] {
-  box-shadow: 0 2px 6px #173a941d;
+@media (max-width: 359px) {
+  .trends-page .page-title h1,
+  .saved-page .page-title h1 {
+    font-size: 22px;
+  }
+
+  .content {
+    padding: 15px 12px 28px;
+  }
 }
 
-.week-strip button[aria-pressed="false"]:hover,
-.calendar-day[aria-pressed="false"]:hover {
-  background: var(--well);
+@media (--wide-desktop) {
+  .page-wrap {
+    max-width: min(74vw, 1180px);
+  }
 }
 
-.week-strip button[aria-pressed="false"] span {
-  color: var(--dim);
+@media (--landscape-tabs) {
+  .content {
+    padding: 12px 16px 24px;
+  }
+
+  .page-wrap {
+    gap: 10px;
+  }
+
+  .page-title h1 {
+    font-size: 22px;
+  }
+
+  .page-title p,
+  .trends-page .page-title p,
+  .saved-page .page-title p {
+    display: none;
+  }
+
+  .page-title .segments,
+  .page-title .spot-actions {
+    width: auto;
+  }
+
+  .page-title .segments button {
+    padding: 7px 10px;
+  }
+}
+
+@media (--short-split) and (max-width: 564px) {
+  .content {
+    padding-inline: 10px;
+  }
+
+  .page-title .segments button {
+    padding-inline: 6px;
+  }
+
+  .page-title .segments svg {
+    display: none;
+  }
+}
+
+@media (--shallow-stacked) {
+  .content {
+    padding-top: 7px;
+  }
 }

@@ -1,0 +1,19 @@
+/* Viewport modes for the app shell and tabs. Map controls use their pane size. */
+@custom-media --drawer (width < 480px), (max-width: 760px) and (height > 480px);
+@custom-media --short-split (min-width: 480px) and (max-height: 480px);
+@custom-media --compact-drawer (width < 480px) and (max-height: 440px);
+@custom-media --phone (max-width: 760px);
+@custom-media --small-phone (max-width: 360px);
+@custom-media --bottom-nav (max-width: 960px);
+@custom-media --compact-desktop (max-width: 1150px);
+@custom-media --wide-desktop (min-width: 1500px);
+
+/* A narrow window can remain stacked even when a keyboard makes it wider than tall. */
+@custom-media --landscape-tabs (min-width: 480px) and (max-height: 540px) and (orientation: landscape);
+@custom-media --short-stacked (max-height: 660px) and (orientation: portrait), (width < 480px) and (max-height: 660px);
+@custom-media --compact-stacked (max-height: 595px) and (orientation: portrait),
+  (width < 480px) and (max-height: 595px);
+@custom-media --shallow-stacked (orientation: portrait) and (max-height: 535px),
+  (width < 480px) and (max-height: 535px);
+@custom-media --compact-shell (width < 480px) and (max-height: 535px),
+  (orientation: portrait) and (480px < height <= 535px);

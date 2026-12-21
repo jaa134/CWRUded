@@ -1,58 +1,3 @@
-* {
-  box-sizing: border-box;
-}
-
-:root {
-  font-family: "DM Sans Variable", sans-serif;
-  font-size: 15px;
-  background: var(--surface);
-  color: var(--ink);
-  accent-color: var(--solid);
-  --header: 74px;
-  --nav: 0px;
-  --pad: 24px;
-  --side: 400px;
-  -webkit-font-smoothing: antialiased;
-}
-
-body,
-h1,
-h2,
-h3,
-p {
-  margin: 0;
-}
-
-body {
-  overscroll-behavior: none;
-}
-
-button,
-input,
-select {
-  font: inherit;
-  color: inherit;
-}
-
-button,
-select {
-  cursor: pointer;
-}
-
-button {
-  background: none;
-  border: 0;
-  padding: 0;
-  font-weight: 600;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-}
-
-button:disabled {
-  opacity: 0.5;
-  cursor: default;
-}
-
 button,
 a,
 input,
@@ -109,7 +54,7 @@ nav button:focus-visible::before {
   inset: 9px -5px;
 }
 
-@media (max-width: 960px) {
+@media (--bottom-nav) {
   nav button:focus-visible::before {
     inset: 5px 3px;
   }
@@ -125,71 +70,6 @@ nav button:focus-visible::before {
     width: 34px;
     height: 34px;
   }
-}
-
-svg {
-  flex-shrink: 0;
-  vertical-align: middle;
-  stroke-width: 1.9;
-}
-
-input[type="search"]::-webkit-search-cancel-button {
-  display: none;
-}
-
-h1,
-h2,
-h3,
-.brand,
-.time-value strong {
-  font-family: "Outfit Variable", sans-serif;
-}
-
-h1 {
-  font-size: 29px;
-  line-height: 1.18;
-  letter-spacing: -0.04em;
-  font-weight: 690;
-}
-
-h2 {
-  font-size: 23px;
-  letter-spacing: -0.03em;
-}
-
-h3 {
-  font-size: 18px;
-  letter-spacing: -0.02em;
-  font-weight: 610;
-}
-
-p,
-small {
-  color: var(--dim);
-  line-height: 1.5;
-}
-
-a {
-  color: var(--blue);
-}
-
-.app-frame {
-  height: 100vh;
-  height: 100dvh;
-  display: grid;
-  grid-template-rows: var(--header) minmax(0, 1fr);
-  padding-bottom: var(--nav);
-  overflow: hidden;
-}
-
-.masthead {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: var(--panel);
-  padding: 0 30px 0 var(--pad);
-  border-bottom: 1px solid var(--line);
-  z-index: 10;
 }
 
 .brand,
@@ -218,78 +98,4 @@ nav button,
 .chips {
   display: flex;
   align-items: center;
-}
-
-.brand {
-  font-weight: 780;
-  font-size: 28px;
-  letter-spacing: -1.25px;
-  gap: 7px;
-}
-
-.brand > span > span {
-  color: var(--blue);
-}
-
-nav {
-  height: 100%;
-  gap: clamp(17px, 2.45vw, 46px);
-}
-
-nav button {
-  gap: 8px;
-  color: var(--dim);
-  height: 100%;
-  font-size: 15px;
-  position: relative;
-  font-weight: 615;
-  padding: 0 4px;
-}
-
-nav button[aria-current],
-.accent,
-nav button:hover {
-  color: var(--blue);
-}
-
-nav button[aria-current]:after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  border-radius: 5px 5px 0 0;
-  background: var(--solid);
-}
-
-.header-actions {
-  gap: 14px;
-}
-
-.date-button {
-  font-size: 14px;
-  border: 1px solid var(--edge-line);
-  border-radius: 11px;
-  padding: 11px 13px;
-  gap: 9px;
-}
-
-/* Reserve the same space for every weekday in the demo week. */
-.date-button span {
-  inline-size: 6.5em;
-  text-align: center;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-
-.demo {
-  font-size: 13px;
-  gap: 6px;
-  color: var(--dim);
-  font-weight: 550;
-}
-
-.demo:hover {
-  color: var(--blue);
 }

@@ -1,3 +1,63 @@
+.calendar {
+  padding: 12px;
+  align-items: stretch;
+}
+
+.calendar > div {
+  padding-bottom: 8px;
+  border-radius: 11px;
+}
+
+.calendar-day {
+  display: block;
+  width: 100%;
+}
+
+.cal-event {
+  display: block;
+  margin: 9px auto 0;
+  width: 92%;
+  text-align: left;
+  border-radius: 7px;
+  font-size: 12px;
+  background: var(--pale);
+  padding: 9px;
+  color: var(--dim);
+}
+
+.cal-event:nth-child(2n) {
+  background: var(--lilac);
+  color: var(--purple);
+}
+
+.cal-event b {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.cal-event:hover {
+  outline: 1px solid var(--blue);
+}
+
+.calendar .cal-count {
+  display: none;
+}
+
+.event-group h3 {
+  margin-bottom: 10px;
+}
+
+.event-group h3 small {
+  font-family: "DM Sans Variable", sans-serif;
+  margin-left: 6px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.event-group .card {
+  padding-block: 2px;
+}
+
 /* Event calendar and list */
 .agenda {
   display: grid;
@@ -63,4 +123,131 @@
 
 .event-row:hover .event-img {
   box-shadow: 0 0 0 2px var(--pale);
+}
+
+@media (--phone) {
+  .agenda {
+    gap: 17px;
+  }
+
+  .event-row .event-time {
+    min-width: 67px;
+  }
+
+  .event-group .card {
+    padding-inline: 13px;
+  }
+
+  .event-group h3 {
+    font-size: 17px;
+  }
+
+  .chips.event-filters {
+    gap: 6px;
+  }
+}
+
+@media (max-width: 390px) {
+  .event-row .event-img {
+    width: 39px;
+    height: 42px;
+  }
+
+  .chips.event-filters button {
+    padding: 8px 11px;
+  }
+}
+
+@media (--phone) {
+  .events-page .page-title {
+    gap: 13px;
+  }
+
+  .event-row .event-img {
+    box-shadow: 0 0 0 1px var(--line);
+  }
+
+  .event-row.happening .event-time::before {
+    content: "";
+    height: 6px;
+    width: 6px;
+    display: inline-block;
+    margin-right: 4px;
+    border-radius: 50%;
+    background: var(--quiet);
+    vertical-align: 2px;
+  }
+}
+
+@media (max-width: 540px) {
+  .chips.event-filters {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .chips.event-filters button {
+    grid-column: span 2;
+    padding-inline: 0;
+  }
+
+  .chips.event-filters button:nth-child(-n + 2) {
+    grid-column: span 3;
+  }
+
+  .event-row {
+    padding-block: 13px;
+  }
+
+  .agenda .event-row .event-time {
+    min-width: 72px;
+    font-size: 12px;
+  }
+}
+
+@media (--wide-desktop) {
+  .page-wrap .event-row {
+    padding-block: 21px;
+  }
+}
+
+@media (--landscape-tabs) {
+  .events-page .page-title {
+    flex-wrap: nowrap;
+  }
+
+  .chips.event-filters button {
+    padding: 7px 10px;
+    font-size: 12px;
+  }
+
+  .event-row {
+    padding-block: 10px;
+  }
+
+  .event-row .event-img {
+    width: 46px;
+    height: 46px;
+  }
+}
+
+@media (--shallow-stacked) {
+  .events-page {
+    gap: 9px;
+  }
+
+  .events-page .page-title {
+    gap: 6px;
+  }
+
+  .events-page .page-title p {
+    display: none;
+  }
+
+  .events-page .page-title h1 {
+    font-size: 22px;
+  }
+
+  .events-page .week-strip button {
+    padding-block: 4px;
+  }
 }

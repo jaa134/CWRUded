@@ -1,0 +1,67 @@
+:is(.timeline input, .compare-range) {
+  appearance: none;
+  height: 24px;
+  margin: 0;
+  width: 100%;
+  cursor: pointer;
+  background: linear-gradient(to right, var(--blue) 0 var(--progress), var(--track) var(--progress) 100%) center/100%
+    5px no-repeat;
+}
+
+:is(.timeline input, .compare-range)::-webkit-slider-thumb {
+  appearance: none;
+  background: var(--solid);
+  width: 18px;
+  height: 18px;
+  border: 3px solid white;
+  border-radius: 50%;
+  box-shadow: 0 1px 5px #122c6360;
+}
+
+:is(.timeline input, .compare-range)::-moz-range-thumb {
+  background: var(--solid);
+  width: 13px;
+  height: 13px;
+  border: 3px solid white;
+  border-radius: 50%;
+}
+
+.plot.has-now {
+  margin-top: 38px;
+}
+
+.now-marker {
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  height: 19px;
+  transform: translateX(-50%);
+  border-radius: 5px;
+  background: var(--pale);
+  color: var(--blue);
+  padding: 0 6px;
+  font-size: 11px;
+  font-weight: 760;
+  font-style: normal;
+  line-height: 19px;
+  pointer-events: none;
+}
+
+.now-marker::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  height: var(--guide-height, 94px);
+  border-left: 1px dashed var(--blue);
+  opacity: 0.72;
+}
+
+.axis {
+  font-variant-numeric: tabular-nums;
+  display: flex;
+  justify-content: space-between;
+  color: var(--dim);
+  font-size: 12px;
+  margin: 7px 0;
+}

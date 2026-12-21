@@ -205,17 +205,13 @@
   }
 }
 
-@media (width < 480px), (max-width: 760px) and (height > 480px) {
+@media (--drawer) {
   .drawer:not(.expanded) .place-insights {
     display: none;
   }
 }
 
-@media (min-width: 480px) and (max-height: 480px) {
-  .drawer:not(.expanded) .detail-tools {
-    display: grid;
-  }
-
+@media (--short-split) {
   .detail-tools button {
     font-size: 12px;
   }

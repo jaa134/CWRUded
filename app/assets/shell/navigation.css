@@ -1,0 +1,156 @@
+nav {
+  height: 100%;
+  gap: clamp(17px, 2.45vw, 46px);
+}
+
+nav button {
+  gap: 8px;
+  color: var(--dim);
+  height: 100%;
+  font-size: 15px;
+  position: relative;
+  font-weight: 615;
+  padding: 0 4px;
+}
+
+nav button[aria-current],
+.accent,
+nav button:hover {
+  color: var(--blue);
+}
+
+nav button[aria-current]::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  border-radius: 5px 5px 0 0;
+  background: var(--solid);
+}
+
+@media (--compact-desktop) {
+  nav {
+    gap: 11px;
+  }
+
+  nav button {
+    font-size: 14px;
+    gap: 6px;
+  }
+}
+
+@media (--bottom-nav) {
+  nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    justify-content: space-around;
+    gap: 0;
+    height: var(--nav);
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--panel);
+    border-top: 1px solid var(--line);
+  }
+
+  nav button {
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    font-size: 11.5px;
+    gap: 4px;
+    padding: 0;
+  }
+
+  nav button[aria-current]::after {
+    display: none;
+  }
+
+  nav button svg {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+@media (--short-split) {
+  nav button {
+    flex-direction: row;
+    gap: 6px;
+  }
+
+  nav button svg {
+    height: 17px;
+  }
+}
+
+@media (max-width: 1020px) and (min-width: 961px) {
+  nav {
+    gap: 7px;
+  }
+}
+
+@media (--phone) {
+  nav button[aria-current] svg {
+    stroke-width: 2.35;
+  }
+
+  nav button[aria-current]::after {
+    display: block;
+    bottom: auto;
+    top: -1px;
+    margin: auto;
+    width: 32px;
+    height: 3px;
+    border-radius: 0 0 3px 3px;
+  }
+}
+
+@media (--short-split) and (--bottom-nav) {
+  nav {
+    position: static;
+    height: 100%;
+    border: 0;
+    padding: 0;
+    flex: 1;
+    margin-inline: 10px;
+  }
+
+  nav button {
+    flex-direction: column;
+    gap: 2px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  nav button[aria-current]::after {
+    display: block;
+    width: 30px;
+    margin: auto;
+    bottom: 0;
+    top: auto;
+    border-radius: 3px 3px 0 0;
+  }
+}
+
+@media (--short-split) and (max-width: 564px) {
+  nav {
+    margin-inline: 6px;
+  }
+
+  nav button {
+    font-size: 10.5px;
+  }
+}
+
+@media (--compact-shell) {
+  nav button {
+    gap: 2px;
+  }
+
+  nav button svg {
+    width: 18px;
+    height: 18px;
+  }
+}

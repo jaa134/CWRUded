@@ -1,0 +1,99 @@
+:root {
+  --header: 74px;
+  --nav: 0px;
+  --pad: 24px;
+  --side: 400px;
+}
+
+.app-frame {
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: var(--header) minmax(0, 1fr);
+  padding-bottom: var(--nav);
+  overflow: hidden;
+}
+
+.storage-note {
+  padding: 4px 8px;
+  background: var(--warn-bg);
+  color: var(--warning);
+  font-size: 12px;
+  text-align: center;
+}
+
+@media (--compact-desktop) {
+  :root {
+    --side: 355px;
+    --pad: 19px;
+  }
+}
+
+@media (--bottom-nav) {
+  :root {
+    --header: 64px;
+    --nav: calc(64px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (--phone) {
+  :root {
+    --pad: 16px;
+    --header: 57px;
+    --dock: 149px;
+  }
+}
+
+@media (--phone) and (max-height: 660px) {
+  :root {
+    --dock: 126px;
+  }
+}
+
+@media (--wide-desktop) {
+  :root {
+    --side: min(28vw, 460px);
+    --pad: 26px;
+  }
+}
+
+@media (--short-split) {
+  :root {
+    --header: 46px;
+    --nav: calc(46px + env(safe-area-inset-bottom));
+    --side: clamp(272px, 36vw, 322px);
+    --pad: 12px;
+  }
+}
+
+@media (--short-split) and (--bottom-nav) {
+  /* Use the width of a rotated phone for navigation and free up the map. */
+  :root {
+    --nav: 0px;
+    --header: 50px;
+  }
+}
+
+@media (orientation: landscape) {
+  .app-frame {
+    padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+    padding-bottom: max(var(--nav), env(safe-area-inset-bottom));
+  }
+}
+
+@media (--compact-shell) {
+  :root {
+    --header: 48px;
+    --nav: calc(50px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (--compact-drawer) {
+  /* A narrow window may be shorter than it is wide when the keyboard opens.
+   Keep the map above the drawer and let the full directory scroll as one list. */
+  :root {
+    --dock: 80px;
+    --header: 42px;
+    --nav: calc(44px + env(safe-area-inset-bottom));
+  }
+}

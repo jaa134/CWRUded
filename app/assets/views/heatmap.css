@@ -1,14 +1,3 @@
-.trend-week {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 14px;
-  align-items: center;
-}
-
-.trend-week .secondary {
-  color: var(--blue);
-}
-
 .weekly-dialog {
   width: min(960px, calc(100% - 48px));
 }
@@ -261,31 +250,6 @@
   }
 }
 
-@media (max-width: 760px), (max-height: 540px) {
-  .trend-week {
-    gap: 6px;
-  }
-
-  .trend-week .secondary {
-    width: 38px;
-    min-height: 40px;
-    padding: 0;
-  }
-
-  .trend-week .secondary span {
-    display: none;
-  }
-
-  .trend-week .week-strip {
-    gap: 2px;
-    grid-column: auto;
-  }
-
-  .trend-week .week-strip button {
-    padding-inline: 0;
-  }
-}
-
 @media (max-width: 620px) {
   .weekly-dialog {
     width: 100%;
@@ -397,7 +361,7 @@
   }
 }
 
-@media (max-height: 480px) and (min-width: 480px) {
+@media (--short-split) {
   .week-footer {
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 10px;

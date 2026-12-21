@@ -1,0 +1,262 @@
+.masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--panel);
+  padding: 0 30px 0 var(--pad);
+  border-bottom: 1px solid var(--line);
+  z-index: 10;
+}
+
+.brand {
+  font-weight: 780;
+  font-size: 28px;
+  letter-spacing: -1.25px;
+  gap: 7px;
+}
+
+.brand > span > span {
+  color: var(--blue);
+}
+
+.header-actions {
+  gap: 14px;
+}
+
+.date-button {
+  font-size: 14px;
+  border: 1px solid var(--edge-line);
+  border-radius: 11px;
+  padding: 11px 13px;
+  gap: 9px;
+}
+
+/* Reserve the same space for every weekday in the demo week. */
+.date-button span {
+  inline-size: 6.5em;
+  text-align: center;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.demo {
+  font-size: 13px;
+  gap: 6px;
+  color: var(--dim);
+  font-weight: 550;
+}
+
+.demo:hover {
+  color: var(--blue);
+}
+
+.mode-switch.icon-btn {
+  background: var(--well);
+  border: 1px solid var(--line);
+  color: var(--dim);
+  width: 42px;
+  height: 42px;
+}
+
+.mode-switch.icon-btn:hover {
+  background: var(--pale);
+  color: var(--blue);
+}
+
+:root[data-theme="dark"] .mode-switch.icon-btn {
+  color: #ffda90;
+}
+
+@media (--compact-desktop) {
+  .masthead {
+    padding-right: 18px;
+  }
+
+  .header-actions {
+    gap: 12px;
+  }
+
+  .long {
+    display: none;
+  }
+}
+
+@media (--phone) {
+  .brand {
+    font-size: 22px;
+    gap: 4px;
+    letter-spacing: -0.9px;
+  }
+
+  .brand img {
+    width: 26px;
+    height: auto;
+  }
+
+  .date-button {
+    font-size: 12px;
+    gap: 5px;
+    border: 0;
+    height: 34px;
+    background: var(--well);
+    padding: 0 8px;
+  }
+
+  .date-button svg:first-child {
+    display: none;
+  }
+
+  .demo {
+    font-size: 12px;
+    gap: 4px;
+  }
+
+  .header-actions {
+    gap: 7px;
+  }
+}
+
+@media (--short-split) {
+  .brand {
+    font-size: 19px;
+  }
+
+  .brand img {
+    width: 25px;
+  }
+
+  .masthead .date-button {
+    padding: 5px 8px;
+  }
+}
+
+@media (max-width: 1020px) and (min-width: 961px) {
+  .demo span {
+    display: none;
+  }
+
+  .header-actions {
+    gap: 8px;
+  }
+}
+
+@media (--phone) {
+  .mode-switch.icon-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+  }
+
+  .mode-switch svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .demo {
+    min-height: 36px;
+  }
+
+  .demo svg {
+    display: none;
+  }
+
+  .masthead {
+    padding: 0 12px;
+  }
+
+  .demo span {
+    display: inline;
+  }
+
+  .demo .long {
+    display: none;
+  }
+}
+
+@media (max-width: 374px) {
+  .header-actions {
+    gap: 4px;
+  }
+
+  .demo span {
+    display: none;
+  }
+
+  .demo svg {
+    display: block;
+  }
+
+  .demo {
+    width: 25px;
+    justify-content: center;
+  }
+
+  .brand {
+    font-size: 20px;
+  }
+
+  .brand img {
+    width: 23px;
+  }
+
+  .masthead {
+    padding: 0 9px;
+  }
+}
+
+@media (--short-split) and (--bottom-nav) {
+  .header-actions {
+    gap: 6px;
+  }
+
+  .date-button {
+    font-size: 12px;
+  }
+
+  .date-button svg:first-child,
+  .demo span {
+    display: none;
+  }
+
+  .demo {
+    width: 28px;
+    justify-content: center;
+  }
+
+  .demo svg {
+    display: block;
+  }
+
+  .mode-switch.icon-btn {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+@media (--short-split) and (max-width: 645px) {
+  .brand > span {
+    display: none;
+  }
+
+  .brand img {
+    width: 30px;
+  }
+
+  .masthead {
+    padding-inline: 9px;
+  }
+}
+
+@media (--short-split) and (max-width: 564px) {
+  .date-button {
+    font-size: 11px;
+  }
+
+  .header-actions {
+    gap: 3px;
+  }
+
+  .date-button svg {
+    display: none;
+  }
+}

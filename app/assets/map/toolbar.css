@@ -1,0 +1,175 @@
+.map-toolbar {
+  top: var(--edge);
+  left: var(--edge);
+  padding: 5px;
+  gap: 3px;
+}
+
+.map-toolbar button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--dim);
+  font-size: 14px;
+  padding: 9px 14px;
+  border-radius: 9px;
+}
+
+.map-toolbar svg,
+.map-tools svg,
+.play svg {
+  width: 19px;
+  height: 19px;
+}
+
+.map-toolbar button[aria-pressed="true"] {
+  background: var(--solid);
+  color: white;
+}
+
+.legend {
+  top: var(--edge);
+  right: var(--edge);
+  padding: 14px 18px;
+  gap: 18px;
+  font-size: 13px;
+  font-weight: 590;
+}
+
+.legend span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.legend .dot {
+  width: 10px;
+  height: 10px;
+}
+
+@media (max-width: 1030px) {
+  .legend {
+    gap: 11px;
+  }
+}
+
+@container (width < 620px) {
+  .map-toolbar {
+    padding: 4px;
+    gap: 0;
+  }
+
+  .map-toolbar button {
+    font-size: 12px;
+    padding: 7px 8px;
+    gap: 4px;
+  }
+
+  .map-toolbar svg,
+  .map-tools svg,
+  .play svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .legend {
+    font-size: 11px;
+    padding: 12px 10px;
+    gap: 9px;
+  }
+
+  .legend span {
+    gap: 4px;
+  }
+
+  .legend .dot {
+    width: 8px;
+    height: 8px;
+  }
+}
+
+@media (--short-split) {
+  .campus-map .legend {
+    padding: 11px 7px;
+    font-size: 10px;
+    gap: 5px;
+  }
+
+  .campus-map .map-toolbar button {
+    font-size: 11px;
+    padding: 6px;
+  }
+}
+
+.map-toolbar .map-action.chosen {
+  background: var(--pale);
+  color: var(--blue);
+}
+
+@container (max-width: 719px) {
+  .map-action span {
+    display: none;
+  }
+
+  .map-toolbar .map-action {
+    padding-inline: 10px;
+  }
+}
+
+@container (max-width: 480px) {
+  .campus-map .legend {
+    padding: 11px 8px;
+    font-size: 10px;
+    gap: 7px;
+  }
+
+  .campus-map .legend span {
+    gap: 3px;
+  }
+
+  .campus-map .map-toolbar button {
+    padding-inline: 7px;
+  }
+}
+
+@container (max-width: 368px) {
+  .campus-map .legend {
+    padding: 12px 7px;
+    gap: 5px;
+  }
+
+  .campus-map .legend .dot {
+    width: 6px;
+    height: 6px;
+  }
+
+  .map-toolbar button:not(.map-action) svg {
+    display: none;
+  }
+
+  .campus-map .map-toolbar button {
+    min-width: 30px;
+    justify-content: center;
+  }
+
+  .campus-map .map-toolbar button:not(.map-action) {
+    padding-block: 8px;
+  }
+}
+
+@container (max-width: 307px) {
+  .campus-map .legend {
+    display: none;
+  }
+}
+
+@container (min-width: 310px) and (max-height: 238px) {
+  /* Leave the middle of a shallow map free for pins and walking routes. */
+  .campus-map .legend {
+    display: none;
+  }
+
+  .campus-map .map-toolbar {
+    top: 6px;
+  }
+}

@@ -33,69 +33,6 @@
   margin-right: 7px;
 }
 
-.spot-actions {
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.spot-actions button {
-  flex: 1 0 auto;
-  white-space: nowrap;
-}
-
-.page-title .spot-actions {
-  flex-shrink: 0;
-}
-
-.page-title .spot-actions button {
-  flex: 0 0 auto;
-}
-
-@media (max-width: 760px) {
-  .page-title .spot-actions {
-    width: 100%;
-  }
-
-  .page-title .spot-actions button {
-    flex: 1 0 auto;
-  }
-}
-
-.primary,
-.secondary,
-.text-btn {
-  justify-content: center;
-  gap: 7px;
-  font-size: 14px;
-  font-weight: 650;
-}
-
-.primary,
-.secondary {
-  min-height: 44px;
-  line-height: 1.2;
-  border-radius: 11px;
-  padding: 8px 14px;
-}
-
-.primary {
-  background: var(--solid);
-  color: white;
-}
-
-.primary:hover {
-  background: var(--solid-hover);
-}
-
-.secondary {
-  border: 1px solid var(--edge-line);
-  background: var(--panel);
-}
-
-.text-btn {
-  color: var(--blue);
-}
-
 .detail-section {
   border-top: 1px solid var(--line);
   padding-top: 19px;
@@ -158,45 +95,6 @@
 /* The Now marker stays put while the selection moves. */
 .bars.has-now {
   margin-top: 32px;
-}
-
-.plot.has-now {
-  margin-top: 38px;
-}
-
-.now-marker {
-  position: absolute;
-  top: -22px;
-  left: 50%;
-  height: 19px;
-  transform: translateX(-50%);
-  border-radius: 5px;
-  background: var(--pale);
-  color: var(--blue);
-  padding: 0 6px;
-  font-size: 11px;
-  font-weight: 760;
-  font-style: normal;
-  line-height: 19px;
-  pointer-events: none;
-}
-
-.now-marker::after {
-  content: "";
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  height: var(--guide-height, 94px);
-  border-left: 1px dashed var(--blue);
-  opacity: 0.72;
-}
-
-.axis {
-  display: flex;
-  justify-content: space-between;
-  color: var(--dim);
-  font-size: 12px;
-  margin: 7px 0;
 }
 
 .room,

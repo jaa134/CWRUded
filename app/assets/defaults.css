@@ -1,0 +1,98 @@
+@layer defaults {
+  * {
+    box-sizing: border-box;
+  }
+
+  :root {
+    font-family: "DM Sans Variable", sans-serif;
+    font-size: 15px;
+    background: var(--surface);
+    color: var(--ink);
+    accent-color: var(--solid);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body,
+  h1,
+  h2,
+  h3,
+  p {
+    margin: 0;
+  }
+
+  body {
+    overscroll-behavior: none;
+  }
+
+  button,
+  input,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+
+  button,
+  select {
+    cursor: pointer;
+  }
+
+  button {
+    background: none;
+    border: 0;
+    padding: 0;
+    font-weight: 600;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+
+  svg {
+    flex-shrink: 0;
+    vertical-align: middle;
+    stroke-width: 1.9;
+  }
+
+  input[type="search"]::-webkit-search-cancel-button {
+    display: none;
+  }
+
+  h1,
+  h2,
+  h3,
+  .brand,
+  .time-value strong {
+    font-family: "Outfit Variable", sans-serif;
+  }
+
+  h1 {
+    font-size: 29px;
+    line-height: 1.18;
+    letter-spacing: -0.04em;
+    font-weight: 690;
+  }
+
+  h2 {
+    font-size: 23px;
+    letter-spacing: -0.03em;
+  }
+
+  h3 {
+    font-size: 18px;
+    letter-spacing: -0.02em;
+    font-weight: 610;
+  }
+
+  p,
+  small {
+    color: var(--dim);
+    line-height: 1.5;
+  }
+
+  a {
+    color: var(--blue);
+  }
+}

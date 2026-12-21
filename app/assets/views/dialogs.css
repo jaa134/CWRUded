@@ -145,7 +145,7 @@ dialog :is(button, a, select, input):not(.modal-head *) {
   padding: 6px 10px;
 }
 
-@media (max-width: 760px) {
+@media (--phone) {
   .modal-body {
     gap: 15px;
   }
@@ -243,4 +243,101 @@ dialog .match {
   background: var(--pale);
   color: var(--blue);
   border-radius: 10px;
+}
+
+@media (--phone) {
+  .field select,
+  .field input {
+    padding-inline: 6px;
+  }
+
+  .form-grid:not(.time-fields) select {
+    font-size: 14px;
+  }
+
+  .match-image {
+    height: 40px;
+    width: 40px;
+  }
+
+  dialog .match {
+    gap: 9px;
+  }
+
+  dialog {
+    width: min(490px, 100%);
+    max-width: 100%;
+    margin: auto auto 0;
+    border-radius: 22px 22px 0 0;
+    max-height: 92dvh;
+  }
+
+  .modal-body {
+    padding: 0 18px calc(22px + env(safe-area-inset-bottom));
+  }
+
+  .modal-head {
+    padding: 16px 0 12px;
+    margin-bottom: 0;
+  }
+
+  .modal-head button {
+    border-radius: 50%;
+  }
+}
+
+@media (max-width: 390px) {
+  .match-image {
+    width: 36px;
+    height: 38px;
+  }
+
+  .modal-body {
+    padding-inline: 14px;
+  }
+
+  .time-fields select {
+    padding-inline: 4px;
+  }
+}
+
+@media (--phone) {
+  .modal-head {
+    gap: 8px;
+  }
+
+  .modal-head .jump {
+    font-size: 12px;
+    padding-inline: 7px;
+  }
+
+  .dialog-quiet .chips button,
+  .dialog-break .chips button {
+    padding-inline: 11px;
+  }
+}
+
+@media (max-width: 359px) {
+  .modal-head .jump {
+    font-size: 11px;
+    gap: 2px;
+  }
+
+  .modal-body .modal-head h2 {
+    font-size: 18px;
+  }
+
+  .modal-head {
+    gap: 4px;
+  }
+
+  .dialog-quiet .chips button,
+  .dialog-break .chips button {
+    padding-inline: 9px;
+  }
+
+  .match-image,
+  .event-row .event-img {
+    display: none;
+  }
 }
