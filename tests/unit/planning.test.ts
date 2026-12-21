@@ -1,0 +1,94 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { events, place, today } from "../../app/data/campus";
+import { matchSpot, possibleEvents, quieter, restorePlan, visitId, type Preferences } from "../../app/lib/planning";
+
+const request: Preferences = {
+  day: today,
+  start: 10,
+  duration: 30,
+  from: "ksl",
+  to: "nord",
+  activity: "Any",
+  extras: [],
+  quiet: true,
+};
+
+test("a quiet visit includes its first minute and excludes the departure minute", () => {
+  // Keep demand constant so only the 11:30 clinic can tip the library over the limit.
+  const library = { ...place("ksl"), profile: Array(12).fill(39) };
+  const beforeClinic = { ...request, start: 11 };
+  assert.equal(matchSpot(library, beforeClinic)?.peak, 39);
+  assert.equal(matchSpot(library, { ...beforeClinic, duration: 31 }), undefined);
+  assert.equal(matchSpot(library, { ...beforeClinic, start: 11.5 }), undefined);
+  assert.equal(matchSpot({ ...library, profile: Array(12).fill(40) }, request), undefined);
+});
+
+test("a break needs at least ten minutes after both walks", () => {
+  const stop = place("thwing");
+  const breakTime = { ...request, quiet: false, duration: 21 };
+  // KSL to Thwing takes two minutes. Thwing to Nord takes nine.
+  const match = matchSpot(stop, breakTime);
+  assert.ok(match);
+  assert.equal(match.minutes, 10);
+  assert.equal(match.start, 10 + 2 / 60);
+  assert.equal(match.end, 10 + 12 / 60);
+  assert.equal(matchSpot(stop, { ...breakTime, duration: 20 }), undefined);
+});
+
+test("the planner checks opening hours at arrival and departure", () => {
+  const nord = place("nord");
+  const visit = { ...request, from: nord.id, to: nord.id, quiet: false };
+  assert.equal(matchSpot(nord, { ...visit, start: nord.open - 0.5 }), undefined);
+  assert.equal(matchSpot(nord, { ...visit, start: nord.open })?.before, 0);
+  assert.equal(matchSpot(nord, { ...visit, start: nord.close - 0.5 })?.end, nord.close);
+  assert.equal(matchSpot(nord, { ...visit, start: nord.close - 0.5, duration: 31 }), undefined);
+});
+
+test("events must fit the day, activity, amenities and travel at both ends", () => {
+  const workshop = { ...request, quiet: false, start: 15, duration: 60, to: "ksl" };
+  assert.deepEqual(
+    possibleEvents(workshop).map((e) => e.title),
+    ["Study skills workshop"],
+  );
+  for (const change of [{ from: "nord" }, { to: "nord" }, { day: 0 }, { activity: "Dining" }] as const) {
+    assert.deepEqual(possibleEvents({ ...workshop, ...change }), []);
+  }
+  const lunch = { ...workshop, start: 13, from: "pbl", to: "pbl" };
+  assert.equal(possibleEvents({ ...lunch, extras: [0, 1] }).length, 1);
+  assert.deepEqual(possibleEvents({ ...lunch, extras: [0, 3] }), []);
+});
+
+test("next quiet time uses the selected floor and never repeats the current time", () => {
+  const library = place("ksl");
+  assert.equal(quieter(library, today, 12.5), undefined);
+  assert.equal(quieter(library, today, 12.5, "3rd floor"), 23.5);
+  assert.equal(quieter(library, today, 23.5, "3rd floor"), undefined);
+});
+
+test("equivalent minute values share one visit ID while distinct destinations stay separate", () => {
+  const visit = { day: today, location: "ksl", start: 10 + 7 / 60, end: 10.5 };
+  assert.equal(visitId(visit), visitId({ ...visit, start: 10.116667 }));
+  assert.notEqual(visitId(visit), visitId({ ...visit, start: visit.start + 1 / 60 }));
+  assert.notEqual(visitId(visit), visitId({ ...visit, location: "nord" }));
+  assert.notEqual(visitId(visit), visitId({ ...visit, space: "Basement" }));
+});
+
+test("reloading a schedule refreshes events from the catalog and sorts across days", () => {
+  const event = events.find((e) => e.title === "Study skills workshop")!;
+  const visit = { location: "ksl", day: today, start: 16, end: 17, title: "Read" };
+  const cached = { id: event.id, event: true, title: "Old title", day: 6 };
+  const plan = restorePlan([
+    visit,
+    cached,
+    { ...visit, day: 1, title: "Review" },
+    cached,
+    { event: true, id: "cancelled" },
+  ]);
+  assert.deepEqual(
+    plan.map((s) => s.title),
+    ["Review", event.title, "Read"],
+  );
+  assert.deepEqual(plan[1], { ...event, event: true });
+  assert.deepEqual(restorePlan(null), []);
+});

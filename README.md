@@ -56,7 +56,7 @@ Open [localhost:3000](http://localhost:3000) or the address Nuxt prints. The app
 The [map renderer](app/lib/scene.ts) draws both views from OpenStreetMap building footprints. [Daily profiles and events](app/data/campus.ts) determine each building’s occupancy. [Floor data](app/data/spaces.ts) covers 148 floors across 41 buildings.
 
 ```sh
-npx playwright install chromium webkit
+npx playwright install chromium firefox webkit
 npm run check
 ```
 

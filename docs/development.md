@@ -46,7 +46,7 @@ The quiet finder samples each minute of a proposed stay. Break planning estimate
 
 ## Run checks
 
-Install the two test browsers once with `npx playwright install chromium webkit`.
+Install the Playwright browsers once with `npx playwright install chromium firefox webkit`. The [browser projects](../playwright.config.ts) use desktop Chromium, Firefox at 1024 × 768 and mobile WebKit with touch input.
 
 | Command                            | Scope                                                                            |
 | ---------------------------------- | -------------------------------------------------------------------------------- |
@@ -54,7 +54,11 @@ Install the two test browsers once with `npx playwright install chromium webkit`
 | `npm run format`                   | Apply Prettier to the source and documentation                                   |
 | `npm run check`                    | Lint, formatting check, TypeScript, unit tests, static build and Playwright      |
 | `npm run build && npm run preview` | Generate the site and serve it at [127.0.0.1:4398](http://127.0.0.1:4398)        |
-| `npm run test:e2e`                 | Run Chromium and mobile WebKit against an existing build on port 4399            |
+| `npm run test:e2e`                 | Run all three browser projects against an existing build on port 4399            |
+
+To run one suite after a build, use `npm run test:e2e -- planning.spec.ts --project=phone`. The project names are `desktop`, `firefox` and `phone`. Failed browser tests leave screenshots and traces in `test-results/`.
+
+[Unit tests](../tests/unit) check the crowd model, floor estimates, walking time, saved visits and label placement. [Browser tests](../tests/e2e) exercise the generated site, including image loading, keyboard navigation and recovery when storage or the campus drawing is unavailable. Both suites run in CI, and `npm run typecheck` also checks the test files.
 
 The browser stores saved places and visits in `cwruded-v1` and the theme override in `cwruded-appearance`. Use a fresh browser profile to test first use. The site keeps operating in memory if browser storage is unavailable.
 

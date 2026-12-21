@@ -7,6 +7,7 @@ export default defineConfig({
   use: { baseURL, trace: "retain-on-failure", screenshot: "only-on-failure", actionTimeout: 5500 },
   projects: [
     { name: "desktop", use: { browserName: "chromium", viewport: { width: 1366, height: 830 } } },
+    { name: "firefox", use: { browserName: "firefox", viewport: { width: 1024, height: 768 } } },
     {
       name: "phone",
       use: { browserName: "webkit", viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true },

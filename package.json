@@ -9,7 +9,7 @@
     "generate": "nuxt generate",
     "preview": "serve .output/public --listen tcp://127.0.0.1:4398 --no-clipboard",
     "postinstall": "nuxt prepare",
-    "typecheck": "nuxt typecheck",
+    "typecheck": "nuxt typecheck && tsc -p tests/tsconfig.json",
     "test": "tsx --test tests/unit/*.test.ts",
     "test:e2e": "playwright test",
     "lint": "eslint . --max-warnings=0",
