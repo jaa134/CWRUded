@@ -11,6 +11,20 @@
   height: 88px;
 }
 
+@media (max-width: 360px) {
+  .detail-photo img {
+    width: 82px;
+    height: 78px;
+  }
+}
+
+@media (min-width: 480px) and (max-height: 480px) {
+  .detail-photo img {
+    width: 70px;
+    height: 70px;
+  }
+}
+
 .detail-photo svg {
   position: absolute;
   bottom: 5px;

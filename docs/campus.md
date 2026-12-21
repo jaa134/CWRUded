@@ -28,7 +28,9 @@ The simulated readings assume equal capacity across a building’s featured spac
 
 [Directory entries](../app/data/locations.ts) link to 62 markers on the [CWRU map](https://map.case.edu/?id=2244). Search also recognizes 42 building codes used in the student information system. The [Cleveland Museum of Art](https://www.clevelandart.org/plan-your-visit/directions-and-parking), [Cleveland Botanical Garden](https://holdenfg.org/cleveland-botanical-garden/), [moCa Cleveland](https://www.mocacleveland.org/visit) and [Severance Music Center](https://www.clevelandorchestra.com/visit/severance-music-center/parking-and-directions) publish their own visitor information.
 
-Walking directions send the destination to Google Maps when you follow the link. For a large site, a street address may take you to a different side of the building. Check posted signs for entrance changes and accessible routes.
+The in-app route preview uses a [local path network](../app/data/walkways.json) adapted from the same OpenStreetMap data as the campus map. Some paths have limited coverage of stairs, shelter and entrance restrictions. The demo cannot verify accessible routes or current construction. Estimated noise and facilities are fictional.
+
+The external link for walking directions sends the destination to Google Maps when you follow the link. For a large site, a street address may take you to a different side of the building. Check posted signs for entrance changes and accessible routes.
 
 All 70 places have a local photo and a thumbnail. These three views benefit from a little context. The building names open the corresponding markers on the CWRU map.
 

@@ -1,9 +1,24 @@
 <script setup lang="ts">
-  import { Box, Map as MapIcon, Plus, Minus, Scan, RotateCcw, RotateCw, ArrowUp } from "@lucide/vue";
+  import {
+    Box,
+    Map as MapIcon,
+    Plus,
+    Minus,
+    Scan,
+    RotateCcw,
+    RotateCw,
+    ArrowUp,
+    Layers,
+    Footprints,
+    Volume2,
+  } from "@lucide/vue";
   import { places, type Place } from "~/data/places";
   import { crowd, level, capacity } from "~/lib/occupancy";
+  import { noise, sounds } from "~/lib/insights";
+  import type { Route } from "~/lib/walking";
   import { loadScene, type Scene } from "~/lib/map/scene";
   import { draw } from "~/lib/map/renderer";
+  import { routeViewport } from "~/lib/map/fit";
   import { projection } from "~/lib/map/projection";
   import { layoutMarkers, type MapBounds, type Size, type Marker } from "~/lib/map/markerLayout";
 
@@ -26,11 +41,14 @@
     "wade",
   ]);
 
-  const props = defineProps<{ list: Place[]; selected?: Place }>();
+  const props = defineProps<{ list: Place[]; selected?: Place; route?: Route }>();
   const emit = defineEmits<{ select: [p: Place] }>();
 
-  const { day, time, forecast } = useCampus();
+  const { day, time, forecast, panel, layers, soundMap, walk, startWalk } = useCampus();
   const dark = useState<boolean>("dark");
+
+  const noiseMode = computed(() => soundMap.value && !walk.value);
+  const legend = computed(() => (noiseMode.value ? ["Low", "Medium", "High"] : ["Quiet", "Moderate", "Busy"]));
 
   const timeline = useTemplateRef("timeline");
   defineExpose({ chooseTime: (hour: number) => timeline.value?.chooseTime(hour) });
@@ -45,28 +63,40 @@
   let controls: MapBounds[] = [];
   const metrics = new Map<string, Size>();
 
-  const pins = shallowRef<(Marker & { occupancy: number | null })[]>([]);
+  const pins = shallowRef<(Marker & { occupancy: number | null; tone: ReturnType<typeof level> })[]>([]);
   const failed = ref(false);
 
-  const { camera, is3d, zoom, reset, keys, startPointer, movePointer, endPointer, cancelPointer } = useMapCamera(
-    props,
-    (x, y) => {
+  const { camera, routeFrame, is3d, zoom, reset, keys, startPointer, movePointer, endPointer, cancelPointer } =
+    useMapCamera(props, (x, y) => {
+      if (walk.value) return;
       const spot = atPoint?.(x, y);
       if (spot) emit("select", spot);
-    },
-  );
+    });
 
   // Keep landmark priority independent of directory sorting and crowd levels.
   const ordered = computed(() => {
+    if (walk.value) return places.filter((p) => p.id === walk.value?.from || p.id === walk.value?.to);
+
     const selected = props.selected;
     const ids = new Set(props.list.map((place) => place.id));
     const visible = places.filter((place) => place.id !== selected?.id && ids.has(place.id));
+
     if (selected) visible.unshift(selected);
     return visible;
   });
 
   const readings = computed(
     () => new Map(ordered.value.map((place) => [place.id, crowd(place, day.value, time.value)])),
+  );
+
+  const tones = computed(
+    () =>
+      new Map(
+        ordered.value.map((p) => {
+          const value = readings.value.get(p.id) ?? null;
+          return [p.id, noiseMode.value ? noise(p, day.value, time.value, value) : level(value)];
+        }),
+      ),
   );
 
   let animation = 0;
@@ -81,13 +111,15 @@
 
     const { project } = projection(camera);
 
-    const anchors = ordered.value.map((p) => ({
-      p,
-      name: metrics.get(p.id)!,
-      secondary:
-        ordered.value.length > 12 && camera.scale < 1.08 && p.id !== props.selected?.id && !landmarks.has(p.id),
-      ...project(p.x, p.y, scene?.roofs.get(p.id)),
-    }));
+    const anchors = walk.value
+      ? []
+      : ordered.value.map((p) => ({
+          p,
+          name: metrics.get(p.id)!,
+          secondary:
+            ordered.value.length > 12 && camera.scale < 1.08 && p.id !== props.selected?.id && !landmarks.has(p.id),
+          ...project(p.x, p.y, scene?.roofs.get(p.id)),
+        }));
 
     const { markers, reserved } = layoutMarkers(anchors, camera, controls);
 
@@ -95,13 +127,17 @@
       atPoint = draw(canvas.value, {
         scene,
         camera,
-        readings: readings.value,
+        tones: tones.value,
         selected: props.selected,
         dark: dark.value,
         reserved,
       });
 
-      pins.value = markers.map((marker) => ({ ...marker, occupancy: readings.value.get(marker.p.id) ?? null }));
+      pins.value = markers.map((marker) => ({
+        ...marker,
+        occupancy: readings.value.get(marker.p.id) ?? null,
+        tone: tones.value.get(marker.p.id)!,
+      }));
     } catch (error) {
       showError(error);
     }
@@ -136,11 +172,12 @@
     }
   }
 
-  function pinLabel(name: string, occupancy: number | null) {
+  function pinLabel(name: string, occupancy: number | null, tone: keyof typeof sounds) {
     if (occupancy === null) return `${name} · Closed`;
 
     const prefix = forecast.value ? "Forecast · " : "";
-    return `${name} · ${prefix}${level(occupancy)} ${capacity(occupancy)}`;
+    const sound = noiseMode.value ? " · " + sounds[tone] + " noise" : "";
+    return `${name} · ${prefix}${level(occupancy)} ${capacity(occupancy)}${sound}`;
   }
 
   function position(rect: MapBounds, origin?: MapBounds) {
@@ -154,7 +191,11 @@
 
   onMounted(() => {
     const container = frame.value!;
-    const overlays = Array.from(container.querySelectorAll(".map-toolbar,.legend,.map-tools,.time-bar,.source"));
+
+    const overlays = [".map-toolbar", ".map-tools", ".time-bar", ".legend", ".source"].map((selector) =>
+      container.querySelector(selector)!,
+    );
+
     const drawer = container.parentElement?.querySelector(".drawer");
     if (drawer) overlays.push(drawer);
 
@@ -183,6 +224,11 @@
       const width = Math.round(rect.width);
       const height = Math.round(rect.height);
 
+      if (walk.value) {
+        const [toolbar, tools, timeline] = controls;
+        routeFrame.value = routeViewport(width, toolbar!, tools!, timeline!);
+      }
+
       if (camera.width !== width || camera.height !== height) {
         camera.width = width;
         camera.height = height;
@@ -202,7 +248,7 @@
     void loadMap();
   });
 
-  watch([camera, dark, readings], render);
+  watch([camera, dark, readings, tones], render);
 
   onBeforeUnmount(() => {
     observer?.disconnect();
@@ -216,11 +262,12 @@
   <section
     ref="frame"
     class="campus-map"
+    :class="{ walking: walk, 'map-unavailable': failed }"
     aria-label="Interactive campus map"
   >
     <canvas
       ref="canvas"
-      tabindex="0"
+      :tabindex="failed ? -1 : 0"
       aria-label="Campus map. Use arrow keys to pan, plus and minus to zoom, Home to reset."
       @keydown="keys"
       @contextmenu.prevent
@@ -237,7 +284,8 @@
       class="map-error"
       role="status"
     >
-      Campus drawing unavailable. Select a place from the list.
+      Campus drawing unavailable.
+      <span>Select a place from the list.</span>
       <button
         class="text-btn"
         @click="loadMap"
@@ -260,27 +308,46 @@
       />
     </div>
 
+    <WalkOverlay
+      v-if="route && !failed"
+      :camera="camera"
+      :route="route"
+    />
+
     <button
       v-for="pin in pins"
       :key="pin.p.id"
       class="map-pin"
       :data-place="pin.p.id"
       :data-size="pin.variant"
-      :class="[
-        level(pin.occupancy),
-        { focused: selected?.id === pin.p.id, forecast: forecast && pin.occupancy !== null },
-      ]"
+      :class="[pin.tone, { focused: selected?.id === pin.p.id, forecast: forecast && pin.occupancy !== null }]"
       :style="position(pin.badge)"
-      :aria-label="pinLabel(pin.p.name, pin.occupancy)"
+      :aria-label="pinLabel(pin.p.name, pin.occupancy, pin.tone)"
       @click="emit('select', pin.p)"
     >
       <span class="pin-badge">
-        <SpotIcon
-          v-if="pin.variant === 'icon' || (pin.variant === 'full' && pin.occupancy !== null)"
-          :place="pin.p"
-          :size="16"
-        />
-        <span v-if="pin.variant !== 'icon'">{{ capacity(pin.occupancy, forecast) }}</span>
+        <template v-if="noiseMode && pin.occupancy !== null">
+          <Volume2
+            v-if="pin.variant === 'icon'"
+            :size="16"
+          />
+
+          <span
+            v-else
+            class="noise-badge"
+          >
+            {{ forecast ? "≈\u00a0" : "" }}{{ pin.tone === "Moderate" ? "Med" : sounds[pin.tone] }}
+          </span>
+        </template>
+
+        <template v-else>
+          <SpotIcon
+            v-if="pin.variant === 'icon' || (pin.variant === 'full' && pin.occupancy !== null)"
+            :place="pin.p"
+            :size="16"
+          />
+          <span v-if="pin.variant !== 'icon'">{{ capacity(pin.occupancy, forecast) }}</span>
+        </template>
       </span>
 
       <span
@@ -292,8 +359,12 @@
       </span>
     </button>
 
-    <div class="map-toolbar raised">
+    <div
+      v-show="!failed || !walk"
+      class="map-toolbar raised"
+    >
       <button
+        v-show="!failed"
         :aria-pressed="!is3d"
         @click="is3d = false"
       >
@@ -302,26 +373,56 @@
       </button>
 
       <button
+        v-show="!failed"
         :aria-pressed="is3d"
         @click="is3d = true"
       >
         <Box />
         3D
       </button>
+
+      <template v-if="!walk">
+        <button
+          class="map-action"
+          title="Map layers"
+          aria-label="Map layers"
+          :class="{ chosen: layers.length || soundMap }"
+          @click="panel = 'layers'"
+        >
+          <Layers />
+          <span>Layers</span>
+        </button>
+
+        <button
+          class="map-action"
+          title="Walking routes"
+          aria-label="Walking routes"
+          @click="startWalk()"
+        >
+          <Footprints />
+          <span>Walk</span>
+        </button>
+      </template>
     </div>
 
-    <div class="legend raised">
+    <div
+      v-show="!walk && !failed"
+      class="legend raised"
+    >
       <span
-        v-for="label in ['Quiet', 'Moderate', 'Busy']"
+        v-for="(label, index) in legend"
         :key="label"
-        :class="label"
+        :class="['Quiet', 'Moderate', 'Busy'][index]"
       >
         <i class="dot" />
         {{ label }}
       </span>
     </div>
 
-    <div class="map-tools">
+    <div
+      v-show="!failed"
+      class="map-tools"
+    >
       <button
         class="north raised"
         aria-label="Point north"

@@ -174,9 +174,12 @@ test("names, markers and controls have separate tap targets on both maps", async
     [390, 844],
     [320, 620],
     [320, 480],
+    [320, 320],
+    [412, 380],
     [480, 320],
     [568, 320],
     [844, 390],
+    [960, 480],
     [1024, 768],
     [1920, 1080],
   ] as const) {

@@ -21,6 +21,7 @@
     extras: [],
     start: time.value,
     duration: quiet ? 30 : 45,
+    lowNoise: false,
     day: day.value,
     from: "ksl",
     to: "nord",
@@ -112,6 +113,17 @@
       </button>
     </div>
   </div>
+
+  <label
+    v-if="quiet"
+    class="noise-filter"
+  >
+    <input
+      v-model="prefs.lowNoise"
+      type="checkbox"
+    />
+    Low noise for the whole visit
+  </label>
 
   <AmenityPicker v-model="prefs.extras" />
 

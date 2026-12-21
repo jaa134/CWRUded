@@ -1,10 +1,17 @@
 import { places, type Place } from "../data/places";
-import { projection, type Camera } from "../lib/map/projection";
+import type { Route } from "../lib/walking";
+import { projectedBounds, fitRoute, maxRouteZoom } from "../lib/map/fit";
+import type { MapBounds } from "../lib/map/markerLayout";
+import type { Camera } from "../lib/map/projection";
 
-export function useMapCamera(props: { list: Place[]; selected?: Place }, onTap: (x: number, y: number) => void) {
+export function useMapCamera(
+  props: { list: Place[]; selected?: Place; route?: Route },
+  onTap: (x: number, y: number) => void,
+) {
   const { is3d } = useCampus();
 
   const camera = reactive<Camera>({ width: 0, height: 0, scale: 1, angle: 0, tilt: 0, x: 0, y: 0 });
+  const routeFrame = shallowRef<MapBounds>();
   const mobile = computed(() => camera.width < 620);
 
   function baseScale() {
@@ -17,35 +24,37 @@ export function useMapCamera(props: { list: Place[]; selected?: Place }, onTap: 
     camera.tilt = is3d.value ? 0.89 : 0;
   }
 
+  function fitWalk() {
+    if (!props.route || !routeFrame.value || !camera.width || !camera.height) return;
+    Object.assign(camera, fitRoute(camera, props.route.points, routeFrame.value));
+  }
+
+  function fitPlaces() {
+    const { left, right, top, bottom } = projectedBounds(camera, props.list);
+
+    camera.scale = Math.max(
+      0.32,
+      Math.min(1.25, (camera.width - 145) / (right - left), (camera.height - 262) / (bottom - top)),
+    );
+
+    camera.x = 0;
+    camera.y = 0;
+    move((-(left + right) * camera.scale) / 2, (-(top + bottom) * camera.scale) / 2);
+  }
+
   function reset() {
     resetOrientation();
     camera.scale = baseScale() * (is3d.value ? 1 : 0.86);
     camera.x = mobile.value ? -20 : 42;
     camera.y = mobile.value ? 50 : 75;
 
-    if (props.selected) focus(props.selected);
+    // Keep the library cluster below the toolbar in very shallow map panes.
+    if (camera.height < 220) camera.y = -10;
+
+    if (props.route) fitWalk();
+    else if (props.selected) focus(props.selected);
     else if (props.list.length === 1) focus(props.list[0]!);
-    else if (props.list.length > 1 && props.list.length < places.length) {
-      const { project } = projection({ ...camera, x: 0, y: 0, scale: 1, width: 0, height: 0 });
-      const points = props.list.map((p) => project(p.x, p.y));
-
-      const xs = points.map((p) => p.x);
-      const ys = points.map((p) => p.y);
-
-      const left = Math.min(...xs);
-      const right = Math.max(...xs);
-      const top = Math.min(...ys);
-      const bottom = Math.max(...ys);
-
-      camera.scale = Math.max(
-        0.32,
-        Math.min(1.25, (camera.width - 145) / (right - left), (camera.height - 262) / (bottom - top)),
-      );
-
-      camera.x = 0;
-      camera.y = 0;
-      move((-(left + right) * camera.scale) / 2, (-(top + bottom) * camera.scale) / 2);
-    }
+    else if (props.list.length > 1 && props.list.length < places.length) fitPlaces();
   }
 
   function focus(p: Place) {
@@ -74,13 +83,29 @@ export function useMapCamera(props: { list: Place[]; selected?: Place }, onTap: 
     },
   );
 
+  watch(
+    () => props.route,
+    (route, old) => {
+      if (route && route.points !== old?.points) fitWalk();
+      else if (!route) reset();
+    },
+  );
+
+  watch([() => camera.angle, routeFrame], fitWalk);
+
   watch(is3d, () => {
+    if (props.route) {
+      reset();
+      return;
+    }
+
     if (props.list.length < places.length && !props.selected) reset();
     else resetOrientation();
   });
 
   function zoom(by: number) {
-    camera.scale = Math.min(4, Math.max(0.32, camera.scale * by));
+    const maximum = props.route ? maxRouteZoom : 5;
+    camera.scale = Math.min(maximum, Math.max(props.route ? 0.015 : 0.32, camera.scale * by));
   }
 
   function move(dx: number, dy: number) {
@@ -147,5 +172,5 @@ export function useMapCamera(props: { list: Place[]; selected?: Place }, onTap: 
     action();
   }
 
-  return { camera, is3d, zoom, reset, keys, startPointer, movePointer, endPointer, cancelPointer };
+  return { camera, routeFrame, is3d, zoom, reset, keys, startPointer, movePointer, endPointer, cancelPointer };
 }

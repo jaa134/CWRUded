@@ -1,6 +1,7 @@
 import { eventsById } from "../data/events";
 import { findPlace } from "../data/places";
 import { breakdowns } from "../data/spaces";
+import { canVisit } from "./access";
 import { days } from "./time";
 
 export type Slot = {
@@ -48,7 +49,7 @@ export function restorePlan(entries: unknown): Slot[] {
     if (typeof title !== "string" || !title.trim()) continue;
 
     if (!Number.isFinite(start) || !Number.isFinite(end) || start >= end) continue;
-    if (start < destination.open || end > destination.close) continue;
+    if (!canVisit(destination, day, start, end)) continue;
 
     const rooms = breakdowns[destination.id]?.spaces;
     if (space !== undefined && !rooms?.some((room) => room.name === space)) continue;

@@ -2,7 +2,7 @@
   import { Play, Pause, RefreshCcw } from "@lucide/vue";
   import { clock, now, today, firstHour, lastHour, timeStep, timePosition } from "~/lib/time";
 
-  const { time, day, panel, expanded, forecast, selected } = useCampus();
+  const { time, day, panel, expanded, forecast, selected, walk, editingWalk } = useCampus();
 
   const ticks = computed(() => [firstHour, 9, day.value === today ? now : 12, 15, 18, 21, lastHour]);
   const isNow = (hour: number) => day.value === today && hour === now;
@@ -10,7 +10,7 @@
   const playing = ref(false);
   let timer: ReturnType<typeof setInterval> | undefined;
 
-  watch([panel, expanded, selected], stop);
+  watch([panel, expanded, selected, walk, editingWalk], stop);
 
   function stop() {
     clearInterval(timer);

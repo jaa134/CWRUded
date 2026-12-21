@@ -189,8 +189,7 @@ dialog {
   font-weight: 500;
 }
 
-.event-group .card,
-.saved-list {
+.event-group .card {
   padding-block: 2px;
 }
 

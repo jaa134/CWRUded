@@ -14,7 +14,25 @@ test("an incomplete campus file can be retried and a good drawing is reused on r
   await page.goto("/");
   await expect(page.getByText(/Campus drawing unavailable/)).toBeVisible();
 
+  const initialSize = page.viewportSize()!;
+
+  for (const size of [
+    initialSize,
+    { width: 320, height: 480 },
+    { width: 480, height: 320 },
+    { width: 360, height: 320 },
+  ]) {
+    await page.setViewportSize(size);
+    const retry = button(page, "Retry map");
+    await expect(retry).toBeInViewport({ ratio: 0.99 });
+    const retryBox = (await retry.boundingBox())!;
+    const timeline = (await page.locator(".time-bar").boundingBox())!;
+
+    expect(retryBox.y + retryBox.height).toBeLessThan(timeline.y);
+  }
+
   await button(page, "Retry map").click();
+  await page.setViewportSize(initialSize);
   const library = page.locator('.map-pin[data-place="ksl"]');
   await expect(library).toBeVisible();
   await expect(button(page, "Retry map")).toHaveCount(0);

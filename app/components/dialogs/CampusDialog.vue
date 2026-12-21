@@ -28,6 +28,8 @@
   }
 
   const titles = {
+    layers: "Map layers",
+    week: "Weekly heatmap",
     quiet: "Find a quiet spot",
     break: "Plan a break",
     date: "Choose a day",
@@ -50,6 +52,7 @@
   <dialog
     ref="dialog"
     aria-labelledby="dialog-label"
+    :class="{ 'tool-dialog': panel === 'week' || panel === 'layers', 'weekly-dialog': panel === 'week' }"
     @scroll="trackScroll"
     @cancel.prevent="close"
     @click.self="close"
@@ -99,8 +102,8 @@
         </p>
 
         <p>
-          All events, hours, amenities and crowd estimates are fictional. Percentages show simulated occupancy. Quiet
-          means under 40%, moderate is 40–69%, and busy is 70% or higher.
+          All events, access hours, amenities, noise and crowd estimates are fictional. Percentages show simulated
+          occupancy. Quiet means under 40%, moderate is 40–69%, and busy is 70% or higher.
         </p>
 
         <p>
@@ -116,7 +119,8 @@
           >
             OpenStreetMap data
           </a>
-          with approximate heights. Walking times are rough estimates. Saved places and plans stay in this browser.
+          with approximate heights. Routes illustrate possible paths between approximate entrances. Times are estimates.
+          Check posted signs for access and stairs. Saved places and plans stay in this browser.
         </p>
 
         <p>
@@ -168,6 +172,8 @@
         v-else-if="panel === 'event' && currentEvent"
         :event="currentEvent"
       />
+      <WeeklyHeatmap v-else-if="panel === 'week'" />
+      <MapLayers v-else-if="panel === 'layers'" />
       <PlaceFilters v-else-if="panel === 'filters'" />
       <VisitForm v-else-if="panel === 'visit'" />
       <SpotFinder

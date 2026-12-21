@@ -26,7 +26,7 @@
 </script>
 
 <template>
-  <div class="page-wrap day-page">
+  <div class="page-wrap">
     <div class="page-title">
       <div>
         <h1>My day</h1>

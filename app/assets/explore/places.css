@@ -41,6 +41,19 @@
 
 .detail-head .detail-name {
   min-width: 0;
+  container-type: inline-size;
+}
+
+/* A forecast still has the ≈ marker and an accessible label in tight headers. */
+@container (width < 250px) {
+  .detail-name .forecast-label {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    white-space: nowrap;
+  }
 }
 
 .bars {
@@ -105,11 +118,6 @@
 
   .detail-meta {
     gap: 10px;
-  }
-
-  .detail-meta img {
-    width: 73px;
-    height: 72px;
   }
 
   .detail-meta div {

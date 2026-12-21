@@ -1,5 +1,5 @@
 import type { Place } from "../../data/places";
-import { level } from "../occupancy";
+import type { level } from "../occupancy";
 import { overlaps, type MapBounds } from "./markerLayout";
 import { projection, type Camera } from "./projection";
 import { palettes } from "./palette";
@@ -8,7 +8,7 @@ import { heightScale, type Scene } from "./scene";
 interface DrawOptions {
   scene: Scene;
   camera: Camera;
-  readings: ReadonlyMap<string, number | null>;
+  tones: ReadonlyMap<string, ReturnType<typeof level>>;
   selected?: Place;
   dark: boolean;
   reserved: readonly MapBounds[];
@@ -20,7 +20,7 @@ function canvasContext(canvas: HTMLCanvasElement) {
   return context;
 }
 
-export function draw(canvas: HTMLCanvasElement, { scene, camera, readings, selected, dark, reserved }: DrawOptions) {
+export function draw(canvas: HTMLCanvasElement, { scene, camera, tones, selected, dark, reserved }: DrawOptions) {
   const { width, height, scale, tilt } = camera;
   const palette = dark ? palettes.night : palettes.day;
 
@@ -118,8 +118,8 @@ export function draw(canvas: HTMLCanvasElement, { scene, camera, readings, selec
   // Extrude each footprint vertically. Winding determines which wall normals face the viewer.
   for (const { item } of buildings) {
     const { spot, h, outline, dir, faces } = item;
-    const tinted = spot && readings.has(spot.id);
-    const colors = tinted ? palette.spots[level(readings.get(spot.id) ?? null)] : palette.building;
+    const tinted = spot && tones.has(spot.id);
+    const colors = tinted ? palette.spots[tones.get(spot.id)!] : palette.building;
 
     const lift = z * h * heightScale;
 
@@ -296,7 +296,7 @@ export function draw(canvas: HTMLCanvasElement, { scene, camera, readings, selec
       if (!ctx.isPointInPath(item.outline, x * density, y * density)) continue;
 
       screen();
-      return item.spot && readings.has(item.spot.id) ? item.spot : undefined;
+      return item.spot && tones.has(item.spot.id) ? item.spot : undefined;
     }
 
     screen();

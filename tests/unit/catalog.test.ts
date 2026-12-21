@@ -8,6 +8,7 @@ import { places, place, amenities } from "../../app/data/places";
 import { locations, walkingDirections } from "../../app/data/locations";
 import { photos } from "../../app/data/photos";
 import { breakdowns } from "../../app/data/spaces";
+import { canVisit, accessHours } from "../../app/lib/access";
 import { isGeometry } from "../../app/lib/map/geometry";
 
 test("place and building identifiers are unique and every demand profile covers the day", () => {
@@ -57,7 +58,8 @@ test("chart, venues and map data cover every spot", () => {
     for (let day = 0; day < 7; day++)
       for (const h of hours) {
         const n = crowd(p, day, h);
-        if (h >= p.open && h < p.close) assert.ok(n !== null && n > 0 && n < 100);
+        if (accessHours(p, day).some(([start, end]) => start <= h && h < end))
+          assert.ok(n !== null && n > 0 && n < 100);
         else assert.equal(n, null);
       }
   }
@@ -72,7 +74,7 @@ test("event windows end exclusively and fit the opening hours", () => {
 
   for (const e of events) {
     const p = place(e.location);
-    assert.ok(e.start >= p.open && e.end <= p.close && e.start < e.end);
+    assert.ok(canVisit(p, e.day, e.start, e.end));
     assert.ok(activeEvents(p, e.day, e.start).includes(e));
     assert.ok(!activeEvents(p, e.day, e.end).includes(e));
   }

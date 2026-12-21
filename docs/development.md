@@ -8,20 +8,24 @@ Use Node.js 24 and npm. Run `npm ci` from the project root, then `npm run dev`. 
 
 The app separates the [campus catalog](../app/data) from the [calculations](../app/lib) and [Vue state](../app/composables). The [Explore](../app/components/explore) screen opens first. The [other tabs](../app/components/views) load when you open them.
 
-| Change                                         | Start here                                                                                                                                             |
-| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Buildings, amenities, hours and daily profiles | [places.ts](../app/data/places.ts)                                                                                                                     |
-| Events and location lookups                    | [events.ts](../app/data/events.ts)                                                                                                                     |
-| Floor names and study areas                    | [spaces.ts](../app/data/spaces.ts) and [SpaceSelector.vue](../app/components/explore/SpaceSelector.vue)                                                |
-| Building codes, addresses and photos           | [locations.ts](../app/data/locations.ts) and [photos.ts](../app/data/photos.ts)                                                                        |
-| Search and sort order                          | [directory.ts](../app/lib/directory.ts)                                                                                                                |
-| Timeline, forecasts and room demand            | [time.ts](../app/lib/time.ts) and [occupancy.ts](../app/lib/occupancy.ts)                                                                              |
-| Map gestures and controls                      | [useMapCamera.ts](../app/composables/useMapCamera.ts) and [CampusMap.vue](../app/components/map/CampusMap.vue)                                         |
-| Map loading, drawing and labels                | [scene.ts](../app/lib/map/scene.ts), [renderer.ts](../app/lib/map/renderer.ts) and [markerLayout.ts](../app/lib/map/markerLayout.ts)                   |
-| Quiet spots, breaks and visit conflicts        | [planning.ts](../app/lib/planning.ts), [schedule.ts](../app/lib/schedule.ts) and [dialog forms](../app/components/dialogs)                             |
-| Navigation, bookmarks and browser storage      | [useCampus.ts](../app/composables/useCampus.ts), [useCampusStorage.ts](../app/composables/useCampusStorage.ts) and [storage.ts](../app/lib/storage.ts) |
-| Themes and responsive layouts                  | [useAppearance.ts](../app/composables/useAppearance.ts), [colors.css](../app/assets/colors.css) and [stylesheet order](../app/assets/main.css)         |
-| Home screen icons, metadata and sharing        | [site.webmanifest](../public/site.webmanifest) and [nuxt.config.ts](../nuxt.config.ts)                                                                 |
+| Change                                         | Start here                                                                                                                                                           |
+| ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Buildings, amenities, hours and daily profiles | [places.ts](../app/data/places.ts)                                                                                                                                   |
+| Events and location lookups                    | [events.ts](../app/data/events.ts)                                                                                                                                   |
+| Floor names and study areas                    | [spaces.ts](../app/data/spaces.ts) and [SpaceSelector.vue](../app/components/explore/SpaceSelector.vue)                                                              |
+| Building codes, addresses and photos           | [locations.ts](../app/data/locations.ts) and [photos.ts](../app/data/photos.ts)                                                                                      |
+| Search and sort order                          | [directory.ts](../app/lib/directory.ts)                                                                                                                              |
+| Timeline, forecasts and room demand            | [time.ts](../app/lib/time.ts) and [occupancy.ts](../app/lib/occupancy.ts)                                                                                            |
+| Access windows, noise and crowd changes        | [access.ts](../app/lib/access.ts), [insights.ts](../app/lib/insights.ts)                                                                                             |
+| Weekly heatmap and keyboard controls           | [heatmap.ts](../app/lib/heatmap.ts), [WeeklyHeatmap.vue](../app/components/dialogs/WeeklyHeatmap.vue) and [HeatmapRow.vue](../app/components/dialogs/HeatmapRow.vue) |
+| Walking routes and recommendations             | [walking.ts](../app/lib/walking.ts), [walkways.json](../app/data/walkways.json) and [alternatives.ts](../app/lib/alternatives.ts)                                    |
+| Map layers and simulated facilities            | [layers.ts](../app/data/layers.ts) and [MapLayers.vue](../app/components/dialogs/MapLayers.vue)                                                                      |
+| Map gestures and controls                      | [useMapCamera.ts](../app/composables/useMapCamera.ts), [fit.ts](../app/lib/map/fit.ts) and [CampusMap.vue](../app/components/map/CampusMap.vue)                      |
+| Map loading, drawing and labels                | [scene.ts](../app/lib/map/scene.ts), [renderer.ts](../app/lib/map/renderer.ts) and [markerLayout.ts](../app/lib/map/markerLayout.ts)                                 |
+| Quiet spots, breaks and visit conflicts        | [planning.ts](../app/lib/planning.ts), [schedule.ts](../app/lib/schedule.ts) and [dialog forms](../app/components/dialogs)                                           |
+| Navigation, bookmarks and browser storage      | [useCampus.ts](../app/composables/useCampus.ts), [useCampusStorage.ts](../app/composables/useCampusStorage.ts) and [storage.ts](../app/lib/storage.ts)               |
+| Themes and responsive layouts                  | [useAppearance.ts](../app/composables/useAppearance.ts), [colors.css](../app/assets/colors.css) and [stylesheet order](../app/assets/main.css)                       |
+| Home screen icons, metadata and sharing        | [site.webmanifest](../public/site.webmanifest) and [nuxt.config.ts](../nuxt.config.ts)                                                                               |
 
 ## Add a place
 
@@ -30,7 +34,8 @@ The app separates the [campus catalog](../app/data) from the [calculations](../a
 3. Add hours and a 12-value profile. The times in `knots` run from 6 AM to midnight. The app interpolates between values, applies the weekday factor and adds any active events. The closing time is exclusive.
 4. Add the address, any student information system code and the numeric CWRU map marker to `locations`. Open the marker link and verify the building. Check that the destination matches the place students would walk to.
 5. Add a local photo in `public/spots/<id>.webp`, a thumbnail in `public/spots/thumbs/<id>.webp`, an entry in `photos` and a source and available license in the credits. Check the crop at 74 × 66 pixels. Favor entrances and readable signs. For a historical photo or shared entrance, explain the view in the alt text and landmark hint.
-6. Search for the new place on a phone, switch maps and check the timeline at opening and closing. Update the counts and screenshots in the README when coverage changes.
+6. Link the place ID to an entrance junction in the walking network. Check that every other destination is reachable. Add any special weekend hours and facility layers.
+7. Search for the new place on a phone, switch maps and check the timeline at opening and closing. Update the counts and screenshots in the README when coverage changes.
 
 ## Model a floor or an event
 
@@ -48,7 +53,15 @@ The event schedule uses Monday as day 0 and decimal hours in Cleveland time. The
 
 The simulation uses `today` and `now` in [time.ts](../app/lib/time.ts) as its fixed reference. Moving the slider changes the selected time. `isForecast` checks both day and time against the reference. The chart paths share the same point at **Now** to avoid a break in the lines. Closed places have no numeric estimate.
 
-The quiet finder checks each minute of a proposed stay. It stops early if every eligible space has reached 40% at least once. Break planning estimates both walks from straight-line distance with a detour allowance and leaves at least ten minutes at the destination. These estimates are local calculations. Opening walking directions is a separate action.
+The quiet finder checks every minute of a proposed stay. It stops early if every eligible space hits 40% or violates an enabled noise limit. Noise estimates use the activity, occupancy, floor and active events. The typical baseline leaves out the event contribution, including its effect on how people are distributed between floors.
+
+`accessHours` returns one or more half-open intervals for the selected day, or an empty array for a full-day closure. Visits can end at closing. The planner, saved-visit validation and nearby suggestions use `canVisit` so a visit cannot straddle a break in access.
+
+## Walking network
+
+[walkways.json](../app/data/walkways.json) contains a compact, undirected network derived from the local OpenStreetMap extract. `stops` maps place IDs to junction indices. Each junction in `nodes` holds a pair of coordinates in the same metre grid as the campus drawing. Each edge stores its endpoint indices, a category (0 for ordinary paths, 1 for steps, 2 for cover), its length in metres and optional coordinate pairs for bends. Lengths come from the original paths before simplifying their shape.
+
+The planner searches this network locally and assumes 76 metres per minute. Fastest paths are cached by origin. Other preferences adjust search costs for nearby crowds or mapped cover, or exclude steps. Estimates always use the actual path length. Break planning allows both walks and at least ten minutes at the destination. Nearby alternatives favor walks within five minutes and check that the place stays open at least fifteen minutes after arrival.
 
 ## Run checks
 

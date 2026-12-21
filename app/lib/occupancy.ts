@@ -1,3 +1,4 @@
+import { closingTime } from "./access";
 import { activeEvents } from "../data/events";
 import type { Place } from "../data/places";
 import { breakdowns } from "../data/spaces";
@@ -6,7 +7,7 @@ export const knots = [6, 8, 10, 11.5, 12.5, 14, 16, 17.5, 19, 20.5, 22, 24];
 const weekdayFactors = [0.94, 1.04, 1, 1.07, 0.85];
 
 export function typical(p: Place, day: number, time: number) {
-  if (time < p.open || time >= p.close) return null;
+  if (closingTime(p, day, time) === undefined) return null;
 
   const i = knots.findIndex((k) => k > time);
   const ratio = (time - knots[i - 1]!) / (knots[i]! - knots[i - 1]!);
@@ -32,12 +33,16 @@ export const capacity = (n: number | null, forecast = false) =>
 
 // Treat the featured spaces as equal capacity in the demo. Redistribute overflow
 // so even very busy or very quiet buildings stay consistent with the map.
-export function rooms(p: Place, day: number, time: number, total = crowd(p, day, time)) {
+export function rooms(
+  p: Place,
+  day: number,
+  time: number,
+  total = crowd(p, day, time),
+  events = activeEvents(p, day, time),
+) {
   const spaces = breakdowns[p.id]?.spaces ?? [];
   if (!spaces.length) return [];
   if (total === null) return spaces.map((space) => ({ ...space, level: null }));
-
-  const events = activeEvents(p, day, time);
 
   const values = spaces.map(({ name, demand }) => {
     const [am, mid, pm] = demand;
@@ -77,6 +82,15 @@ function distributeDemand(values: number[], total: number) {
   return counts;
 }
 
+export function typicalReading(p: Place, day: number, time: number, space?: string) {
+  const usual = typical(p, day, time);
+  if (!space) return usual;
+
+  return rooms(p, day, time, usual, []).find((room) => room.name === space)?.level ?? null;
+}
+
 export function reading(p: Place, day: number, time: number, space?: string) {
-  return space ? (rooms(p, day, time).find((r) => r.name === space)?.level ?? null) : crowd(p, day, time);
+  if (!space) return crowd(p, day, time);
+
+  return rooms(p, day, time).find((room) => room.name === space)?.level ?? null;
 }

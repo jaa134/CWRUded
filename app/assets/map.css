@@ -392,20 +392,75 @@
   outline-offset: -2px;
 }
 
+/* Keep retry reachable between the directory tools and the timeline,
+   including in short split views where an overlay would cover it. */
+.campus-map.map-unavailable {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  place-items: center;
+}
+
+.map-unavailable .map-toolbar {
+  margin-top: var(--edge);
+}
+
+.map-unavailable .map-toolbar,
+.map-unavailable .time-bar {
+  position: static;
+  transform: none;
+}
+
+.map-unavailable .time-bar {
+  grid-row: 3;
+  margin-bottom: 22px;
+}
+
 .map-error {
-  position: absolute;
-  inset: 50% 60px auto 10px;
-  transform: translateY(-50%);
-  max-width: 320px;
-  margin-inline: auto;
-  padding: 12px;
+  position: relative;
+  grid-row: 2;
+  width: min(320px, 95%);
+  padding: 10px;
   border-radius: 12px;
   background: var(--panel);
   text-align: center;
 }
 
 .map-error .text-btn {
-  margin: 8px auto 0;
+  margin: 4px auto 0;
+  min-height: 32px;
+}
+
+@media (width < 480px), (max-width: 760px) and (height > 480px) {
+  .map-unavailable .time-bar {
+    margin-bottom: 40px;
+  }
+}
+
+@container (height <= 320px) {
+  .map-error {
+    padding: 4px;
+    font-size: 13px;
+  }
+
+  .map-error span {
+    display: none;
+  }
+}
+
+@container (height <= 238px) {
+  .map-unavailable .map-toolbar {
+    position: absolute;
+    left: 8px;
+    top: 8px;
+    margin: 0;
+  }
+
+  .map-error {
+    margin-left: 92px;
+    width: calc(100% - 108px);
+    padding: 0;
+  }
 }
 
 @media (max-width: 1030px) {
@@ -616,14 +671,6 @@
 }
 
 @container (max-width: 285px) {
-  .campus-map .legend {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 5px 8px;
-    gap: 2px;
-    font-size: 10px;
-  }
-
   .campus-map .map-tools {
     top: 84px;
     flex-direction: column;

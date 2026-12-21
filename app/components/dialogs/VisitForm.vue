@@ -2,6 +2,7 @@
   import { place, places } from "~/data/places";
   import { breakdowns } from "~/data/spaces";
   import { clock } from "~/lib/time";
+  import { canVisit, hoursLabel, closingTime } from "~/lib/access";
   import { visitId } from "~/lib/schedule";
 
   const { day, time, selected, space } = useCampus();
@@ -31,7 +32,8 @@
     return { ...entry, id: visitId(entry) };
   });
 
-  const valid = computed(() => visit.value.start >= venue.value.open && visit.value.end <= venue.value.close);
+  const valid = computed(() => canVisit(venue.value, prefs.day, visit.value.start, visit.value.end));
+  const close = computed(() => closingTime(venue.value, prefs.day, visit.value.start));
 </script>
 
 <template>
@@ -80,11 +82,21 @@
     v-model:duration="prefs.duration"
   />
 
+  <p>Access · {{ hoursLabel(venue, prefs.day) }}</p>
   <p
     v-if="!valid"
     class="notice"
   >
-    Outside opening hours. Choose a visit between {{ clock(venue.open) }} and {{ clock(venue.close) }}.
+    Outside opening hours. Choose a day and time when the building is open for your entire visit.
+  </p>
+
+  <p
+    v-else-if="close && close - visit.end <= 0.5"
+    class="notice"
+    role="status"
+  >
+    Closes at {{ clock(close) }} ·
+    {{ visit.end === close ? "Your visit ends at closing." : "Your visit ends within 30 minutes of closing." }}
   </p>
 
   <ScheduleAction

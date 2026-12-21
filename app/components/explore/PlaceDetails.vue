@@ -2,6 +2,8 @@
   import {
     Expand,
     CalendarPlus,
+    Footprints,
+    CalendarRange,
     ChevronDown,
     ChevronRight,
     ChartNoAxesColumn,
@@ -15,12 +17,16 @@
   import { level, capacity, typical, reading } from "~/lib/occupancy";
   import { eventsAt, activeEvents } from "~/data/events";
   import { locations, walkingDirections } from "~/data/locations";
+  import { periodLabels } from "~/lib/access";
+  import { services, hasLayer } from "~/data/layers";
   import { nextQuietTime } from "~/lib/planning";
 
   const { current, overall } = defineProps<{ current: Place; overall: number | null }>();
   const emit = defineEmits<{ chooseTime: [hour: number] }>();
 
-  const { day, time, forecast, space, expanded, panel, showEvent, navigate, compared } = useCampus();
+  const { day, time, forecast, space, expanded, panel, showEvent, navigate, compared, startWalk } = useCampus();
+
+  const periods = computed(() => periodLabels(current, day.value));
 
   const chart = computed(() => {
     return hours.map((h) => {
@@ -83,10 +89,22 @@
         <ArrowUpRight :size="14" />
       </a>
 
-      <span>
+      <button
+        class="access-hours"
+        :aria-label="'View weekly access hours. ' + periods.join(' · ')"
+        @click="panel = 'week'"
+      >
         <Clock3 :size="16" />
-        <span>{{ clock(current.open, true) }} – {{ clock(current.close, true) }}</span>
-      </span>
+        <span class="hour-windows">
+          <span
+            v-for="period in periods"
+            :key="period"
+          >
+            {{ period }}
+          </span>
+        </span>
+        <ChevronRight :size="14" />
+      </button>
 
       <span>
         <SpotIcon
@@ -115,6 +133,20 @@
       Compare
     </button>
   </div>
+
+  <div class="detail-section detail-tools">
+    <button @click="startWalk(current.id)">
+      <Footprints :size="16" />
+      Walking route
+    </button>
+
+    <button @click="panel = 'week'">
+      <CalendarRange :size="16" />
+      Weekly heatmap
+    </button>
+  </div>
+
+  <PlaceInsights :spot="current" />
 
   <SpaceSelector
     :place="current"
@@ -145,7 +177,7 @@
         :aria-pressed="time === h"
         @click="emit('chooseTime', h)"
       >
-        <span :style="{ height: (value ?? 3) + '%' }" />
+        <span :style="{ height: (value ?? 100) + '%' }" />
         <i
           v-if="isNow"
           class="now-marker"
@@ -173,8 +205,12 @@
       {{ clock(active[0]!.end) }}.
     </p>
 
-    <p v-else>
-      {{ overall === null ? "Closed at this time." : "Typical activity for this time. No events in progress." }}
+    <p
+      v-if="chart.some((row) => row.value === null)"
+      class="closed-key"
+    >
+      <i />
+      Hatched times are closed
     </p>
 
     <button
@@ -187,6 +223,8 @@
     </button>
   </section>
 
+  <NearbyPlaces :origin="current" />
+
   <section class="detail-section">
     <h3>Amenities</h3>
     <div class="tags">
@@ -195,6 +233,13 @@
         :key="i"
       >
         {{ amenities[i] }}
+      </span>
+
+      <span
+        v-for="name in services.filter((service) => hasLayer(current, service))"
+        :key="name"
+      >
+        {{ name }}
       </span>
     </div>
   </section>

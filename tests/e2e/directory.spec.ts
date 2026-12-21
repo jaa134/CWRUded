@@ -53,6 +53,10 @@ test("bookmarks work in memory when the browser blocks storage", async ({ page }
   await page.goto("/");
   await expect(page.getByText("Storage unavailable. Changes last until you reload.")).toBeVisible();
 
+  const warning = (await page.locator(".storage-note").boundingBox())!;
+  const drawer = (await page.locator(".drawer").boundingBox())!;
+  expect(drawer.y + drawer.height).toBeLessThanOrEqual(warning.y + 0.5);
+
   await page.locator('.map-pin[data-place="ksl"]').click();
   await button(page, "Save Kelvin Smith Library").click();
   await button(page, "Saved").click();

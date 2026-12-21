@@ -1,0 +1,427 @@
+.trend-week {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+}
+
+.trend-week .secondary {
+  color: var(--blue);
+}
+
+.weekly-dialog {
+  width: min(960px, calc(100% - 48px));
+}
+
+.week-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(270px, 32%);
+  gap: 24px;
+  align-items: start;
+}
+
+.week-inputs {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 12px;
+}
+
+.week-inputs:has(> :only-child) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.week-chart {
+  --day-width: 40px;
+  margin-top: 20px;
+}
+
+.heat-scale,
+.heat-key,
+.heat-selection,
+.heat-key span,
+.weekly-access h3,
+.weekly-access button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.heat-scale,
+.heat-key,
+.heat-row {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--dim);
+}
+
+.heat-scale {
+  margin: 0 0 7px var(--day-width);
+  justify-content: space-between;
+}
+
+.heat-row {
+  display: grid;
+  grid-template-columns: var(--day-width) minmax(0, 1fr);
+  align-items: center;
+}
+
+.heat-row.chosen > span {
+  color: var(--blue);
+  font-weight: 800;
+}
+
+.heat-track {
+  display: grid;
+  grid-template-columns: repeat(36, minmax(0, 1fr));
+  gap: 2px;
+  cursor: crosshair;
+  user-select: none;
+  touch-action: pan-y;
+  padding-block: 2px;
+  border-radius: 6px;
+}
+
+.heat-track:focus-visible {
+  outline-offset: 1px;
+}
+
+.heat-track i,
+.heat-key i {
+  position: relative;
+  display: block;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--color) var(--strength, 85%), var(--panel));
+  height: clamp(26px, 4dvh, 40px);
+}
+
+.heat-track .future::after {
+  content: "";
+  position: absolute;
+  inset: auto 18% 3px;
+  border-bottom: 2px solid var(--ink);
+  opacity: 0.82;
+}
+
+.heat-track .active {
+  z-index: 1;
+  outline: 2px solid var(--ink);
+  box-shadow: inset 0 0 0 1px var(--panel);
+}
+
+@media (hover: hover) {
+  .heat-track i:not(.active):hover {
+    outline: 1px solid var(--ink);
+  }
+}
+
+.heat-key {
+  justify-content: center;
+  gap: 8px 15px;
+  flex-wrap: wrap;
+  margin-top: 15px;
+}
+
+.heat-key i {
+  width: 12px;
+  height: 12px;
+}
+
+.heat-key .sample-forecast {
+  height: 2px;
+  border-radius: 0;
+  border-bottom: 2px dashed var(--ink);
+}
+
+.bars .Closed span,
+.heat-track i.Closed,
+.heat-key .Closed i,
+.closed-key i {
+  background: repeating-linear-gradient(-45deg, var(--line) 0 3px, var(--track) 3px 5px);
+}
+
+.heat-key .sample-now {
+  background: transparent;
+}
+
+/* Keep the crowd color visible around Now, even when the cell is selected. */
+.heat-track .now::after,
+.heat-key .sample-now::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: clamp(4px, 55%, 7px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: 0 0 0 1px var(--panel);
+}
+
+.detail-section .closed-key {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.closed-key i {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+}
+
+.weekly-access {
+  padding: 15px 12px;
+  border-radius: 14px;
+  background: var(--well);
+}
+
+.weekly-access h3 {
+  padding-left: 6px;
+}
+
+.weekly-access h3 svg {
+  color: var(--blue);
+}
+
+.weekly-access button {
+  width: 100%;
+  min-height: 38px;
+  padding: 7px 8px;
+  color: var(--dim);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: right;
+  line-height: 1.4;
+  border-radius: 8px;
+  justify-content: space-between;
+  font-variant-numeric: tabular-nums;
+}
+
+.weekly-access span {
+  text-wrap: balance;
+}
+
+.weekly-access button:hover {
+  background: var(--panel);
+}
+
+.weekly-access .chosen {
+  color: var(--blue);
+  background: var(--panel);
+  box-shadow: var(--lift);
+  font-weight: 680;
+}
+
+.weekly-access p {
+  margin: 10px 6px 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.weekly-access h3 + p {
+  margin-bottom: 8px;
+}
+
+.week-footer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 20px;
+  align-items: center;
+}
+
+.heat-selection {
+  justify-content: space-between;
+  max-width: 415px;
+  text-align: center;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.heat-selection .icon-btn {
+  background: var(--pale);
+  color: var(--blue);
+}
+
+.heat-selection .occupancy {
+  justify-content: center;
+  margin-top: 3px;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 850px) {
+  .week-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .weekly-dialog {
+    width: min(680px, calc(100% - 32px));
+  }
+}
+
+@media (max-width: 760px), (max-height: 540px) {
+  .trend-week {
+    gap: 6px;
+  }
+
+  .trend-week .secondary {
+    width: 38px;
+    min-height: 40px;
+    padding: 0;
+  }
+
+  .trend-week .secondary span {
+    display: none;
+  }
+
+  .trend-week .week-strip {
+    gap: 2px;
+    grid-column: auto;
+  }
+
+  .trend-week .week-strip button {
+    padding-inline: 0;
+  }
+}
+
+@media (max-width: 620px) {
+  .weekly-dialog {
+    width: 100%;
+  }
+
+  .week-inputs {
+    gap: 8px;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  }
+
+  .week-inputs .select-shell select {
+    font-size: 14px;
+    padding-inline: 9px 31px;
+  }
+
+  .week-inputs .select-shell::after {
+    right: 13px;
+  }
+
+  .week-chart {
+    --day-width: 32px;
+    margin-top: 14px;
+  }
+
+  .heat-track {
+    gap: 1px;
+  }
+
+  .heat-track i {
+    border-radius: 2px;
+    height: clamp(23px, 3.5dvh, 32px);
+  }
+
+  .heat-key {
+    font-size: 11px;
+    gap: 7px 10px;
+    margin-top: 10px;
+  }
+
+  .heat-key span {
+    gap: 4px;
+  }
+
+  .weekly-access {
+    padding: 11px 8px;
+  }
+
+  .week-footer {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .heat-selection {
+    max-width: none;
+  }
+
+  .week-footer .spot-actions button {
+    font-size: 13px;
+    padding-inline: 6px;
+  }
+}
+
+@media (max-width: 420px) {
+  .heat-key {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    column-gap: 24px;
+  }
+}
+
+@media (max-height: 510px) and (width < 480px) {
+  .week-layout.tool-scroll {
+    padding-block: 7px;
+  }
+
+  .week-layout .heat-track {
+    padding-block: 1px;
+  }
+
+  .heat-key {
+    gap: 5px 18px;
+    margin-top: 7px;
+  }
+}
+
+@media (max-height: 570px) {
+  .week-inputs .field {
+    gap: 3px;
+  }
+
+  .week-inputs select {
+    height: 37px;
+  }
+
+  .week-chart {
+    margin-top: 9px;
+  }
+
+  .heat-track i {
+    height: 21px;
+  }
+
+  .week-footer {
+    gap: 7px;
+  }
+
+  .week-footer .spot-actions button {
+    min-height: 38px;
+  }
+}
+
+@media (max-height: 480px) and (min-width: 480px) {
+  .week-footer {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+  }
+
+  .week-footer .spot-actions button {
+    font-size: 12px;
+    padding-inline: 9px;
+  }
+
+  .week-footer .primary svg {
+    display: none;
+  }
+
+  .heat-selection {
+    font-size: 12px;
+  }
+
+  .heat-selection .icon-btn {
+    width: 32px;
+    height: 34px;
+  }
+
+  .heat-selection .occupancy {
+    font-size: 12px;
+  }
+}

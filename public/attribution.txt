@@ -1,7 +1,10 @@
-Campus map geometry (campus.json) © OpenStreetMap contributors
+Campus map geometry (campus.json) and walking paths (walkways.json)
+© OpenStreetMap contributors
 https://www.openstreetmap.org/copyright
 The adapted database is available under the Open Database License (ODbL) 1.0.
 https://opendatacommons.org/licenses/odbl/1-0/
+Path data: https://github.com/jaa134/CWRUded/blob/main/app/data/walkways.json
 Coordinates are rounded metres east and south of 41.507, -81.608.
 Building heights in the rendering are approximate. Campus activity, events,
-amenities, times and crowd data are fictional.
+amenities, access hours, noise and crowd data are fictional.
+Walking routes are estimates between approximate entrances.

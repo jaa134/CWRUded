@@ -15,7 +15,7 @@
   import { initialFilters } from "./lib/directory";
   import type { Page } from "./composables/useCampus";
 
-  const { page, navigate, panel, day, localOnly, selected, settings, expanded } = useCampus();
+  const { page, navigate, panel, day, localOnly, selected, settings, expanded, walk, layers, soundMap } = useCampus();
   const { dark, label: appearanceLabel, toggle } = useAppearance();
 
   const nav = [
@@ -27,13 +27,19 @@
   ] as const;
 
   function go(label: Page) {
-    if (page.value === label && label === "Explore") settings.value = initialFilters();
+    if (page.value === label && label === "Explore") {
+      settings.value = initialFilters();
+      layers.value = [];
+      soundMap.value = false;
+    }
+
     navigate(label);
   }
 
   function keydown(e: KeyboardEvent) {
     if (e.key === "Escape" && !panel.value) {
-      if (selected.value) selected.value = undefined;
+      if (walk.value) walk.value = undefined;
+      else if (selected.value) selected.value = undefined;
       else if (expanded.value) expanded.value = false;
     }
   }
@@ -114,7 +120,7 @@
           @click="panel = 'date'"
         >
           <CalendarDays :size="17" />
-          {{ dayLabel(day) }}
+          <span>{{ dayLabel(day) }}</span>
           <ChevronDown :size="15" />
         </button>
 

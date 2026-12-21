@@ -1,3 +1,4 @@
+import { matchesLayers, type Layer } from "../data/layers";
 import { locations } from "../data/locations";
 import { places, type Activity, type Place } from "../data/places";
 import { breakdowns } from "../data/spaces";
@@ -5,7 +6,7 @@ import { level } from "./occupancy";
 
 export const sortOrders = ["Recommended", "Quietest", "Busiest", "Name"] as const;
 
-export interface DirectoryFilters {
+interface DirectoryFilters {
   search: string;
   activity: Activity | "All";
   order: (typeof sortOrders)[number];
@@ -39,7 +40,7 @@ const directory = places.map((place) => {
   return { place, text, hasFloors: listing?.type === "Floor" };
 });
 
-export function searchPlaces(filters: DirectoryFilters, read: (place: Place) => number | null) {
+export function searchPlaces(filters: DirectoryFilters, read: (place: Place) => number | null, layers: Layer[] = []) {
   const { activity, extras, floors, open, quiet, order } = filters;
   const terms = filters.search.toLowerCase().split(/\s+/).filter(Boolean);
   const sortByCrowd = order === "Quietest" || order === "Busiest";
@@ -48,6 +49,7 @@ export function searchPlaces(filters: DirectoryFilters, read: (place: Place) => 
   const scores = new Map<Place, number>();
 
   for (const { place, text, hasFloors } of directory) {
+    if (!matchesLayers(place, layers)) continue;
     if (activity !== "All" && !place.activities.includes(activity)) continue;
     if (floors && !hasFloors) continue;
     if (!terms.every((term) => text.includes(term))) continue;

@@ -27,7 +27,7 @@
 .event-img,
 .detail-meta img,
 .plan-image,
-.match-name img {
+.match-image {
   filter: var(--art);
 }
 

@@ -1,4 +1,4 @@
-@media (max-height: 480px) and (orientation: landscape) {
+@media (min-width: 480px) and (max-height: 480px) {
   :root {
     --header: 46px;
     --nav: calc(46px + env(safe-area-inset-bottom));
@@ -100,12 +100,13 @@
   }
 
   .drawer .place-main {
-    padding-block: 12px;
+    padding-block: 16px;
   }
 
   .drawer .spaces-link {
     font-size: 11px;
-    bottom: 1px;
+    min-height: 28px;
+    bottom: 3px;
     gap: 0;
   }
 
@@ -168,6 +169,7 @@
 
   .campus-map .source {
     bottom: 0;
+    font-size: 9px;
   }
 
   .campus-map .timeline button {

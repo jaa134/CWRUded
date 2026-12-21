@@ -23,3 +23,9 @@
 @import "./explore/photos.css";
 @import "./explore/spaces.css";
 @import "./short-screens.css";
+
+@import "./explore/insights.css";
+@import "./views/tool-dialogs.css";
+@import "./views/heatmap.css";
+@import "./explore/layers.css";
+@import "./explore/walking.css";

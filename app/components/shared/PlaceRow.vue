@@ -1,7 +1,9 @@
 <script setup lang="ts">
-  import { Bookmark, ChevronRight } from "@lucide/vue";
+  import { Bookmark, ChevronRight, TrendingUp, TrendingDown } from "@lucide/vue";
   import type { Place } from "~/data/places";
   import { level, capacity, crowd } from "~/lib/occupancy";
+  import { accessNotice } from "~/lib/access";
+  import { noise, sounds } from "~/lib/insights";
   import { breakdowns } from "~/data/spaces";
 
   const props = defineProps<{ spot: Place; withSpaces?: boolean }>();
@@ -17,9 +19,15 @@
     expanded.value = true;
   }
 
-  const { day, time, forecast, showPlace, expanded, saved, toggleSaved } = useCampus();
+  const { day, time, forecast, showPlace, expanded, saved, toggleSaved, soundMap } = useCampus();
 
   const occupancy = computed(() => crowd(props.spot, day.value, time.value));
+  const notice = computed(() => accessNotice(props.spot, day.value, time.value));
+
+  const change = computed(() => {
+    const previous = crowd(props.spot, day.value, time.value - 0.5);
+    return occupancy.value === null || previous === null ? 0 : occupancy.value - previous;
+  });
 </script>
 
 <template>
@@ -47,9 +55,18 @@
             :place="spot"
             :size="14"
           />
-          {{ spot.activities[0] }}
-          <span>·</span>
-          {{ spot.area }}
+
+          <span
+            v-if="notice"
+            :class="{ ending: occupancy !== null }"
+          >
+            {{ notice }}
+          </span>
+
+          <span v-else-if="soundMap && withSpaces">
+            {{ sounds[noise(spot, day, time)] }} noise · {{ spot.activities[0] }}
+          </span>
+          <span v-else>{{ spot.activities[0] }} · {{ spot.area }}</span>
         </span>
 
         <span class="occupancy">
@@ -62,6 +79,14 @@
           </span>
           <b>{{ level(occupancy) }}</b>
           <span v-if="occupancy !== null">{{ capacity(occupancy, forecast) }}</span>
+          <component
+            :is="change > 0 ? TrendingUp : TrendingDown"
+            v-if="Math.abs(change) >= 3"
+            class="row-trend"
+            :size="14"
+            role="img"
+            :aria-label="(change > 0 ? 'Up ' : 'Down ') + Math.abs(change) + ' points in 30 minutes'"
+          />
         </span>
       </span>
     </button>

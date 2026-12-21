@@ -4,13 +4,9 @@ import { breakdowns } from "../data/spaces";
 import { crowd, reading, rooms, level } from "./occupancy";
 import { visitId } from "./schedule";
 import { hours, timeStep } from "./time";
-
-function walkingMinutes(from: Place, to: Place) {
-  if (from.id === to.id) return 0;
-  const distance = Math.hypot(from.x - to.x, from.y - to.y);
-  // Allow for turns along campus paths and a walking speed of 76 metres per minute.
-  return Math.ceil((distance * 1.25) / 76);
-}
+import { walkingMinutes } from "./walking";
+import { noise } from "./insights";
+import { canVisit } from "./access";
 
 export type Preferences = {
   activity: Activity | "Any";
@@ -21,6 +17,7 @@ export type Preferences = {
   from: string;
   to: string;
   quiet: boolean;
+  lowNoise?: boolean;
 };
 
 function meetsPreferences(destination: Place, prefs: Preferences) {
@@ -43,24 +40,29 @@ export function matchSpot(destination: Place, prefs: Preferences) {
   const start = prefs.start + before / 60;
   const end = prefs.start + (prefs.duration - after) / 60;
 
-  if (start < destination.open || end > destination.close) return;
+  if (!canVisit(destination, prefs.day, start, end)) return;
 
   const spaces = prefs.quiet && prefs.activity === "Study" ? breakdowns[destination.id]?.spaces : undefined;
   const candidates = spaces?.flatMap((room, index) => (room.study ? [{ index, name: room.name, peak: 0 }] : [])) ?? [];
   let peak = 0;
+
+  function sample(value: number | null, time: number, area?: string) {
+    if (prefs.quiet && prefs.lowNoise && noise(destination, prefs.day, time, value, area) !== "Quiet") return Infinity;
+    return value ?? Infinity;
+  }
 
   // A single floor must stay quiet for the whole visit. Sample all candidates
   // together and stop once every option has exceeded the quiet threshold.
   for (let minute = 0; minute < minutes; minute++) {
     const time = start + minute / 60;
     const overall = crowd(destination, prefs.day, time);
-    peak = Math.max(peak, overall ?? 100);
+    peak = Math.max(peak, sample(overall, time));
 
     if (candidates.length) {
       const levels = rooms(destination, prefs.day, time, overall);
 
       for (const candidate of candidates) {
-        candidate.peak = Math.max(candidate.peak, levels[candidate.index]?.level ?? 100);
+        candidate.peak = Math.max(candidate.peak, sample(levels[candidate.index]?.level ?? null, time, candidate.name));
       }
     }
 
@@ -92,6 +94,7 @@ export function possibleEvents(prefs: Preferences): CampusEvent[] {
 
     return (
       meetsPreferences(destination, prefs) &&
+      canVisit(destination, prefs.day, event.start, event.end) &&
       event.start >= prefs.start + walkingMinutes(from, destination) / 60 &&
       event.end <= prefs.start + (prefs.duration - walkingMinutes(destination, to)) / 60
     );
@@ -99,5 +102,7 @@ export function possibleEvents(prefs: Preferences): CampusEvent[] {
 }
 
 export function nextQuietTime(p: Place, day: number, time: number, space?: string) {
-  return hours.find((h) => h > time && h + timeStep <= p.close && level(reading(p, day, h, space)) === "Quiet");
+  return hours.find(
+    (h) => h > time && canVisit(p, day, h, h + timeStep) && level(reading(p, day, h, space)) === "Quiet",
+  );
 }

@@ -275,6 +275,14 @@ nav button[aria-current]:after {
   gap: 9px;
 }
 
+/* Reserve the same space for every weekday in the demo week. */
+.date-button span {
+  inline-size: 6.5em;
+  text-align: center;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
 .demo {
   font-size: 13px;
   gap: 6px;

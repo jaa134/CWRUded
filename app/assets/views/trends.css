@@ -109,6 +109,9 @@
   text-align: left;
   display: flex;
   flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  min-width: 0;
 }
 
 .summary strong {
@@ -184,12 +187,6 @@
 
 .quiet-forecast svg {
   color: var(--blue);
-}
-
-.summary {
-  gap: 10px;
-  padding: 18px;
-  min-width: 0;
 }
 
 .summary img {

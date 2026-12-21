@@ -11,7 +11,7 @@
   <img src="docs/images/campus.webp" alt="At 10 AM the campus map shows Kelvin Smith Library at 43% occupancy. The phone shows its four floors, with the third floor selected at 26%.">
 </picture>
 
-This independent demo uses real campus maps and photos. **Crowd levels, hours, amenities and events are fictional.** The demo opens at 12:30 PM on Wednesday, September 16, 2026, in Cleveland.
+This independent demo uses real campus maps and photos. **Crowd levels, noise, hours, amenities and events are fictional.** The demo opens at 12:30 PM on Wednesday, September 16, 2026, in Cleveland.
 
 ## Try a study session
 
@@ -19,7 +19,16 @@ This independent demo uses real campus maps and photos. **Crowd levels, hours, a
 2. Search for `KSL` and tap **4 floors**. The first floor is **62%** full, while the third floor is **26%** full.
 3. Select **3rd floor**, choose **Plan a visit** and tap **Add to My day**. Reopen the visit to see the same floor and time.
 
-Flexible about where to study? **Find a quiet spot** checks which spaces stay below 40% occupancy throughout your visit. Choose an activity, duration and amenities such as outlets or whiteboards.
+Flexible about where to study? **Find a quiet spot** checks which spaces stay below 40% occupancy throughout your visit. Choose an activity, duration and amenities such as outlets or whiteboards. Select **Low noise for the whole visit** to exclude louder spots even when they have space.
+
+## Try the map tools
+
+- **Weekly heatmap** opens in place details and Trends. Pick a floor, then tap or drag across a day to see a half-hour reading. A dot marks **Now**, an outline marks your selection and hatching shows closures. Use the arrow keys to step through the day.
+- **Nearby alternatives** shows up to three less crowded places for the same activity. At the demo time, open KSL and tap the two-minute walk to Thwing Center to preview the route and the basement estimate on arrival.
+- **Layers** switches between crowds and noise in 2D and 3D. Combine layers such as dining, printers, water fountains and bike racks. The list updates with the map.
+- **Walk** lets you choose two places, reverse the route and favor less crowded or covered paths, or avoid mapped stairs. Routes are estimates between approximate entrances. Check posted signs for access and accessibility.
+
+![On mobile, switch on the printer layer, compare weekly crowds, walk to Nord Hall or find a quieter alternative to KSL.](docs/images/explore-tools.webp)
 
 ## Explore campus
 
@@ -36,7 +45,9 @@ Flexible about where to study? **Find a quiet spot** checks which spaces stay be
   <img src="docs/images/campus-day.webp" alt="Wednesday afternoon on mobile. Trends forecasts 76% occupancy at Kelvin Smith Library at 3:30 PM, during the study skills workshop shown in Events.">
 </picture>
 
-Move the timeline past **Now** to see forecasts. The map adds `≈` before each estimate and charts switch to dashed lines or bars. Green means **quiet** (under 40%), amber means **moderate** (40–69%) and red means **busy** (70% or more).
+Move the timeline past **Now** to see forecasts. The map adds `≈` before each estimate and charts switch to dashed lines or bars. On the crowd map, green means **quiet** (under 40%), amber means **moderate** (40–69%) and red means **busy** (70% or more).
+
+Open a place to compare the selected time with its typical crowd and see the change over the last 30 minutes. Closing warnings appear in the final hour. A planned visit must fit within one continuous opening period, including at dining halls with afternoon closures.
 
 ## Run locally
 

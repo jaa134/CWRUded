@@ -1,0 +1,117 @@
+/* Keep the title and decisions visible. Only the form between them scrolls. */
+.tool-dialog {
+  overflow: hidden;
+  --tool-pad: 24px;
+}
+
+.tool-dialog .modal-body {
+  max-height: inherit;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  padding: 0;
+  gap: 0;
+}
+
+.tool-dialog .modal-head {
+  padding: 15px var(--tool-pad);
+  margin: 0;
+}
+
+.tool-scroll {
+  padding: 18px var(--tool-pad);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--track) transparent;
+  scroll-padding-block: 6px;
+}
+
+.tool-scroll:focus-visible {
+  outline-offset: -3px;
+}
+
+.tool-dialog .tool-scroll :is(button, select, [role="slider"]) {
+  scroll-margin-block: 5px;
+}
+
+.tool-footer {
+  border-top: 1px solid var(--line);
+  padding: 14px var(--tool-pad) max(16px, env(safe-area-inset-bottom));
+  background: var(--panel);
+}
+
+/* A shared inset keeps the native menu and leaves room for long option labels. */
+.select-shell {
+  display: block;
+  position: relative;
+  min-width: 0;
+  flex: 1;
+}
+
+.select-shell::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid var(--dim);
+  border-bottom: 2px solid var(--dim);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+.field .select-shell select {
+  display: block;
+  appearance: none;
+  padding: 0 38px 0 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+@media (max-width: 760px) {
+  .tool-dialog {
+    --tool-pad: 16px;
+  }
+
+  .tool-dialog .modal-head {
+    padding-block: 12px;
+  }
+
+  .tool-scroll {
+    padding-block: 14px;
+  }
+
+  .tool-footer {
+    padding-block: 12px max(14px, env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-height: 570px) {
+  .tool-dialog {
+    max-height: 96dvh;
+  }
+
+  .tool-dialog .modal-head {
+    padding-block: 6px;
+  }
+
+  .tool-scroll {
+    padding-block: 10px;
+  }
+
+  .tool-footer {
+    padding-block: 8px max(8px, env(safe-area-inset-bottom));
+  }
+}
+
+@media (forced-colors: active) {
+  .field .select-shell select {
+    appearance: auto;
+    padding-right: 10px;
+  }
+
+  .select-shell::after {
+    display: none;
+  }
+}

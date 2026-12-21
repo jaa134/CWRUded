@@ -108,11 +108,6 @@
 }
 
 @media (max-width: 360px) {
-  .detail-photo img {
-    width: 82px;
-    height: 78px;
-  }
-
   .space-list .room {
     padding-inline: 9px;
   }

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { ChevronRight, Plus, X, Bookmark, Clock3 } from "@lucide/vue";
+  import { ChevronRight, Plus, X, Bookmark, Clock3, CalendarRange } from "@lucide/vue";
   import { places, place } from "~/data/places";
   import { crowd, capacity, level } from "~/lib/occupancy";
   import {
@@ -18,7 +18,7 @@
   import { activeEvents } from "~/data/events";
   import { nextQuietTime } from "~/lib/planning";
 
-  const { time, day, forecast, compared, saved, showPlace } = useCampus();
+  const { time, day, forecast, compared, saved, showPlace, panel } = useCampus();
 
   const colors = ["var(--plot-1)", "var(--plot-2)", "var(--plot-3)"];
   const nowPosition = timePosition(now);
@@ -118,7 +118,18 @@
       </button>
     </div>
 
-    <WeekStrip />
+    <div class="trend-week">
+      <WeekStrip />
+      <button
+        class="secondary"
+        aria-label="Weekly heatmap"
+        title="Weekly heatmap"
+        @click="panel = 'week'"
+      >
+        <CalendarRange :size="17" />
+        <span>Weekly heatmap</span>
+      </button>
+    </div>
 
     <section class="card trend-card">
       <div class="compare-fields">
