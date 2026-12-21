@@ -57,10 +57,13 @@ Install the Playwright browsers once with `npx playwright install chromium firef
 | Command                            | Scope                                                                            |
 | ---------------------------------- | -------------------------------------------------------------------------------- |
 | `npm test`                         | Data consistency, crowd calculations, planning, map layout and directory entries |
-| `npm run format`                   | Apply Prettier to the source and documentation                                   |
+| `npm run lint:fix`                 | Apply ESLint fixes, including spacing between functions and Vue sections         |
+| `npm run format`                   | Apply ESLint fixes, then format the source and documentation                     |
 | `npm run check`                    | Lint, formatting check, TypeScript, unit tests, static build and Playwright      |
 | `npm run build && npm run preview` | Generate the site and serve it at [127.0.0.1:4398](http://127.0.0.1:4398)        |
 | `npm run test:e2e`                 | Run all three browser projects against an existing build on port 4399            |
+
+Keep short declarations together when they describe the same state. Leave a blank line between unrelated groups, functions and distinct steps in longer tests. Run `npm run format` before committing. Prettier wraps the markup and ESLint adds spacing between larger statements and template elements.
 
 To run one suite after a build, use `npm run test:e2e -- planning.spec.ts --project=phone`. The project names are `desktop`, `firefox` and `phone`. Failed browser tests leave screenshots and traces in `test-results/`.
 
