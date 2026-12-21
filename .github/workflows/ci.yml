@@ -30,6 +30,8 @@ jobs:
       - run: npm ci
       - run: npm run check
         env:
+          # Firefox requires a home directory owned by the container user.
+          HOME: /root
           NUXT_PUBLIC_SITE_URL: ${{ vars.NUXT_PUBLIC_SITE_URL }}
       - name: Save the tested static site
         if: github.event_name == 'push'
