@@ -110,7 +110,7 @@ The generator renders the [wide X card](../public/social-wide.png) and [square i
 
 ## Repository maintenance
 
-[Dependabot](../.github/dependabot.yml) proposes weekly updates for npm packages and GitHub Actions. Review major changes separately. A Playwright upgrade should also update the pinned test image in [CI](../.github/workflows/ci.yml) to the same version and the corresponding image digest.
+Review major dependency updates separately. When upgrading Playwright, update the pinned test image in [CI](../.github/workflows/ci.yml) to the same version and refresh its image digest.
 
 Record user-visible changes under Unreleased in the [changelog](../CHANGELOG.md). When assigning a version, update both npm manifests with `npm version --no-git-tag-version` followed by the version and move those notes under a dated heading. The static deployment workflow runs independently of tags.
 
