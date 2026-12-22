@@ -66,16 +66,32 @@ Open [localhost:3000](http://localhost:3000) or the address Nuxt prints. The app
 
 The [map renderer](app/lib/map/renderer.ts) draws both views from OpenStreetMap building footprints. [Daily profiles](app/data/places.ts) and [events](app/data/events.ts) determine each building’s [occupancy](app/lib/occupancy.ts). [Floor data](app/data/spaces.ts) covers 148 floors across 41 buildings.
 
+The deployment tests use Bash and Git.
+
 ```sh
 npx playwright install chromium firefox webkit
 npm run check
 ```
 
-The full check runs linting, formatting, type checks, unit tests, a static build and browser tests. The [development guide](docs/development.md) explains how to add a building, adjust floor estimates and update events.
+`npm run check` runs all three stages locally without publishing.
+You can also run them separately.
+
+| Command               | What it checks                                        |
+| --------------------- | ----------------------------------------------------- |
+| `npm run check:code`  | Lint, formatting, types and unit tests                |
+| `npm run test:deploy` | Publishing and live verification with local test data |
+| `npm run check:site`  | Static build, release files and browser tests         |
+
+The [development guide](docs/development.md) explains how to add a building, adjust floor estimates and update events.
 
 ## Deploy
 
-GitHub Actions checks every push to `main` and publishes the tested static files to [`production`](https://github.com/jaa134/CWRUded/tree/production). Connect Hostinger’s Git integration to that branch. The [deployment guide](docs/development.md#publish-a-static-build) covers the branch settings, sharing links and local preview.
+Run `npm run build` followed by `npm run preview` to inspect the static site locally.
+
+After a push to `main` passes both CI jobs, GitHub Actions publishes the tested static files to [`production`](https://github.com/jaa134/CWRUded/tree/production).
+Hostinger pulls that branch through its Git integration. CI then verifies the [live site](https://cwruded.jacob-alspaw.com/).
+
+[CI commands and troubleshooting](docs/ci.md) · [Hosting guide](docs/development.md#publish-a-static-build) · [GitHub Actions](https://github.com/jaa134/CWRUded/actions/workflows/ci.yml)
 
 ## Usage and credits
 
