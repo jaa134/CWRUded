@@ -86,8 +86,11 @@ Install the Playwright browsers once with `npx playwright install chromium firef
 | ---------------------------------- | -------------------------------------------------------------------------------- |
 | `npm test`                         | Data consistency, crowd calculations, planning, map layout and directory entries |
 | `npm run lint:fix`                 | Apply ESLint fixes, including spacing between functions and Vue sections         |
-| `npm run format`                   | Apply ESLint fixes, then format the source and documentation                     |
-| `npm run check`                    | Lint, formatting check, TypeScript, unit tests, static build and Playwright      |
+| `npm run format`                   | Apply Prettier formatting and ESLint layout fixes                                |
+| `npm run check:code`               | Lint, formatting, types and unit tests                                           |
+| `npm run test:deploy`              | Publisher and live checks with local repositories and simulated responses        |
+| `npm run check:site`               | Build, release validation and Playwright                                         |
+| `npm run check`                    | Code checks, unit and deployment tests, static release validation and Playwright |
 | `npm run build && npm run preview` | Generate the site and serve it at [127.0.0.1:4398](http://127.0.0.1:4398)        |
 | `npm run test:e2e`                 | Run all three browser projects against an existing build on port 4399            |
 
@@ -119,13 +122,25 @@ For Hostinger, connect the Git integration using these settings.
 | ------------------------- | ------------------------------------------------------------------------------- |
 | Repository                | `https://github.com/jaa134/CWRUded.git`                                         |
 | Branch                    | [`production`](https://github.com/jaa134/CWRUded/tree/production)               |
+| Automatic deployment      | On                                                                              |
 | Site directory            | The document root for the domain or subdomain                                   |
 | Build command on the host | None. The branch already contains `index.html`, `_nuxt/` and the campus assets. |
 
-Enable automatic deployment in Hostinger if you want it to pull each release. The [workflow](../.github/workflows/ci.yml) checks pull requests and pushes to `main`. After a successful push, the [publish script](../hosting/publish-production.sh) copies the exact tested files to `production`. It skips unchanged builds and refuses to publish an older revision over a newer `main`. Each release commit records its source revision.
+The [workflow](../.github/workflows/ci.yml) runs deployment tests alongside the code checks, static build and Playwright.
+After both jobs pass on a push to `main`, the [publisher](../hosting/publish-production.sh) copies the verified site to `production`.
+It skips identical trees and rejects stale revisions.
 
-Make changes on `main`. To roll back, revert the relevant source change and let the checks run again. A green build confirms publication to GitHub. Verify the connected domain separately after Hostinger pulls the release.
+### Sharing links and previews
 
-For canonical links and social cards, set the GitHub Actions variable `NUXT_PUBLIC_SITE_URL` to the HTTPS origin before building. Without it, the page omits its canonical link and uses public repository images for sharing.
+Set `NUXT_PUBLIC_SITE_URL` to the HTTPS origin before building to generate canonical links and social cards.
+Without it, the page omits its canonical link and uses public repository images for sharing.
+`HOSTINGER_URL` sets the address used for live verification.
 
-For local preview, run `npm run build` and `npm run preview`. For another host, publish the contents of `.output/public` at the domain root. Keep the credits and licenses with the site.
+To preview locally, run `npm run build` and `npm run preview`.
+For another host, publish the contents of `.output/public/` at the domain root. Keep the credits and licenses with the site.
+
+### Verification and recovery
+
+CI checks the live build, campus map, manifest and representative photos.
+See [live verification](ci.md#strict-live-verification) to diagnose failures or repeat the check.
+To roll back, revert the source change on `main` and let CI publish the tested result.
